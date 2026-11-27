@@ -2,8 +2,8 @@ name: Daily AI Match Predictor
 
 on:
   schedule:
-    - cron: '0 8 * * *'  # يعمل تلقائياً كل يوم الساعة 08:00 صباحاً بتوقيت UTC (المغرب)
-  workflow_dispatch:     # يتيح لك تشغيله يدوياً في أي لحظة بضغطة زر
+    - cron: '0 8,11,13,15,17,19,21 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,26 +12,17 @@ jobs:
   predict:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run AI Engine & Fetch Live Odds
-        env:
+      - run: pip install -r requirements.txt
+      - env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python run_daily.py
-
-      - name: Save updated predictions & history
-        run: |
+      - run: |
           git config --global user.name "GoldenAI Bot"
           git config --global user.email "bot@users.noreply.github.com"
-          git add predictions.json history.json odds_history.json
-          git commit -m "Update daily AI predictions" || exit 0
+          git add predictions.json history.json odds_history.json odds_cache.json
+          git commit -m "Update AI predictions v2" || exit 0
           git push
