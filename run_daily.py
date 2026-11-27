@@ -268,12 +268,16 @@ for _, row in raw_df.iterrows():
     ht['opp_adj_ema'] = (1 - alpha_ema) * ht['opp_adj_ema'] + alpha_ema * ((perf_h - exp_h) - (perf_a - exp_a))
     at['opp_adj_ema'] = (1 - alpha_ema) * at['opp_adj_ema'] + alpha_ema * ((perf_a - exp_a) - (perf_h - exp_h))
 
-    if pd.notna(row.get('HST')): ht['sot_ema'] = (1 - alpha_ema) * ht['sot_ema'] + alpha_ema * row['HST']
-    if pd.notna(row.get('AST')): at['sot_ema'] = (1 - alpha_ema) * at['sot_ema'] + alpha_ema * row['AST']
-    if pd.notna(row.get('HC')):  ht['corners_ema'] = (1 - alpha_ema) * ht['corners_ema'] + alpha_ema * row['HC']
-    if pd.notna(row.get('AC')):  at['corners_ema'] = (1 - alpha_ema) * at['corners_ema'] + alpha_ema * row['AC']
-    if pd.notna(row.get('HY')):  ht['cards_ema'] = (1 - alpha_ema) * ht['cards_ema'] + alpha_ema * (row['HY'] + 2 * row.get('HR', 0))
-    if pd.notna(row.get('AY')):  at['cards_ema'] = (1 - alpha_ema) * at['cards_ema'] + alpha_ema * (row['AY'] + 2 * row.get('AR', 0))
+    if pd.notna(row.get('HST')): ht['sot_ema'] = (1 - alpha_ema) * ht['sot_ema'] + alpha_ema * float(row['HST'])
+    if pd.notna(row.get('AST')): at['sot_ema'] = (1 - alpha_ema) * at['sot_ema'] + alpha_ema * float(row['AST'])
+    if pd.notna(row.get('HC')):  ht['corners_ema'] = (1 - alpha_ema) * ht['corners_ema'] + alpha_ema * float(row['HC'])
+    if pd.notna(row.get('AC')):  at['corners_ema'] = (1 - alpha_ema) * at['corners_ema'] + alpha_ema * float(row['AC'])
+    if pd.notna(row.get('HY')):
+        hr_val = float(row['HR']) if pd.notna(row.get('HR')) else 0.0
+        ht['cards_ema'] = (1 - alpha_ema) * ht['cards_ema'] + alpha_ema * (float(row['HY']) + 2.0 * hr_val)
+    if pd.notna(row.get('AY')):
+        ar_val = float(row['AR']) if pd.notna(row.get('AR')) else 0.0
+        at['cards_ema'] = (1 - alpha_ema) * at['cards_ema'] + alpha_ema * (float(row['AY']) + 2.0 * ar_val)
 
     h_pts = 3 if hg > ag else (1 if hg == ag else 0)
     a_pts = 3 if ag > hg else (1 if hg == ag else 0)
@@ -361,7 +365,7 @@ history_list = load_json('history.json', [])
 
 # تحديث سجل النتائج السابقة تلقائياً من المباريات المنتهية
 raw_lookup = {}
-for _, r in raw_df.tail(450).iterrows():
+for _, r in raw_df.tail(500).iterrows():
     raw_lookup[(r['LeagueCode'], r['HomeTeam'], r['AwayTeam'], r['Date'].strftime('%Y-%m-%d'))] = (int(r['FTHG']), int(r['FTAG']))
 
 def check_pick_won(pick_code, hg, ag):
@@ -413,167 +417,170 @@ else:
             print(f"   ⚠️ خطأ في {lname}: {e}")
             continue
 
+        matched_league = 0
         for ev in events:
-            kickoff = datetime.fromisoformat(ev['commence_time'].replace('Z', '+00:00'))
-            if not (now_utc - timedelta(hours=1) <= kickoff <= horizon_utc):
-                continue
+            try:
+                kickoff = datetime.fromisoformat(ev['commence_time'].replace('Z', '+00:00'))
+                if not (now_utc - timedelta(hours=1) <= kickoff <= horizon_utc):
+                    continue
 
-            h_matched = match_team_name(ev['home_team'], lc)
-            a_matched = match_team_name(ev['away_team'], lc)
-            if not h_matched or not a_matched:
-                continue
+                h_matched = match_team_name(ev['home_team'], lc)
+                a_matched = match_team_name(ev['away_team'], lc)
+                if not h_matched or not a_matched:
+                    continue
 
-            ht, at = teams[h_matched], teams[a_matched]
-            lg_h, lg_a = league_avg[lc]
+                ht, at = teams[h_matched], teams[a_matched]
+                lg_h, lg_a = league_avg[lc]
 
-            # استخراج الأودس (أولوية Pinnacle ثم متوسط السوق)
-            h_odds_list, d_odds_list, a_odds_list, o25_list, u25_list = [], [], [], [], []
-            pin_h = pin_d = pin_a = pin_o25 = pin_u25 = None
+                h_odds_list, d_odds_list, a_odds_list, o25_list, u25_list = [], [], [], [], []
+                pin_h = pin_d = pin_a = pin_o25 = pin_u25 = None
 
-            for bm in ev.get('bookmakers', []):
-                is_pin = (bm['key'] == 'pinnacle')
-                for mk in bm.get('markets', []):
-                    if mk['key'] == 'h2h':
-                        omap = {o['name']: o['price'] for o in mk['outcomes']}
-                        oh, od, oa = omap.get(ev['home_team']), omap.get('Draw'), omap.get(ev['away_team'])
-                        if oh and od and oa:
-                            h_odds_list.append(oh); d_odds_list.append(od); a_odds_list.append(oa)
-                            if is_pin: pin_h, pin_d, pin_a = oh, od, oa
-                    elif mk['key'] == 'totals':
-                        for o in mk['outcomes']:
-                            if o.get('point') == 2.5:
-                                if o['name'] == 'Over':
-                                    o25_list.append(o['price'])
-                                    if is_pin: pin_o25 = o['price']
-                                elif o['name'] == 'Under':
-                                    u25_list.append(o['price'])
-                                    if is_pin: pin_u25 = o['price']
+                for bm in ev.get('bookmakers', []):
+                    is_pin = (bm.get('key') == 'pinnacle')
+                    for mk in bm.get('markets', []):
+                        if mk.get('key') == 'h2h':
+                            omap = {o['name']: o['price'] for o in mk.get('outcomes', [])}
+                            oh, od, oa = omap.get(ev['home_team']), omap.get('Draw'), omap.get(ev['away_team'])
+                            if oh and od and oa:
+                                h_odds_list.append(oh); d_odds_list.append(od); a_odds_list.append(oa)
+                                if is_pin: pin_h, pin_d, pin_a = oh, od, oa
+                        elif mk.get('key') == 'totals':
+                            for o in mk.get('outcomes', []):
+                                if o.get('point') == 2.5:
+                                    if o.get('name') == 'Over':
+                                        o25_list.append(o['price'])
+                                        if is_pin: pin_o25 = o['price']
+                                    elif o.get('name') == 'Under':
+                                        u25_list.append(o['price'])
+                                        if is_pin: pin_u25 = o['price']
 
-            cur_h = pin_h or (float(np.mean(h_odds_list)) if h_odds_list else np.nan)
-            cur_d = pin_d or (float(np.mean(d_odds_list)) if d_odds_list else np.nan)
-            cur_a = pin_a or (float(np.mean(a_odds_list)) if a_odds_list else np.nan)
-            cur_o25 = pin_o25 or (float(np.mean(o25_list)) if o25_list else np.nan)
-            cur_u25 = pin_u25 or (float(np.mean(u25_list)) if u25_list else np.nan)
+                cur_h = pin_h or (float(np.mean(h_odds_list)) if h_odds_list else np.nan)
+                cur_d = pin_d or (float(np.mean(d_odds_list)) if d_odds_list else np.nan)
+                cur_a = pin_a or (float(np.mean(a_odds_list)) if a_odds_list else np.nan)
+                cur_o25 = pin_o25 or (float(np.mean(o25_list)) if o25_list else np.nan)
+                cur_u25 = pin_u25 or (float(np.mean(u25_list)) if u25_list else np.nan)
 
-            # تتبع حركة الأودس مقارنة بأول رصد
-            mid = ev['id']
-            if mid not in odds_hist and pd.notna(cur_h):
-                odds_hist[mid] = {'open_h': cur_h, 'open_d': cur_d, 'open_a': cur_a, 'first_seen': now_utc.isoformat()}
-            drop_h = round(((cur_h - odds_hist[mid]['open_h']) / odds_hist[mid]['open_h']) * 100, 1) if mid in odds_hist and pd.notna(cur_h) else 0.0
-            drop_a = round(((cur_a - odds_hist[mid]['open_a']) / odds_hist[mid]['open_a']) * 100, 1) if mid in odds_hist and pd.notna(cur_a) else 0.0
+                mid = ev['id']
+                if mid not in odds_hist and pd.notna(cur_h) and pd.notna(cur_a):
+                    odds_hist[mid] = {'open_h': cur_h, 'open_d': cur_d, 'open_a': cur_a, 'first_seen': now_utc.isoformat()}
 
-            mkt_h = mkt_d = mkt_a = mkt_o25 = np.nan
-            if pd.notna(cur_h) and pd.notna(cur_d) and pd.notna(cur_a):
-                inv = np.array([1/cur_h, 1/cur_d, 1/cur_a])
-                p_mkt = inv / inv.sum()
-                mkt_h, mkt_d, mkt_a = float(p_mkt[0]), float(p_mkt[1]), float(p_mkt[2])
-            if pd.notna(cur_o25) and pd.notna(cur_u25):
-                inv2 = np.array([1/cur_o25, 1/cur_u25])
-                mkt_o25 = float((inv2 / inv2.sum())[0])
+                open_h = odds_hist.get(mid, {}).get('open_h')
+                open_a = odds_hist.get(mid, {}).get('open_a')
+                drop_h = round(((cur_h - open_h) / open_h) * 100, 1) if open_h and pd.notna(cur_h) else 0.0
+                drop_a = round(((cur_a - open_a) / open_a) * 100, 1) if open_a and pd.notna(cur_a) else 0.0
 
-            # حساب الخصائص الحية للمباراة
-            naive_ko = kickoff.replace(tzinfo=None).normalize()
-            h_rest = min(14, (naive_ko - ht['dates'][-1]).days) if ht['dates'] else 7
-            a_rest = min(14, (naive_ko - at['dates'][-1]).days) if at['dates'] else 7
-            h_14d = sum(1 for d in ht['dates'] if (naive_ko - d).days <= 14)
-            a_14d = sum(1 for d in at['dates'] if (naive_ko - d).days <= 14)
-            h_ppg5 = float(np.mean(ht['last5_pts'])) if ht['last5_pts'] else 1.35
-            a_ppg5 = float(np.mean(at['last5_pts'])) if at['last5_pts'] else 1.35
-            h_sppg = ht['season_pts'] / ht['season_games'] if ht['season_games'] > 0 else 1.35
-            a_sppg = at['season_pts'] / at['season_games'] if at['season_games'] > 0 else 1.35
+                mkt_h = mkt_d = mkt_a = mkt_o25 = np.nan
+                if pd.notna(cur_h) and pd.notna(cur_d) and pd.notna(cur_a):
+                    inv = np.array([1/cur_h, 1/cur_d, 1/cur_a])
+                    p_mkt = inv / inv.sum()
+                    mkt_h, mkt_d, mkt_a = float(p_mkt[0]), float(p_mkt[1]), float(p_mkt[2])
+                if pd.notna(cur_o25) and pd.notna(cur_u25):
+                    inv2 = np.array([1/cur_o25, 1/cur_u25])
+                    mkt_o25 = float((inv2 / inv2.sum())[0])
 
-            exp_h = ht['att_h'] * at['def_a'] * lg_h
-            exp_a = at['att_a'] * ht['def_h'] * lg_a
-            p_h, p_d, p_a, p_o15, p_o25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
+                naive_ko = pd.Timestamp(kickoff).tz_localize(None).normalize()
+                h_rest = min(14, (naive_ko - ht['dates'][-1]).days) if ht['dates'] else 7
+                a_rest = min(14, (naive_ko - at['dates'][-1]).days) if at['dates'] else 7
+                h_14d = sum(1 for d in ht['dates'] if (naive_ko - d).days <= 14)
+                a_14d = sum(1 for d in at['dates'] if (naive_ko - d).days <= 14)
+                h_ppg5 = float(np.mean(ht['last5_pts'])) if ht['last5_pts'] else 1.35
+                a_ppg5 = float(np.mean(at['last5_pts'])) if at['last5_pts'] else 1.35
+                h_sppg = ht['season_pts'] / ht['season_games'] if ht['season_games'] > 0 else 1.35
+                a_sppg = at['season_pts'] / at['season_games'] if at['season_games'] > 0 else 1.35
 
-            row_x = pd.DataFrame([{
-                'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'], 'elo_a': at['elo'], 'elo_diff': ht['elo'] - at['elo'],
-                'att_h': ht['att_h'], 'def_h': ht['def_h'], 'att_a': at['att_a'], 'def_a': at['def_a'],
-                'matchup_h': ht['att_h'] * at['def_a'], 'matchup_a': at['att_a'] * ht['def_h'],
-                'h_xg_ema': ht['xg_for_ema'], 'h_xga_ema': ht['xg_ag_ema'],
-                'a_xg_ema': at['xg_for_ema'], 'a_xga_ema': at['xg_ag_ema'],
-                'h_g_ema': ht['g_for_ema'], 'h_ga_ema': ht['g_ag_ema'],
-                'a_g_ema': at['g_for_ema'], 'a_ga_ema': at['g_ag_ema'],
-                'h_sot_ema': ht['sot_ema'], 'a_sot_ema': at['sot_ema'],
-                'h_corners_ema': ht['corners_ema'], 'a_corners_ema': at['corners_ema'],
-                'h_cards_ema': ht['cards_ema'], 'a_cards_ema': at['cards_ema'],
-                'h_opp_adj': ht['opp_adj_ema'], 'a_opp_adj': at['opp_adj_ema'],
-                'h_rest': h_rest, 'a_rest': a_rest, 'rest_diff': h_rest - a_rest,
-                'h_14d': h_14d, 'a_14d': a_14d, 'h_ppg5': h_ppg5, 'a_ppg5': a_ppg5,
-                'h_sppg': h_sppg, 'a_sppg': a_sppg, 'sppg_diff': h_sppg - a_sppg,
-                'dc_exp_h': exp_h, 'dc_exp_a': exp_a, 'exp_total_goals': exp_h + exp_a,
-                'dc_p_h': p_h, 'dc_p_d': p_d, 'dc_p_a': p_a,
-                'dc_p_1x': p_h + p_d, 'dc_p_x2': p_a + p_d,
-                'dc_p_o15': p_o15, 'dc_p_o25': p_o25, 'dc_p_btts': p_btts,
-                'mkt_p_h': mkt_h, 'mkt_p_d': mkt_d, 'mkt_p_a': mkt_a, 'mkt_p_o25': mkt_o25,
-                'edge_dc_mkt_h': p_h - mkt_h if pd.notna(mkt_h) else np.nan,
-                'edge_dc_mkt_a': p_a - mkt_a if pd.notna(mkt_a) else np.nan,
-                'edge_dc_mkt_o25': p_o25 - mkt_o25 if pd.notna(mkt_o25) else np.nan,
-            }])[feature_cols]
+                exp_h = ht['att_h'] * at['def_a'] * lg_h
+                exp_a = at['att_a'] * ht['def_h'] * lg_a
+                p_h, p_d, p_a, p_o15, p_o25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
 
-            market_preds = []
-            dc_map = {'dc_p_h': p_h, 'dc_p_a': p_a, 'dc_p_1x': p_h + p_d, 'dc_p_x2': p_a + p_d,
-                      'dc_p_o15': p_o15, 'dc_p_o25': p_o25, 'dc_p_btts': p_btts}
+                row_x = pd.DataFrame([{
+                    'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'], 'elo_a': at['elo'], 'elo_diff': ht['elo'] - at['elo'],
+                    'att_h': ht['att_h'], 'def_h': ht['def_h'], 'att_a': at['att_a'], 'def_a': at['def_a'],
+                    'matchup_h': ht['att_h'] * at['def_a'], 'matchup_a': at['att_a'] * ht['def_h'],
+                    'h_xg_ema': ht['xg_for_ema'], 'h_xga_ema': ht['xg_ag_ema'],
+                    'a_xg_ema': at['xg_for_ema'], 'a_xga_ema': at['xg_ag_ema'],
+                    'h_g_ema': ht['g_for_ema'], 'h_ga_ema': ht['g_ag_ema'],
+                    'a_g_ema': at['g_for_ema'], 'a_ga_ema': at['g_ag_ema'],
+                    'h_sot_ema': ht['sot_ema'], 'a_sot_ema': at['sot_ema'],
+                    'h_corners_ema': ht['corners_ema'], 'a_corners_ema': at['corners_ema'],
+                    'h_cards_ema': ht['cards_ema'], 'a_cards_ema': at['cards_ema'],
+                    'h_opp_adj': ht['opp_adj_ema'], 'a_opp_adj': at['opp_adj_ema'],
+                    'h_rest': h_rest, 'a_rest': a_rest, 'rest_diff': h_rest - a_rest,
+                    'h_14d': h_14d, 'a_14d': a_14d, 'h_ppg5': h_ppg5, 'a_ppg5': a_ppg5,
+                    'h_sppg': h_sppg, 'a_sppg': a_sppg, 'sppg_diff': h_sppg - a_sppg,
+                    'dc_exp_h': exp_h, 'dc_exp_a': exp_a, 'exp_total_goals': exp_h + exp_a,
+                    'dc_p_h': p_h, 'dc_p_d': p_d, 'dc_p_a': p_a,
+                    'dc_p_1x': p_h + p_d, 'dc_p_x2': p_a + p_d,
+                    'dc_p_o15': p_o15, 'dc_p_o25': p_o25, 'dc_p_btts': p_btts,
+                    'mkt_p_h': mkt_h, 'mkt_p_d': mkt_d, 'mkt_p_a': mkt_a, 'mkt_p_o25': mkt_o25,
+                    'edge_dc_mkt_h': p_h - mkt_h if pd.notna(mkt_h) else np.nan,
+                    'edge_dc_mkt_a': p_a - mkt_a if pd.notna(mkt_a) else np.nan,
+                    'edge_dc_mkt_o25': p_o25 - mkt_o25 if pd.notna(mkt_o25) else np.nan,
+                }])[feature_cols]
 
-            for m_code, (m_xgb, m_lgb, meta, dc_col) in models.items():
-                px = float(m_xgb.predict_proba(row_x)[:, 1][0])
-                pl = float(m_lgb.predict_proba(row_x)[:, 1][0])
-                pdc = (1.0 - dc_map[dc_col]) if m_code == 'Under 3.5' else dc_map[dc_col]
-                prob = float(np.clip(meta.predict_proba(np.array([[pdc, px, pl]]))[:, 1][0], 0.02, 0.98))
-                spread = float(np.std([px, pl] if m_code == 'Under 3.5' else [pdc, px, pl]))
+                market_preds = []
+                dc_map = {'dc_p_h': p_h, 'dc_p_a': p_a, 'dc_p_1x': p_h + p_d, 'dc_p_x2': p_a + p_d,
+                          'dc_p_o15': p_o15, 'dc_p_o25': p_o25, 'dc_p_btts': p_btts}
 
-                market_preds.append({
-                    'market': m_code,
-                    'confidence': round(prob * 100, 1),
-                    'consensus_agreed': spread <= 0.08,
-                    'spread': round(spread, 3)
-                })
+                for m_code, (m_xgb, m_lgb, meta, dc_col) in models.items():
+                    px = float(m_xgb.predict_proba(row_x)[:, 1][0])
+                    pl = float(m_lgb.predict_proba(row_x)[:, 1][0])
+                    pdc = (1.0 - dc_map[dc_col]) if m_code == 'Under 3.5' else dc_map[dc_col]
+                    prob = float(np.clip(meta.predict_proba(np.array([[pdc, px, pl]]))[:, 1][0], 0.02, 0.98))
+                    spread = float(np.std([px, pl] if m_code == 'Under 3.5' else [pdc, px, pl]))
 
-            # ترشيح أقوى خيار متفق عليه (أو أعلى ثقة عامة)
-            agreed = [x for x in market_preds if x['consensus_agreed'] and x['confidence'] >= 70.0]
-            agreed.sort(key=lambda x: x['confidence'], reverse=True)
-            all_sorted = sorted(market_preds, key=lambda x: x['confidence'], reverse=True)
-            best_pick = agreed[0] if agreed else all_sorted[0]
+                    market_preds.append({
+                        'market': m_code,
+                        'confidence': round(prob * 100, 1),
+                        'consensus_agreed': spread <= 0.08,
+                        'spread': round(spread, 3)
+                    })
 
-            match_obj = {
-                'match_id': mid,
-                'league_code': lc,
-                'league_name': lname,
-                'kickoff_utc': ev['commence_time'],
-                'home_team': h_matched,
-                'away_team': a_matched,
-                'is_vip_consensus': len(agreed) > 0 and best_pick['confidence'] >= 78.0,
-                'best_pick': best_pick,
-                'high_confidence_picks': agreed,
-                'predicted_score': best_score,
-                'analytics': {
-                    'elo_home': round(ht['elo']), 'elo_away': round(at['elo']),
-                    'exp_goals_home': round(exp_h, 2), 'exp_goals_away': round(exp_a, 2),
-                    'xg_form_home': round(ht['xg_for_ema'], 2), 'xg_form_away': round(at['xg_for_ema'], 2),
-                    'rest_days_home': int(h_rest), 'rest_days_away': int(a_rest),
-                    'odds': {
-                        'home': round(cur_h, 2) if pd.notna(cur_h) else None,
-                        'draw': round(cur_d, 2) if pd.notna(cur_d) else None,
-                        'away': round(cur_a, 2) if pd.notna(cur_a) else None,
-                        'over25': round(cur_o25, 2) if pd.notna(cur_o25) else None,
-                        'drop_home_pct': drop_h,
-                        'drop_away_pct': drop_a
+                agreed = [x for x in market_preds if x['consensus_agreed'] and x['confidence'] >= 70.0]
+                agreed.sort(key=lambda x: x['confidence'], reverse=True)
+                all_sorted = sorted(market_preds, key=lambda x: x['confidence'], reverse=True)
+                best_pick = agreed[0] if agreed else all_sorted[0]
+
+                match_obj = {
+                    'match_id': mid,
+                    'league_code': lc,
+                    'league_name': lname,
+                    'kickoff_utc': ev['commence_time'],
+                    'home_team': h_matched,
+                    'away_team': a_matched,
+                    'is_vip_consensus': len(agreed) > 0 and best_pick['confidence'] >= 78.0,
+                    'best_pick': best_pick,
+                    'high_confidence_picks': agreed,
+                    'predicted_score': best_score,
+                    'analytics': {
+                        'elo_home': round(ht['elo']), 'elo_away': round(at['elo']),
+                        'exp_goals_home': round(exp_h, 2), 'exp_goals_away': round(exp_a, 2),
+                        'xg_form_home': round(ht['xg_for_ema'], 2), 'xg_form_away': round(at['xg_for_ema'], 2),
+                        'rest_days_home': int(h_rest), 'rest_days_away': int(a_rest),
+                        'odds': {
+                            'home': round(cur_h, 2) if pd.notna(cur_h) else None,
+                            'draw': round(cur_d, 2) if pd.notna(cur_d) else None,
+                            'away': round(cur_a, 2) if pd.notna(cur_a) else None,
+                            'over25': round(cur_o25, 2) if pd.notna(cur_o25) else None,
+                            'drop_home_pct': drop_h,
+                            'drop_away_pct': drop_a
+                        }
                     }
                 }
-            }
-            predictions_out.append(match_obj)
+                predictions_out.append(match_obj)
+                matched_league += 1
 
-            # حفظ التوقعات عالية الثقة في السجل التاريخي للتحقق التلقائي لاحقاً
-            if best_pick['consensus_agreed'] and best_pick['confidence'] >= 74.0 and mid not in existing_hist_ids:
-                history_list.append({
-                    'match_id': mid, 'league_code': lc, 'league_name': lname,
-                    'kickoff_utc': ev['commence_time'],
-                    'home_team': h_matched, 'away_team': a_matched,
-                    'best_pick': best_pick, 'actual_score': None, 'status': 'PENDING'
-                })
-                existing_hist_ids.add(mid)
+                if best_pick['consensus_agreed'] and best_pick['confidence'] >= 74.0 and mid not in existing_hist_ids:
+                    history_list.append({
+                        'match_id': mid, 'league_code': lc, 'league_name': lname,
+                        'kickoff_utc': ev['commence_time'],
+                        'home_team': h_matched, 'away_team': a_matched,
+                        'best_pick': best_pick, 'actual_score': None, 'status': 'PENDING'
+                    })
+                    existing_hist_ids.add(mid)
+            except Exception as ev_err:
+                print(f"   ⚠️ تخطي مباراة ({ev.get('home_team')}): {ev_err}")
+        print(f"   -> {lname}: {matched_league} مباراة قادمة")
 
-# ترتيب المباريات القادمة من الأقوى ثقة للأقل، أو حسب التوقيت
 predictions_out.sort(key=lambda x: (-x['best_pick']['confidence'], x['kickoff_utc']))
 history_list = sorted(history_list, key=lambda x: x['kickoff_utc'], reverse=True)[:300]
 
@@ -597,4 +604,4 @@ with open('history.json', 'w', encoding='utf-8') as f:
 with open('odds_history.json', 'w', encoding='utf-8') as f:
     json.dump(odds_hist, f, ensure_ascii=False, indent=2)
 
-print(f"✅ تم التحديث! المباريات القادمة: {len(predictions_out)} | توصيات VIP: {stats_out['vip_high_confidence_count']}")
+print(f"✅ تم التحديث بنجاح! المباريات القادمة: {len(predictions_out)} | توصيات VIP: {stats_out['vip_high_confidence_count']} | الرصيد المتبقي: {remaining_credits}")
