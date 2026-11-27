@@ -38,7 +38,7 @@ TOP_TOTALS_LEAGUES = {'E0', 'SP1', 'D1', 'I1', 'F1'}
 
 TEAM_ALIAS = {
     'man united': 'manchester united', 'man city': 'manchester city',
-    "nott'm forest": 'nottingham forest', 'nottingham': 'nottingham forest',
+    "nott m forest": 'nottingham forest', 'nottingham': 'nottingham forest',
     'wolves': 'wolverhampton wanderers', 'spurs': 'tottenham hotspur',
     'tottenham': 'tottenham hotspur', 'newcastle': 'newcastle united',
     'west ham': 'west ham united', 'brighton': 'brighton and hove albion',
@@ -49,7 +49,7 @@ TEAM_ALIAS = {
     'betis': 'real betis', 'sociedad': 'real sociedad', 'celta': 'celta vigo',
     'espanol': 'espanyol', 'vallecano': 'rayo vallecano',
     'bayern munich': 'bayern munich', 'dortmund': 'borussia dortmund',
-    'leverkusen': 'bayer leverkusen', "m'gladbach": 'borussia monchengladbach',
+    'leverkusen': 'bayer leverkusen', "m gladbach": 'borussia monchengladbach',
     'ein frankfurt': 'eintracht frankfurt', 'rb leipzig': 'rb leipzig',
     'inter': 'inter milan', 'milan': 'ac milan',
     'paris sg': 'paris saint germain', 'st etienne': 'saint etienne',
