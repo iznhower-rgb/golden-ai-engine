@@ -1,5 +1,261 @@
 [
   {
+    "match_id": "b8a455b28ca30fd95640228161c7c5c5",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-02T20:30:00Z",
+    "home_team": "Barcelona",
+    "away_team": "Ath Madrid",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.8,
+      "consensus_agreed": true,
+      "spread": 0.008
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "5f5235df01a384e23ff224101ff175e1",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T20:15:00Z",
+    "home_team": "Brentford",
+    "away_team": "Arsenal",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 76.2,
+      "consensus_agreed": true,
+      "spread": 0.011
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "2198fb9aab762e9e1c8c6af4113a1d31",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T20:15:00Z",
+    "home_team": "Aston Villa",
+    "away_team": "Everton",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 79.4,
+      "consensus_agreed": true,
+      "spread": 0.029
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "28546d4aefd5efb320c2d2ceee11b66d",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T20:15:00Z",
+    "home_team": "Bournemouth",
+    "away_team": "Brighton",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 82.1,
+      "consensus_agreed": true,
+      "spread": 0.009
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "0c405290d0f977236962e55ba90c2c04",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T20:15:00Z",
+    "home_team": "Newcastle",
+    "away_team": "Man United",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 85.5,
+      "consensus_agreed": true,
+      "spread": 0.016
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "cbb3c0c95270a50d3d52f67257c45ca1",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-02T19:45:00Z",
+    "home_team": "Hearts",
+    "away_team": "Aberdeen",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.1,
+      "consensus_agreed": true,
+      "spread": 0.004
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "3c67cd0664aafabdbc26a8b8d82fd467",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-02T19:45:00Z",
+    "home_team": "Dundee",
+    "away_team": "Celtic",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.9,
+      "consensus_agreed": true,
+      "spread": 0.024
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "2c868cbc5ef5fabd6638a2dc7a6793ad",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-02T19:45:00Z",
+    "home_team": "Rangers",
+    "away_team": "Dundee United",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 88.4,
+      "consensus_agreed": true,
+      "spread": 0.01
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "6bbd6c8baf615e39ee6c6479013f362c",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-02T19:45:00Z",
+    "home_team": "Falkirk",
+    "away_team": "Motherwell",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.9,
+      "consensus_agreed": true,
+      "spread": 0.019
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c73d88d24c0f7e5dd9cae7ab6ec9867a",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-02T19:45:00Z",
+    "home_team": "Kilmarnock",
+    "away_team": "Hibernian",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.5,
+      "consensus_agreed": true,
+      "spread": 0.015
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "df0d05d99ce3261396e40d8c8a8968f3",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-02T19:45:00Z",
+    "home_team": "St Johnstone",
+    "away_team": "St Mirren",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 83.1,
+      "consensus_agreed": true,
+      "spread": 0.01
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "836ad618789e171f7357649ce8e62b49",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "home_team": "Chelsea",
+    "away_team": "Crystal Palace",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 83.2,
+      "consensus_agreed": true,
+      "spread": 0.031
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4bd9a6fe4abb6774b3e8700b3dbe8d00",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "home_team": "Hull",
+    "away_team": "Nott'm Forest",
+    "best_pick": {
+      "market": "X2",
+      "confidence": 77.0,
+      "consensus_agreed": true,
+      "spread": 0.078
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "10abd18165c999264777913e42c9f96c",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "home_team": "Man City",
+    "away_team": "West Ham",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.3,
+      "consensus_agreed": true,
+      "spread": 0.019
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "9629fcc970336d106d144eaa25cec853",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-02T19:30:00Z",
+    "home_team": "Liverpool",
+    "away_team": "Sunderland",
+    "best_pick": {
+      "market": "1X",
+      "confidence": 84.7,
+      "consensus_agreed": true,
+      "spread": 0.021
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "dc10f5ff4125d724e0fbfe7efe6d86aa",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-02T18:00:00Z",
+    "home_team": "Sociedad",
+    "away_team": "Real Madrid",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.3,
+      "consensus_agreed": true,
+      "spread": 0.011
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "c7aff6bfea3ca1c4b177694977831b85",
     "league_code": "E0",
     "league_name": "Premier League",
