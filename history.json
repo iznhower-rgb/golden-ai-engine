@@ -208,6 +208,22 @@
     "status": "PENDING"
   },
   {
+    "match_id": "5fadca965a1266166ff0634f231b45ff",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-29T19:00:00Z",
+    "home_team": "AEK",
+    "away_team": "PAOK",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.6,
+      "consensus_agreed": true,
+      "spread": 0.013
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "98415e21c147d701bd81e70b1af0f3a7",
     "league_code": "D1",
     "league_name": "Bundesliga",
@@ -304,6 +320,22 @@
     "status": "PENDING"
   },
   {
+    "match_id": "8a69387c946c63418a130afe0ebf7e7f",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-29T17:00:00Z",
+    "home_team": "PAOK",
+    "away_team": "Olympiakos",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.1,
+      "consensus_agreed": true,
+      "spread": 0.04
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "d20ede55e54ed7b55fdc36ca373727c0",
     "league_code": "E0",
     "league_name": "Premier League",
@@ -384,6 +416,22 @@
     "status": "PENDING"
   },
   {
+    "match_id": "2f29452aaa931014c7622e379f2ededf",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-29T15:30:00Z",
+    "home_team": "OFI Crete",
+    "away_team": "Levadeiakos",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 83.7,
+      "consensus_agreed": true,
+      "spread": 0.037
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "69fc06d019491be2aa1bf69b8f8041e3",
     "league_code": "SP1",
     "league_name": "La Liga",
@@ -411,6 +459,38 @@
       "confidence": 85.0,
       "consensus_agreed": true,
       "spread": 0.035
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "f4e0fc8915fb4247dc56532193923553",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-11-29T15:00:00Z",
+    "home_team": "Hearts",
+    "away_team": "Celtic",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 88.1,
+      "consensus_agreed": true,
+      "spread": 0.006
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c9b2f739a4012e8145801bd1091d2a28",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-29T15:00:00Z",
+    "home_team": "Atromitos",
+    "away_team": "Panathinaikos",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 85.1,
+      "consensus_agreed": true,
+      "spread": 0.048
     },
     "actual_score": null,
     "status": "PENDING"
@@ -608,6 +688,22 @@
     "status": "PENDING"
   },
   {
+    "match_id": "bcf1bfc44adf70bf134bd132c4a5ba87",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-29T12:00:00Z",
+    "home_team": "Swansea",
+    "away_team": "Cardiff",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 85.5,
+      "consensus_agreed": true,
+      "spread": 0.017
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "d3d47b94324eb7cde85bd93993437d1c",
     "league_code": "I1",
     "league_name": "Serie A",
@@ -800,6 +896,54 @@
     "status": "PENDING"
   },
   {
+    "match_id": "aaa86a483888836242da663a46957894",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2026-11-28T19:45:00Z",
+    "home_team": "Le Mans",
+    "away_team": "Lille",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 74.8,
+      "consensus_agreed": true,
+      "spread": 0.055
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "ee7e0fb3eb049d403134cefaf634c7d5",
+    "league_code": "P1",
+    "league_name": "Liga Portugal",
+    "kickoff_utc": "2026-11-28T18:00:00Z",
+    "home_team": "Academico Viseu",
+    "away_team": "Alverca",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 83.4,
+      "consensus_agreed": true,
+      "spread": 0.014
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "5f7e6d0f2a70eb2f5683bb086feb0fa5",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-28T18:00:00Z",
+    "home_team": "Kifisia",
+    "away_team": "Kalamata",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.7,
+      "consensus_agreed": true,
+      "spread": 0.013
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "8031222f3f3e8384a69c0ca5e1166458",
     "league_code": "N1",
     "league_name": "Eredivisie",
@@ -811,6 +955,22 @@
       "confidence": 89.2,
       "consensus_agreed": true,
       "spread": 0.028
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "58febae06fd11907b3e40d7ac7c4fbfd",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-11-28T17:45:00Z",
+    "home_team": "Motherwell",
+    "away_team": "Hibernian",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.0,
+      "consensus_agreed": true,
+      "spread": 0.009
     },
     "actual_score": null,
     "status": "PENDING"
@@ -1040,6 +1200,214 @@
     "status": "PENDING"
   },
   {
+    "match_id": "15fc58a442321c2a85f7a814466c0ab9",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Birmingham",
+    "away_team": "Wolves",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.0,
+      "consensus_agreed": true,
+      "spread": 0.01
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "b67372e7107fdd259a978e614711e657",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "West Brom",
+    "away_team": "Bristol City",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.2,
+      "consensus_agreed": true,
+      "spread": 0.021
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "3f93526d7c8e0ca84734aea60c13900a",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Millwall",
+    "away_team": "Burnley",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.8,
+      "consensus_agreed": true,
+      "spread": 0.016
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "82ef491ed2f8399e4ccec9f5d8315cee",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Derby",
+    "away_team": "Watford",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.8,
+      "consensus_agreed": true,
+      "spread": 0.012
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "9cd8c682c6864b59a7f1a58964083e08",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Wrexham",
+    "away_team": "Portsmouth",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 82.6,
+      "consensus_agreed": true,
+      "spread": 0.028
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "dc42f49649c5329c2c47f94fc4ca0c89",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "QPR",
+    "away_team": "Sheffield United",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.0,
+      "consensus_agreed": true,
+      "spread": 0.003
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c836236766f7859e3c1d61caa581abe1",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "West Ham",
+    "away_team": "Bristol City",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.3,
+      "consensus_agreed": true,
+      "spread": 0.007
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "dfce7c648af34f7903af25e12fdf642c",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Aberdeen",
+    "away_team": "Dundee",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.4,
+      "consensus_agreed": true,
+      "spread": 0.006
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "7e33e06f41e2ee0bf670b339b1695e27",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Dundee United",
+    "away_team": "St Johnstone",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 85.7,
+      "consensus_agreed": true,
+      "spread": 0.004
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "70f63338813a85a8b5fb34850c592609",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Rangers",
+    "away_team": "Falkirk",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 87.2,
+      "consensus_agreed": true,
+      "spread": 0.006
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c0d70038ead0d74524e545aa4230f7ae",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "St Mirren",
+    "away_team": "Kilmarnock",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 84.1,
+      "consensus_agreed": true,
+      "spread": 0.011
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "6e7a15b6223d53d78d65ade4afbe2870",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Volos NFC",
+    "away_team": "Asteras Tripolis",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 83.8,
+      "consensus_agreed": true,
+      "spread": 0.017
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "1c75bcffafda3cb3e9e1199e6f464f35",
+    "league_code": "G1",
+    "league_name": "Greece Super League",
+    "kickoff_utc": "2026-11-28T15:00:00Z",
+    "home_team": "Iraklis",
+    "away_team": "Panetolikos",
+    "best_pick": {
+      "market": "1X",
+      "confidence": 81.4,
+      "consensus_agreed": true,
+      "spread": 0.015
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "2c30e2ebaf6c30aaa4e3fb56cffa6a29",
     "league_code": "D1",
     "league_name": "Bundesliga",
@@ -1152,6 +1520,54 @@
     "status": "PENDING"
   },
   {
+    "match_id": "a1d96ec37a8b7022ef39a7755a655243",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T12:30:00Z",
+    "home_team": "Blackburn",
+    "away_team": "Charlton",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.1,
+      "consensus_agreed": true,
+      "spread": 0.023
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "d2bc2d3b4a81177cb6b86f4add6ff81f",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T12:30:00Z",
+    "home_team": "Lincoln",
+    "away_team": "Wolves",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.8,
+      "consensus_agreed": true,
+      "spread": 0.026
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "d47bc722be164b3a733434e89f224654",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-28T12:30:00Z",
+    "home_team": "Preston",
+    "away_team": "Norwich",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.7,
+      "consensus_agreed": true,
+      "spread": 0.009
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "abfc6851b152aecbb4bf84a348967f69",
     "league_code": "P1",
     "league_name": "Liga Portugal",
@@ -1179,6 +1595,22 @@
       "confidence": 76.2,
       "consensus_agreed": true,
       "spread": 0.039
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "32b8e3ea76d9d8b2b36577063d40862e",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-11-27T20:00:00Z",
+    "home_team": "Southampton",
+    "away_team": "Middlesbrough",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 86.8,
+      "consensus_agreed": true,
+      "spread": 0.002
     },
     "actual_score": null,
     "status": "PENDING"
@@ -1227,6 +1659,22 @@
       "confidence": 78.9,
       "consensus_agreed": true,
       "spread": 0.02
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "698f4a7967ead89e10205a68ceb4bda4",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-11-27T19:30:00Z",
+    "home_team": "Werder Bremen",
+    "away_team": "M'gladbach",
+    "best_pick": {
+      "market": "1X",
+      "confidence": 83.1,
+      "consensus_agreed": true,
+      "spread": 0.016
     },
     "actual_score": null,
     "status": "PENDING"
