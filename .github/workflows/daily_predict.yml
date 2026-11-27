@@ -1,29 +1,29 @@
 name: Daily AI Match Predictor
 
 on:
-  schedule:
-    - cron: '0 8 * * *'
-    - cron: '45 10-21 * * *'
-  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * *'
+    - cron: '45 10-21 * * *'
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: write
 
 jobs:
-  predict:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt
-      - env:
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-        run: python run_daily.py
-      - run: |
-          git config --global user.name "GoldenAI Bot"
-          git config --global user.email "bot@users.noreply.github.com"
-          git add predictions.json history.json odds_history.json odds_cache.json
-          git commit -m "Update AI predictions v2" || exit 0
-          git push
+  predict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python run_daily.py
+      - run: |
+          git config --global user.name "GoldenAI Bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git add predictions.json history.json odds_history.json odds_cache.json
+          git commit -m "Update AI predictions v2" || exit 0
+          git push
