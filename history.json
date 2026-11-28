@@ -1340,8 +1340,8 @@
       "consensus_agreed": true,
       "spread": 0.053
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 5",
+    "status": "WON"
   },
   {
     "match_id": "4001fed3da6baa90d8b6278f43a77af1",
@@ -1372,8 +1372,8 @@
       "consensus_agreed": true,
       "spread": 0.063
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "d583b1676d961c26794a3ccedf7edffb",
@@ -1388,8 +1388,8 @@
       "consensus_agreed": true,
       "spread": 0.024
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 0",
+    "status": "WON"
   },
   {
     "match_id": "4adcfcfea85a2d5dbbd487aa2a9fd9c3",
@@ -1404,8 +1404,8 @@
       "consensus_agreed": true,
       "spread": 0.005
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 2",
+    "status": "WON"
   },
   {
     "match_id": "33d92dabbd2606dfe9d31058f7b20cc8",
@@ -1436,8 +1436,8 @@
       "consensus_agreed": true,
       "spread": 0.034
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 4",
+    "status": "WON"
   },
   {
     "match_id": "0bc17a3c7d8153e72b94688960cc603a",
@@ -1516,8 +1516,8 @@
       "consensus_agreed": true,
       "spread": 0.016
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "82ef491ed2f8399e4ccec9f5d8315cee",
@@ -1548,8 +1548,8 @@
       "consensus_agreed": true,
       "spread": 0.028
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "dc42f49649c5329c2c47f94fc4ca0c89",
@@ -1596,8 +1596,8 @@
       "consensus_agreed": true,
       "spread": 0.006
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 0",
+    "status": "WON"
   },
   {
     "match_id": "7e33e06f41e2ee0bf670b339b1695e27",
@@ -1612,8 +1612,8 @@
       "consensus_agreed": true,
       "spread": 0.004
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 7",
+    "status": "WON"
   },
   {
     "match_id": "70f63338813a85a8b5fb34850c592609",
@@ -1628,8 +1628,8 @@
       "consensus_agreed": true,
       "spread": 0.006
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "WON"
   },
   {
     "match_id": "c0d70038ead0d74524e545aa4230f7ae",
@@ -1644,8 +1644,8 @@
       "consensus_agreed": true,
       "spread": 0.011
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 4",
+    "status": "WON"
   },
   {
     "match_id": "6e7a15b6223d53d78d65ade4afbe2870",
@@ -1676,8 +1676,8 @@
       "consensus_agreed": true,
       "spread": 0.015
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "2c30e2ebaf6c30aaa4e3fb56cffa6a29",
@@ -1692,8 +1692,8 @@
       "consensus_agreed": true,
       "spread": 0.037
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "5 - 0",
+    "status": "WON"
   },
   {
     "match_id": "3b025a029f51fbeb9580a178d0612f50",
@@ -1724,8 +1724,8 @@
       "consensus_agreed": true,
       "spread": 0.042
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "8 - 1",
+    "status": "WON"
   },
   {
     "match_id": "365e1a00908ab1cd5a51a53ede2b86b2",
@@ -1740,8 +1740,8 @@
       "consensus_agreed": true,
       "spread": 0.009
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "WON"
   },
   {
     "match_id": "af3432ca724da03d38f0ff4e62045e4c",
@@ -1756,8 +1756,8 @@
       "consensus_agreed": true,
       "spread": 0.011
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "c81520b9a9794749cfdab57f89bdeb16",
@@ -1772,8 +1772,8 @@
       "consensus_agreed": true,
       "spread": 0.03
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "f0f0492939c4f06ff9a4f1b9334d510f",
@@ -1788,8 +1788,8 @@
       "consensus_agreed": true,
       "spread": 0.005
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 1",
+    "status": "WON"
   },
   {
     "match_id": "a1d96ec37a8b7022ef39a7755a655243",
