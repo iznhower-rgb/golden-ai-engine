@@ -816,6 +816,22 @@
     "status": "PENDING"
   },
   {
+    "match_id": "09bb0ba9a9025d64fed410375c0c8f80",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-11-29T14:05:00Z",
+    "home_team": "Sunderland",
+    "away_team": "Tottenham",
+    "best_pick": {
+      "market": "Over 1.5",
+      "confidence": 74.6,
+      "consensus_agreed": true,
+      "spread": 0.027
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "dc63586a1b1d938a461d71bf5b36d982",
     "league_code": "I1",
     "league_name": "Serie A",
@@ -1836,8 +1852,8 @@
       "consensus_agreed": true,
       "spread": 0.041
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 2",
+    "status": "LOST"
   },
   {
     "match_id": "40d95e660c301c2d8a5a7a6317017b65",
@@ -1852,8 +1868,8 @@
       "consensus_agreed": true,
       "spread": 0.039
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 2",
+    "status": "WON"
   },
   {
     "match_id": "32b8e3ea76d9d8b2b36577063d40862e",
@@ -1868,8 +1884,8 @@
       "consensus_agreed": true,
       "spread": 0.002
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 0",
+    "status": "WON"
   },
   {
     "match_id": "e9a663f13e7503c0ac20a54804338b60",
@@ -1884,8 +1900,8 @@
       "consensus_agreed": true,
       "spread": 0.07
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "02ff879cf54f6d1fec2664efee0431db",
@@ -1900,8 +1916,8 @@
       "consensus_agreed": true,
       "spread": 0.02
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 0",
+    "status": "WON"
   },
   {
     "match_id": "dcff8b9a58479664e15d7e175fbeb6ba",
@@ -1932,8 +1948,8 @@
       "consensus_agreed": true,
       "spread": 0.016
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 3",
+    "status": "WON"
   },
   {
     "match_id": "7aa2e13c09deb4fbd70e62312e82a514",
@@ -1948,8 +1964,8 @@
       "consensus_agreed": true,
       "spread": 0.042
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "WON"
   },
   {
     "match_id": "ffcd87d9e41dbce42bd91952669b2e47",
@@ -1964,8 +1980,8 @@
       "consensus_agreed": true,
       "spread": 0.011
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 2",
+    "status": "WON"
   },
   {
     "match_id": "b50ce64bf9ca7a1a03eb6b9d534e93ce",
