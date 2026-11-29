@@ -1436,8 +1436,8 @@
       "consensus_agreed": true,
       "spread": 0.041
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 4",
+    "status": "WON"
   },
   {
     "match_id": "ab87184803a63f7b679f1d12b01c3271",
