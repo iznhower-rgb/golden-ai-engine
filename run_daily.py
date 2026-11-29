@@ -767,4 +767,24 @@ with open('history.json', 'w', encoding='utf-8') as f: json.dump(history_list, f
 with open('odds_history.json', 'w', encoding='utf-8') as f: json.dump(odds_hist, f, ensure_ascii=False, indent=2)
 with open('odds_cache.json', 'w', encoding='utf-8') as f: json.dump(odds_cache, f, ensure_ascii=False)
 with open('pitch_stats_cache.json', 'w', encoding='utf-8') as f: json.dump(pitch_cache, f, ensure_ascii=False)
+
+NTFY_TOPIC = os.environ.get('NTFY_TOPIC', '').strip()
+if NTFY_TOPIC:
+    ntfy_sent = set(load_json('ntfy_sent.json', []))
+    for p_item in predictions_out:
+        bp = p_item['best_pick']
+        try:
+            if p_item['lineup_confirmed'] and f"L_{p_item['match_id']}" not in ntfy_sent:
+                msg = f"التشكيلة مؤكدة ({p_item['lineup']['formation_home'] or '-'} vs {p_item['lineup']['formation_away'] or '-'}) | {bp['market']} ({bp['confidence']}% | Edge +{bp['edge_pct']}%)"
+                requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=msg.encode('utf-8'), headers={"Title": f"Lineup Ready: {p_item['home_team']} vs {p_item['away_team']}", "Priority": "high"}, timeout=8)
+                ntfy_sent.add(f"L_{p_item['match_id']}")
+            elif p_item['is_vip_consensus'] and f"V_{p_item['match_id']}" not in ntfy_sent:
+                msg = f"{bp['market']} ({bp['confidence']}% | @{bp.get('odds') or '-'} | Edge +{bp['edge_pct']}%)"
+                requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=msg.encode('utf-8'), headers={"Title": f"VIP Value: {p_item['home_team']} vs {p_item['away_team']}"}, timeout=8)
+                ntfy_sent.add(f"V_{p_item['match_id']}")
+        except Exception:
+            pass
+    with open('ntfy_sent.json', 'w', encoding='utf-8') as f:
+        json.dump(list(ntfy_sent)[-400:], f)
+
 print(f"✅ v4.0 جاهز! مباريات: {len(predictions_out)} | تشكيلات: {stats_out['lineups_confirmed_count']} | ROI: {roi_pct}%")

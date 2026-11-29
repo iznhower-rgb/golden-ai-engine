@@ -21,10 +21,11 @@ jobs:
       - env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           PITCH_API_KEY: ${{ secrets.PITCH_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python run_daily.py
       - run: |
           git config --global user.name "GoldenAI Bot"
           git config --global user.email "bot@users.noreply.github.com"
-          git add predictions.json history.json odds_history.json odds_cache.json pitch_stats_cache.json
+          git add predictions.json history.json odds_history.json odds_cache.json pitch_stats_cache.json ntfy_sent.json
           git commit -m "Update AI predictions v3.5" || exit 0
           git push
