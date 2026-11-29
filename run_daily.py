@@ -1,5 +1,5 @@
 import os, json, math, difflib, unicodedata, warnings
-from collections import deque
+from collections import deque, Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 
@@ -74,28 +74,30 @@ def haversine_km(lat1, lon1, lat2, lon2):
 def get_travel_km(home_name, away_name, lc):
     ch = TEAM_COORDS.get(clean_str(home_name), LEAGUE_CENTERS.get(lc, (48.0, 4.0)))
     ca = TEAM_COORDS.get(clean_str(away_name), LEAGUE_CENTERS.get(lc, (48.0, 4.0)))
-    if ch == ca: return 220
-    return max(15, haversine_km(ca[0], ca[1], ch[0], ch[1]))
+    return 220 if ch == ca else max(15, haversine_km(ca[0], ca[1], ch[0], ch[1]))
 
 TEAM_ALIAS = {
-    'man united': 'manchester united', 'man city': 'manchester city',
+    'man united': 'manchester united', 'man utd': 'manchester united', 'man city': 'manchester city',
     'nott m forest': 'nottingham forest', 'nottingham': 'nottingham forest',
     'wolves': 'wolverhampton wanderers', 'spurs': 'tottenham hotspur', 'tottenham': 'tottenham hotspur',
-    'newcastle': 'newcastle united', 'west ham': 'west ham united', 'brighton': 'brighton and hove albion',
-    'leicester': 'leicester city', 'ipswich': 'ipswich town', 'sheff united': 'sheffield united',
-    'ath madrid': 'atletico madrid', 'ath bilbao': 'athletic bilbao', 'betis': 'real betis',
-    'sociedad': 'real sociedad', 'celta': 'celta vigo', 'espanol': 'espanyol', 'vallecano': 'rayo vallecano',
-    'bayern munich': 'bayern munich', 'dortmund': 'borussia dortmund', 'leverkusen': 'bayer leverkusen',
-    'm gladbach': 'borussia monchengladbach', 'ein frankfurt': 'eintracht frankfurt',
-    'inter': 'inter milan', 'milan': 'ac milan', 'paris sg': 'paris saint germain', 'st etienne': 'saint etienne',
+    'newcastle': 'newcastle united', 'west ham': 'west ham united',
+    'brighton': 'brighton and hove albion', 'leicester': 'leicester city', 'ipswich': 'ipswich town',
+    'sheff united': 'sheffield united', 'sheff wed': 'sheffield wednesday', 'west brom': 'west bromwich albion',
+    'ath madrid': 'atletico madrid', 'ath bilbao': 'athletic bilbao', 'athletic club': 'athletic bilbao',
+    'betis': 'real betis', 'sociedad': 'real sociedad', 'celta': 'celta vigo', 'espanol': 'espanyol',
+    'vallecano': 'rayo vallecano', 'bayern munich': 'bayern munich', 'bayern munchen': 'bayern munich',
+    'dortmund': 'borussia dortmund', 'leverkusen': 'bayer leverkusen', 'm gladbach': 'borussia monchengladbach',
+    'ein frankfurt': 'eintracht frankfurt', 'inter': 'inter milan', 'internazionale': 'inter milan',
+    'milan': 'ac milan', 'paris sg': 'paris saint germain', 'psg': 'paris saint germain', 'st etienne': 'saint etienne',
     'az alkmaar': 'az', 'psv eindhoven': 'psv', 'fc porto': 'porto', 'sporting cp': 'sporting lisbon',
     'sp lisbon': 'sporting lisbon', 'club brugge': 'brugge', 'standard': 'standard liege',
-    'olympiakos': 'olympiacos', 'paok': 'paok salonika', 'aek': 'aek athens'
+    'olympiakos': 'olympiacos', 'paok': 'paok salonika', 'aek': 'aek athens', 'hearts': 'heart of midlothian'
 }
 
 def clean_str(s):
     if not isinstance(s, str): return ""
     s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode('ascii').lower().strip()
+    s = s.replace('&', ' and ')
     for ch in ['.', '-', "'", '_']: s = s.replace(ch, ' ')
     tokens = [w for w in s.split() if w not in {'fc', 'cf', 'sc', 'ac', 'afc', 'ssc', 'sv', 'vfb', '1', '04', '05'}]
     joined = ' '.join(tokens)
@@ -126,20 +128,19 @@ def extract_pitch_stats_dict(periods):
             if p.get('period') == 'All': break
     return res
 
-print("1. سحب بيانات PitchAPI الحقيقية (xG, xGOT/PSxG, xT, PPDA, الحكام, الشعارات)...")
-pitch_cache = load_json('pitch_stats_cache.json', {'matches': {}, 'team_logos': {}})
-uefa_dates = {}
-pitch_upcoming = {}
+print("1. سحب بيانات PitchAPI (xG, PSxG, xT, PPDA, التشكيلات المعتادة)...")
+pitch_cache = load_json('pitch_stats_cache.json', {'matches': {}, 'team_logos': {}, 'team_xi': {}})
+pitch_cache.setdefault('team_xi', {})
+pitch_cache.setdefault('team_logos', {})
+uefa_dates, pitch_upcoming = {}, {}
 
 if PITCH_API_KEY:
-    # كشف معرف الدوري البلجيكي ديناميكياً إذا لم يُحدد
     if LEAGUES['B1'][3] is None:
         try:
             rl = requests.get("https://api.pitchapi.dev/v1/leagues", headers=PITCH_HEADERS, timeout=15).json()
             for lg in rl.get('data', {}).get('leagues', []):
                 if lg.get('country_code') == 'BEL' and 'pro league' in lg.get('name', '').lower() and 'challenger' not in lg.get('name', '').lower():
-                    LEAGUES['B1'] = (LEAGUES['B1'][0], LEAGUES['B1'][1], LEAGUES['B1'][2], lg['id'])
-                    break
+                    LEAGUES['B1'] = (LEAGUES['B1'][0], LEAGUES['B1'][1], LEAGUES['B1'][2], lg['id']); break
         except Exception: pass
 
     to_fetch = []
@@ -159,7 +160,6 @@ if PITCH_API_KEY:
                     pitch_upcoming[(lc, clean_str(hn), clean_str(an))] = m
         except Exception: pass
 
-    # سحب مباريات الأبطال والأوروبي لحساب الإرهاق القاري
     for u_code, u_id in UEFA_LEAGUES.items():
         try:
             ru = requests.get(f"https://api.pitchapi.dev/v1/leagues/{u_id}/matches", headers=PITCH_HEADERS, params={'season': '2026/2027'}, timeout=15)
@@ -167,9 +167,7 @@ if PITCH_API_KEY:
             for m in ru.json().get('data', {}).get('matches', []):
                 dt_str = m.get('date')
                 if not dt_str: continue
-                for side in ('home_team', 'away_team'):
-                    tn = clean_str(m[side]['name'])
-                    uefa_dates.setdefault(tn, []).append(dt_str)
+                for side in ('home_team', 'away_team'): uefa_dates.setdefault(clean_str(m[side]['name']), []).append(dt_str)
         except Exception: pass
 
     def fetch_single_pitch_match(item):
@@ -177,41 +175,36 @@ if PITCH_API_KEY:
         mid = m['id']
         r_det = requests.get(f"https://api.pitchapi.dev/v1/matches/{mid}", headers=PITCH_HEADERS, timeout=12).json().get('data', {})
         r_st = requests.get(f"https://api.pitchapi.dev/v1/matches/{mid}/stats", headers=PITCH_HEADERS, timeout=12).json().get('data', {})
+        r_lu = requests.get(f"https://api.pitchapi.dev/v1/matches/{mid}/lineups", headers=PITCH_HEADERS, timeout=12).json().get('data', {})
         st = extract_pitch_stats_dict(r_st.get('periods', []))
-        xg = st.get('expected_goals', (None, None))
-        xgot = st.get('expected_goals_on_target', (None, None))
-        box = st.get('touches_opp_box', (15.0, 12.0))
-        big = st.get('big_chance', (1.0, 1.0))
-        sib = st.get('shots_inside_box', (5.0, 4.0))
-        ohp = st.get('opposition_half_passes', (150.0, 130.0))
-        pas = st.get('passes', (400.0, 380.0))
-        tck = st.get('matchstats.headers.tackles', (12.0, 12.0))
-        itc = st.get('interceptions', (9.0, 9.0))
-        fls = st.get('fouls', (11.0, 11.0))
-        yc = st.get('yellow_cards', (2.0, 2.0))
-
+        xg, xgot = st.get('expected_goals', (None, None)), st.get('expected_goals_on_target', (None, None))
+        box, big, sib = st.get('touches_opp_box', (15.0, 12.0)), st.get('big_chance', (1.0, 1.0)), st.get('shots_inside_box', (5.0, 4.0))
+        ohp, pas = st.get('opposition_half_passes', (150.0, 130.0)), st.get('passes', (400.0, 380.0))
+        tck, itc, fls, yc = st.get('matchstats.headers.tackles', (12.0, 12.0)), st.get('interceptions', (9.0, 9.0)), st.get('fouls', (11.0, 11.0)), st.get('yellow_cards', (2.0, 2.0))
         xt_h = round(0.04 * box[0] + 0.35 * big[0] + 0.08 * sib[0] + 0.003 * ohp[0], 3)
         xt_a = round(0.04 * box[1] + 0.35 * big[1] + 0.08 * sib[1] + 0.003 * ohp[1], 3)
-        ppda_h = round(pas[1] / max(1.0, tck[0] + itc[0] + fls[0]), 2)
-        ppda_a = round(pas[0] / max(1.0, tck[1] + itc[1] + fls[1]), 2)
+        ppda_h, ppda_a = round(pas[1] / max(1.0, tck[0] + itc[0] + fls[0]), 2), round(pas[0] / max(1.0, tck[1] + itc[1] + fls[1]), 2)
+        xi_h = [p['player_id'] for p in ((r_lu.get('home') or {}).get('starters') or []) if p.get('player_id')]
+        xi_a = [p['player_id'] for p in ((r_lu.get('away') or {}).get('starters') or []) if p.get('player_id')]
         return mid, {
             'lc': lc, 'date': m['date'], 'h': clean_str(m['home_team']['name']), 'a': clean_str(m['away_team']['name']),
             'sh': m.get('score_home'), 'sa': m.get('score_away'),
             'xg_h': xg[0], 'xg_a': xg[1], 'xgot_h': xgot[0], 'xgot_a': xgot[1],
             'xt_h': xt_h, 'xt_a': xt_a, 'ppda_h': ppda_h, 'ppda_a': ppda_a,
-            'ref': r_det.get('referee'), 'cards_tot': yc[0] + yc[1]
+            'ref': r_det.get('referee'), 'cards_tot': yc[0] + yc[1], 'xi_h': xi_h, 'xi_a': xi_a
         }
 
-    # سحب أحدث 180 مباراة جديدة بالتوازي في ~12 ثانية
     to_fetch.sort(key=lambda x: x[1].get('date', ''), reverse=True)
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futs = [pool.submit(fetch_single_pitch_match, it) for it in to_fetch[:180]]
-        for fut in as_completed(futs):
+        for fut in as_completed([pool.submit(fetch_single_pitch_match, it) for it in to_fetch[:120]]):
             try:
                 mid, rec = fut.result()
                 pitch_cache['matches'][mid] = rec
+                for t_key, xi_ids in [(rec['h'], rec['xi_h']), (rec['a'], rec['xi_a'])]:
+                    if xi_ids:
+                        counts = pitch_cache['team_xi'].setdefault(t_key, {})
+                        for pid in xi_ids: counts[pid] = counts.get(pid, 0) + 1
             except Exception: pass
-    print(f"   -> إجمالي مباريات PitchAPI المخزنة بـ xG و PSxG و xT: {len(pitch_cache['matches'])}")
 
 def dixon_coles_probs(exp_h, exp_a, rho=-0.08, max_g=7):
     exp_h, exp_a = float(np.clip(exp_h, 0.2, 4.5)), float(np.clip(exp_a, 0.2, 4.5))
@@ -229,8 +222,7 @@ def extract_sharp_probs(row):
     for cols in [('PSH', 'PSD', 'PSA'), ('AvgH', 'AvgD', 'AvgA'), ('B365H', 'B365D', 'B365A')]:
         h, d, a = row.get(cols[0]), row.get(cols[1]), row.get(cols[2])
         if pd.notna(h) and pd.notna(d) and pd.notna(a) and h > 1.0 and d > 1.0 and a > 1.0:
-            inv = np.array([1/h, 1/d, 1/a]); p = inv / inv.sum()
-            return float(p[0]), float(p[1]), float(p[2])
+            inv = np.array([1/h, 1/d, 1/a]); p = inv / inv.sum(); return float(p[0]), float(p[1]), float(p[2])
     return np.nan, np.nan, np.nan
 
 def extract_over25_prob(row):
@@ -240,7 +232,6 @@ def extract_over25_prob(row):
             inv = np.array([1/o, 1/u]); return float((inv / inv.sum())[0])
     return np.nan
 
-print("2. سحب التاريخ من Football-Data ودمج مؤشرات PitchAPI...")
 frames = []
 cols_keep = ['Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'HS', 'AS', 'HST', 'AST', 'HC', 'AC',
              'HY', 'AY', 'HR', 'AR', 'Referee', 'B365H', 'B365D', 'B365A', 'PSH', 'PSD', 'PSA',
@@ -257,13 +248,9 @@ for s in SEASONS:
         except Exception: pass
 
 raw_df = pd.concat(frames, ignore_index=True).sort_values('Date').reset_index(drop=True)
-
-# فهرسة سريعة لمباريات PitchAPI لمطابقتها بالتاريخ والفرق
-pitch_lookup = {}
-for rec in pitch_cache['matches'].values():
-    pitch_lookup[(rec['lc'], rec['date'], rec['h'], rec['a'])] = rec
-
+pitch_lookup = {(r['lc'], r['date'], r['h'], r['a']): r for r in pitch_cache['matches'].values()}
 league_avg, teams, ref_stats, league_teams = {}, {}, {}, {lc: set() for lc in LEAGUES}
+
 def get_team(name, season):
     if name not in teams:
         teams[name] = {
@@ -284,8 +271,7 @@ def get_team(name, season):
 def played_uefa_recently(team_clean, ref_date_str):
     ref_d = pd.to_datetime(ref_date_str)
     for ds in uefa_dates.get(team_clean, []):
-        diff = (ref_d - pd.to_datetime(ds)).days
-        if 1 <= diff <= 7: return 1
+        if 1 <= (ref_d - pd.to_datetime(ds)).days <= 7: return 1
     return 0
 
 alpha_ema, lr_strength, feature_rows = 0.22, 0.08, []
@@ -300,7 +286,6 @@ for _, row in raw_df.iterrows():
     lg_h, lg_a = league_avg[lc]
     ht, at = get_team(h_name, season), get_team(a_name, season)
 
-    # مطابقة مع PitchAPI
     p_rec = None
     for dlt in [0, -1, 1]:
         d_str = (date + pd.Timedelta(days=dlt)).strftime('%Y-%m-%d')
@@ -308,10 +293,8 @@ for _, row in raw_df.iterrows():
 
     ref_name = (p_rec['ref'] if p_rec and p_rec.get('ref') else None) or (str(row['Referee']) if pd.notna(row.get('Referee')) else None)
     ref_avg_cards = ref_stats[ref_name]['avg'] if (ref_name and ref_name in ref_stats) else 3.8
-
     travel_km = get_travel_km(h_name, a_name, lc)
-    u_h = played_uefa_recently(ch, date.strftime('%Y-%m-%d'))
-    u_a = played_uefa_recently(ca, date.strftime('%Y-%m-%d'))
+    u_h, u_a = played_uefa_recently(ch, date.strftime('%Y-%m-%d')), played_uefa_recently(ca, date.strftime('%Y-%m-%d'))
 
     h_rest = min(14, (date - ht['dates'][-1]).days) if ht['dates'] else 7
     a_rest = min(14, (date - at['dates'][-1]).days) if at['dates'] else 7
@@ -334,8 +317,7 @@ for _, row in raw_df.iterrows():
         'att_h': ht['att_h'], 'def_h': ht['def_h'], 'att_a': ht['att_a'], 'def_a': ht['def_a'],
         'matchup_h': ht['att_h'] * at['def_a'], 'matchup_a': at['att_a'] * ht['def_h'],
         'h_xg_ema': ht['xg_for_ema'], 'h_xga_ema': ht['xg_ag_ema'], 'a_xg_ema': at['xg_for_ema'], 'a_xga_ema': at['xg_ag_ema'],
-        'h_xgot_ema': ht['xgot_for_ema'], 'a_xgot_ema': at['xgot_for_ema'],
-        'h_xt_ema': ht['xt_for_ema'], 'a_xt_ema': at['xt_for_ema'],
+        'h_xgot_ema': ht['xgot_for_ema'], 'a_xgot_ema': at['xgot_for_ema'], 'h_xt_ema': ht['xt_for_ema'], 'a_xt_ema': at['xt_for_ema'],
         'h_ppda_ema': ht['ppda_ema'], 'a_ppda_ema': at['ppda_ema'],
         'h_g_ema': ht['g_for_ema'], 'h_ga_ema': ht['g_ag_ema'], 'a_g_ema': at['g_for_ema'], 'a_ga_ema': at['g_ag_ema'],
         'h_sot_ema': ht['sot_ema'], 'a_sot_ema': at['sot_ema'], 'h_corners_ema': ht['corners_ema'], 'a_corners_ema': at['corners_ema'],
@@ -347,9 +329,7 @@ for _, row in raw_df.iterrows():
         'dc_p_h': p_h, 'dc_p_d': p_d, 'dc_p_a': p_a, 'dc_p_1x': p_h + p_d, 'dc_p_x2': p_a + p_d,
         'dc_p_o15': p_o15, 'dc_p_o25': p_o25, 'dc_p_btts': p_btts,
         'mkt_p_h': mkt_h, 'mkt_p_d': mkt_d, 'mkt_p_a': mkt_a, 'mkt_p_o25': mkt_o25,
-        'edge_dc_mkt_h': p_h - mkt_h if pd.notna(mkt_h) else np.nan,
-        'edge_dc_mkt_a': p_a - mkt_a if pd.notna(mkt_a) else np.nan,
-        'edge_dc_mkt_o25': p_o25 - mkt_o25 if pd.notna(mkt_o25) else np.nan,
+        'edge_dc_mkt_h': p_h - mkt_h if pd.notna(mkt_h) else np.nan, 'edge_dc_mkt_a': p_a - mkt_a if pd.notna(mkt_a) else np.nan, 'edge_dc_mkt_o25': p_o25 - mkt_o25 if pd.notna(mkt_o25) else np.nan,
         'y_home': 1 if hg > ag else 0, 'y_away': 1 if ag > hg else 0, 'y_1x': 1 if hg >= ag else 0, 'y_x2': 1 if ag >= hg else 0,
         'y_o15': 1 if (hg + ag) >= 2 else 0, 'y_o25': 1 if (hg + ag) >= 3 else 0, 'y_btts': 1 if (hg > 0 and ag > 0) else 0, 'y_u35': 1 if (hg + ag) <= 3 else 0,
     })
@@ -373,10 +353,8 @@ for _, row in raw_df.iterrows():
     at['xg_for_ema'] = (1 - alpha_ema) * at['xg_for_ema'] + alpha_ema * a_xg; at['xg_ag_ema'] = (1 - alpha_ema) * at['xg_ag_ema'] + alpha_ema * h_xg
     ht['xgot_for_ema'] = (1 - alpha_ema) * ht['xgot_for_ema'] + alpha_ema * h_xgot; at['xgot_for_ema'] = (1 - alpha_ema) * at['xgot_for_ema'] + alpha_ema * a_xgot
     if p_rec:
-        ht['xt_for_ema'] = (1 - alpha_ema) * ht['xt_for_ema'] + alpha_ema * p_rec['xt_h']
-        at['xt_for_ema'] = (1 - alpha_ema) * at['xt_for_ema'] + alpha_ema * p_rec['xt_a']
-        ht['ppda_ema'] = (1 - alpha_ema) * ht['ppda_ema'] + alpha_ema * p_rec['ppda_h']
-        at['ppda_ema'] = (1 - alpha_ema) * at['ppda_ema'] + alpha_ema * p_rec['ppda_a']
+        ht['xt_for_ema'] = (1 - alpha_ema) * ht['xt_for_ema'] + alpha_ema * p_rec['xt_h']; at['xt_for_ema'] = (1 - alpha_ema) * at['xt_for_ema'] + alpha_ema * p_rec['xt_a']
+        ht['ppda_ema'] = (1 - alpha_ema) * ht['ppda_ema'] + alpha_ema * p_rec['ppda_h']; at['ppda_ema'] = (1 - alpha_ema) * at['ppda_ema'] + alpha_ema * p_rec['ppda_a']
 
     ht['g_for_ema'] = (1 - alpha_ema) * ht['g_for_ema'] + alpha_ema * hg; ht['g_ag_ema'] = (1 - alpha_ema) * ht['g_ag_ema'] + alpha_ema * ag
     at['g_for_ema'] = (1 - alpha_ema) * at['g_for_ema'] + alpha_ema * ag; at['g_ag_ema'] = (1 - alpha_ema) * at['g_ag_ema'] + alpha_ema * hg
@@ -389,8 +367,7 @@ for _, row in raw_df.iterrows():
 
     c_tot = (float(row['HY']) + float(row['AY'])) if (pd.notna(row.get('HY')) and pd.notna(row.get('AY'))) else (p_rec['cards_tot'] if p_rec else 3.8)
     if ref_name:
-        rs = ref_stats.setdefault(ref_name, {'n': 0, 'avg': 3.8})
-        rs['n'] += 1; rs['avg'] = 0.85 * rs['avg'] + 0.15 * c_tot
+        rs = ref_stats.setdefault(ref_name, {'n': 0, 'avg': 3.8}); rs['n'] += 1; rs['avg'] = 0.85 * rs['avg'] + 0.15 * c_tot
 
     hp, ap = (3 if hg > ag else (1 if hg == ag else 0)), (3 if ag > hg else (1 if hg == ag else 0))
     ht['last5_pts'].append(hp); at['last5_pts'].append(ap)
@@ -413,17 +390,14 @@ MARKETS = {
     '1': ('y_home', 'dc_p_h'), '2': ('y_away', 'dc_p_a'), '1X': ('y_1x', 'dc_p_1x'), 'X2': ('y_x2', 'dc_p_x2'),
     'Over 1.5': ('y_o15', 'dc_p_o15'), 'Over 2.5': ('y_o25', 'dc_p_o25'), 'BTTS': ('y_btts', 'dc_p_btts'), 'Under 3.5': ('y_u35', 'dc_p_o25'),
 }
-
 split_idx = int(len(feat_df) * 0.85)
 tr_df, cal_df = feat_df.iloc[:split_idx], feat_df.iloc[split_idx:]
-print(f"3. تدريب المحرك الثلاثي على {len(feature_cols)} خاصية متقدمة...")
 models = {}
 for m_code, (y_col, dc_col) in MARKETS.items():
     m_xgb = xgb.XGBClassifier(n_estimators=280, max_depth=3, min_child_weight=15, learning_rate=0.025, subsample=0.8, colsample_bytree=0.75, reg_lambda=3.0, eval_metric='logloss', random_state=42, n_jobs=-1).fit(tr_df[feature_cols], tr_df[y_col])
     m_lgb = lgb.LGBMClassifier(n_estimators=280, num_leaves=10, max_depth=3, min_child_samples=35, learning_rate=0.025, subsample=0.8, colsample_bytree=0.75, reg_lambda=3.0, random_state=42, verbose=-1, n_jobs=-1).fit(tr_df[feature_cols], tr_df[y_col])
     dc_cal = (1.0 - cal_df[dc_col].values) if m_code == 'Under 3.5' else cal_df[dc_col].values
-    meta_X = np.column_stack([dc_cal, m_xgb.predict_proba(cal_df[feature_cols])[:, 1], m_lgb.predict_proba(cal_df[feature_cols])[:, 1]])
-    meta = CalibratedClassifierCV(LogisticRegression(C=1.0), method='sigmoid', cv=5).fit(meta_X, cal_df[y_col])
+    meta = CalibratedClassifierCV(LogisticRegression(C=1.0), method='sigmoid', cv=5).fit(np.column_stack([dc_cal, m_xgb.predict_proba(cal_df[feature_cols])[:, 1], m_lgb.predict_proba(cal_df[feature_cols])[:, 1]]), cal_df[y_col])
     models[m_code] = (m_xgb, m_lgb, meta, dc_col)
 
 def match_team_name(api_name, league_code):
@@ -431,15 +405,30 @@ def match_team_name(api_name, league_code):
     if not known: return None
     norm_api, norm_map = clean_str(api_name), {clean_str(k): k for k in known}
     if norm_api in norm_map: return norm_map[norm_api]
-    close = difflib.get_close_matches(norm_api, list(norm_map.keys()), n=1, cutoff=0.52)
+    close = difflib.get_close_matches(norm_api, list(norm_map.keys()), n=1, cutoff=0.50)
     return norm_map[close[0]] if close else None
+
+def find_team_logo(team_clean):
+    if team_clean in pitch_cache['team_logos']: return pitch_cache['team_logos'][team_clean]
+    close = difflib.get_close_matches(team_clean, list(pitch_cache['team_logos'].keys()), n=1, cutoff=0.65)
+    return pitch_cache['team_logos'][close[0]] if close else None
+
+def compute_xi_strength(team_clean, announced_ids):
+    if not announced_ids: return 1.0, 100
+    hist_counts = pitch_cache.get('team_xi', {}).get(team_clean, {})
+    if len(hist_counts) < 11: return 1.0, 100
+    core_11 = {pid for pid, _ in sorted(hist_counts.items(), key=lambda x: x[1], reverse=True)[:11]}
+    overlap = len(set(announced_ids) & core_11)
+    pct = int(round((overlap / 11.0) * 100))
+    # كل لاعب أساسي مفقود دون الـ 9 يؤثر بنسبة مدروسة على التقييم
+    factor = float(np.clip(0.84 + 0.16 * (overlap / 9.5), 0.84, 1.02))
+    return factor, pct
 
 odds_hist = load_json('odds_history.json', {})
 odds_cache = load_json('odds_cache.json', {'last_fetch_utc': None, 'events_by_league': {}})
 history_list = load_json('history.json', [])
 now_utc = datetime.now(timezone.utc)
 
-# تحديث النتائج المنتهية فوراً من PitchAPI + ESPN + Football-Data
 espn_finished, espn_upcoming = {}, {}
 d_start, d_end = (now_utc - timedelta(days=2)).strftime('%Y%m%d'), (now_utc + timedelta(days=4)).strftime('%Y%m%d')
 for lc, (_, _, espn_slug, _) in LEAGUES.items():
@@ -499,16 +488,33 @@ if need_odds_refresh and ODDS_API_KEY:
         except Exception: new_cache[lc] = odds_cache.get('events_by_league', {}).get(lc, [])
     odds_cache = {'last_fetch_utc': now_utc.isoformat(), 'remaining_credits': remaining_credits, 'events_by_league': new_cache}
 
-def fetch_lineup_and_meta(lc, hm, am, espn_slug, espn_eid, pitch_ev):
-    info = {'lineup_confirmed': False, 'form_h': None, 'form_a': None, 'inj_h': 0, 'inj_a': 0, 'ref': None, 'stadium': None}
+def find_pitch_upcoming_ev(lc, ch, ca):
+    if (lc, ch, ca) in pitch_upcoming: return pitch_upcoming[(lc, ch, ca)]
+    cands = [k for k in pitch_upcoming if k[0] == lc]
+    for _, ph, pa in cands:
+        if difflib.SequenceMatcher(None, ch, ph).ratio() > 0.68 and difflib.SequenceMatcher(None, ca, pa).ratio() > 0.68:
+            return pitch_upcoming[(lc, ph, pa)]
+    return None
+
+def fetch_lineup_and_meta(lc, ch, ca, espn_slug, espn_eid, pitch_ev):
+    info = {'lineup_confirmed': False, 'form_h': None, 'form_a': None, 'coach_h': None, 'coach_a': None,
+            'xi_h_names': [], 'xi_a_names': [], 'xi_h_ids': [], 'xi_a_ids': [], 'inj_h': 0, 'inj_a': 0, 'ref': None, 'stadium': None}
     if pitch_ev and PITCH_API_KEY:
         try:
             det = requests.get(f"https://api.pitchapi.dev/v1/matches/{pitch_ev['id']}", headers=PITCH_HEADERS, timeout=10).json().get('data', {})
             info['ref'], info['stadium'] = det.get('referee'), det.get('stadium')
             lu = requests.get(f"https://api.pitchapi.dev/v1/matches/{pitch_ev['id']}/lineups", headers=PITCH_HEADERS, timeout=10).json().get('data', {})
-            if lu.get('home_team', {}).get('formation'): info['form_h'] = lu['home_team']['formation']
-            if lu.get('away_team', {}).get('formation'): info['form_a'] = lu['away_team']['formation']
-            if lu.get('is_confirmed'): info['lineup_confirmed'] = True
+            lh, la = lu.get('home') or {}, lu.get('away') or {}
+            info['form_h'], info['form_a'] = lh.get('formation'), la.get('formation')
+            info['coach_h'] = (lh.get('coach') or {}).get('name')
+            info['coach_a'] = (la.get('coach') or {}).get('name')
+            sh, sa = lh.get('starters') or [], la.get('starters') or []
+            info['xi_h_names'] = [p.get('name', '') for p in sh if p.get('name')][:11]
+            info['xi_a_names'] = [p.get('name', '') for p in sa if p.get('name')][:11]
+            info['xi_h_ids'] = [p.get('player_id') for p in sh if p.get('player_id')]
+            info['xi_a_ids'] = [p.get('player_id') for p in sa if p.get('player_id')]
+            if lh.get('confirmed') and la.get('confirmed') and len(sh) >= 11 and len(sa) >= 11:
+                info['lineup_confirmed'] = True
         except Exception: pass
     if espn_eid:
         try:
@@ -518,8 +524,13 @@ def fetch_lineup_and_meta(lc, hm, am, espn_slug, espn_eid, pitch_ev):
             for idx_r, rost in enumerate(rosters[:2]):
                 side = rost.get('homeAway') or ('home' if idx_r == 0 else 'away')
                 st = [p for p in (rost.get('roster') or []) if p.get('starter')]
-                if side == 'home': cnt_h, info['form_h'] = len(st), info['form_h'] or rost.get('formation')
-                else: cnt_a, info['form_a'] = len(st), info['form_a'] or rost.get('formation')
+                names = [p.get('athlete', {}).get('displayName', '') for p in st if p.get('athlete', {}).get('displayName')]
+                if side == 'home':
+                    cnt_h = len(st); info['form_h'] = info['form_h'] or rost.get('formation')
+                    if not info['xi_h_names']: info['xi_h_names'] = names[:11]
+                else:
+                    cnt_a = len(st); info['form_a'] = info['form_a'] or rost.get('formation')
+                    if not info['xi_a_names']: info['xi_a_names'] = names[:11]
             if cnt_h >= 11 and cnt_a >= 11: info['lineup_confirmed'] = True
             injs = data.get('injuries') or []
             if len(injs) >= 2: info['inj_h'], info['inj_a'] = len(injs[0].get('injuries') or []), len(injs[1].get('injuries') or [])
@@ -533,18 +544,19 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
     for ev in odds_cache.get('events_by_league', {}).get(lc, []):
         try:
             kickoff = datetime.fromisoformat(ev['commence_time'].replace('Z', '+00:00'))
-            if not (now_utc - timedelta(minutes=20) <= kickoff <= horizon_utc): continue
+            if not (now_utc - timedelta(minutes=15) <= kickoff <= horizon_utc): continue
             h_matched, a_matched = match_team_name(ev['home_team'], lc), match_team_name(ev['away_team'], lc)
             if not h_matched or not a_matched: continue
 
             ht, at = teams[h_matched], teams[a_matched]
             ch, ca = clean_str(h_matched), clean_str(a_matched)
             lg_h, lg_a = league_avg[lc]
-            pitch_ev = pitch_upcoming.get((lc, ch, ca))
+            pitch_ev = find_pitch_upcoming_ev(lc, ch, ca)
             espn_eid = espn_upcoming.get((lc, h_matched, a_matched))
-            meta_info = {'lineup_confirmed': False, 'form_h': None, 'form_a': None, 'inj_h': 0, 'inj_a': 0, 'ref': None, 'stadium': None}
+            meta_info = {'lineup_confirmed': False, 'form_h': None, 'form_a': None, 'coach_h': None, 'coach_a': None,
+                         'xi_h_names': [], 'xi_a_names': [], 'xi_h_ids': [], 'xi_a_ids': [], 'inj_h': 0, 'inj_a': 0, 'ref': None, 'stadium': None}
             if (kickoff - now_utc) <= timedelta(hours=12):
-                meta_info = fetch_lineup_and_meta(lc, h_matched, a_matched, espn_slug, espn_eid, pitch_ev)
+                meta_info = fetch_lineup_and_meta(lc, ch, ca, espn_slug, espn_eid, pitch_ev)
 
             h_ol, d_ol, a_ol, o25_l, u25_l = [], [], [], [], []
             pin_h = pin_d = pin_a = pin_o25 = pin_u25 = None
@@ -585,26 +597,31 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             u_h, u_a = played_uefa_recently(ch, ko_str), played_uefa_recently(ca, ko_str)
             ref_name = meta_info['ref']
             ref_cards = ref_stats[ref_name]['avg'] if (ref_name and ref_name in ref_stats) else 3.8
-
             h_rest = min(14, (naive_ko - ht['dates'][-1]).days) if ht['dates'] else 7
             a_rest = min(14, (naive_ko - at['dates'][-1]).days) if at['dates'] else 7
             h_14d = sum(1 for d in ht['dates'] if (naive_ko - d).days <= 14) + u_h
             a_14d = sum(1 for d in at['dates'] if (naive_ko - d).days <= 14) + u_a
-            h_ppg5 = float(np.mean(ht['last5_pts'])) if ht['last5_pts'] else 1.35
-            a_ppg5 = float(np.mean(at['last5_pts'])) if at['last5_pts'] else 1.35
-            h_sppg = ht['season_pts'] / ht['season_games'] if ht['season_games'] > 0 else 1.35
-            a_sppg = at['season_pts'] / at['season_games'] if at['season_games'] > 0 else 1.35
+            h_ppg5, a_ppg5 = (float(np.mean(ht['last5_pts'])) if ht['last5_pts'] else 1.35), (float(np.mean(at['last5_pts'])) if at['last5_pts'] else 1.35)
+            h_sppg, a_sppg = (ht['season_pts'] / ht['season_games'] if ht['season_games'] > 0 else 1.35), (at['season_pts'] / at['season_games'] if at['season_games'] > 0 else 1.35)
 
-            exp_h = ht['att_h'] * at['def_a'] * lg_h * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
-            exp_a = at['att_a'] * ht['def_h'] * lg_a * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
+            # إعادة تقييم القوة الفعلية بعد صدور التشكيلة الرسمية!
+            xi_str_h, xi_pct_h = compute_xi_strength(ch, meta_info['xi_h_ids']) if meta_info['lineup_confirmed'] else (1.0, 100)
+            xi_str_a, xi_pct_a = compute_xi_strength(ca, meta_info['xi_a_ids']) if meta_info['lineup_confirmed'] else (1.0, 100)
+            eff_att_h, eff_def_h = ht['att_h'] * xi_str_h, ht['def_h'] / xi_str_h
+            eff_att_a, eff_def_a = at['att_a'] * xi_str_a, at['def_a'] / xi_str_a
+
+            exp_h = eff_att_h * eff_def_a * lg_h * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
+            exp_a = eff_att_a * eff_def_h * lg_a * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
             p_h, p_d, p_a, p_o15, p_o25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
 
             row_x = pd.DataFrame([{
-                'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'], 'elo_a': at['elo'], 'elo_diff': ht['elo'] - at['elo'],
-                'att_h': ht['att_h'], 'def_h': ht['def_h'], 'att_a': ht['att_a'], 'def_a': at['def_a'],
-                'matchup_h': ht['att_h'] * at['def_a'], 'matchup_a': at['att_a'] * ht['def_h'],
-                'h_xg_ema': ht['xg_for_ema'], 'h_xga_ema': ht['xg_ag_ema'], 'a_xg_ema': at['xg_for_ema'], 'a_xga_ema': at['xg_ag_ema'],
-                'h_xgot_ema': ht['xgot_for_ema'], 'a_xgot_ema': at['xgot_for_ema'], 'h_xt_ema': ht['xt_for_ema'], 'a_xt_ema': at['xt_for_ema'],
+                'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'] * xi_str_h, 'elo_a': at['elo'] * xi_str_a, 'elo_diff': (ht['elo'] * xi_str_h) - (at['elo'] * xi_str_a),
+                'att_h': eff_att_h, 'def_h': eff_def_h, 'att_a': eff_att_a, 'def_a': eff_def_a,
+                'matchup_h': eff_att_h * eff_def_a, 'matchup_a': eff_att_a * eff_def_h,
+                'h_xg_ema': ht['xg_for_ema'] * xi_str_h, 'h_xga_ema': ht['xg_ag_ema'] / xi_str_h,
+                'a_xg_ema': at['xg_for_ema'] * xi_str_a, 'a_xga_ema': at['xg_ag_ema'] / xi_str_a,
+                'h_xgot_ema': ht['xgot_for_ema'] * xi_str_h, 'a_xgot_ema': at['xgot_for_ema'] * xi_str_a,
+                'h_xt_ema': ht['xt_for_ema'] * xi_str_h, 'a_xt_ema': at['xt_for_ema'] * xi_str_a,
                 'h_ppda_ema': ht['ppda_ema'], 'a_ppda_ema': at['ppda_ema'],
                 'h_g_ema': ht['g_for_ema'], 'h_ga_ema': ht['g_ag_ema'], 'a_g_ema': at['g_for_ema'], 'a_ga_ema': at['g_ag_ema'],
                 'h_sot_ema': ht['sot_ema'], 'a_sot_ema': at['sot_ema'], 'h_corners_ema': ht['corners_ema'], 'a_corners_ema': at['corners_ema'],
@@ -616,9 +633,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                 'dc_p_h': p_h, 'dc_p_d': p_d, 'dc_p_a': p_a, 'dc_p_1x': p_h + p_d, 'dc_p_x2': p_a + p_d,
                 'dc_p_o15': p_o15, 'dc_p_o25': p_o25, 'dc_p_btts': p_btts,
                 'mkt_p_h': mkt_h, 'mkt_p_d': mkt_d, 'mkt_p_a': mkt_a, 'mkt_p_o25': mkt_o25,
-                'edge_dc_mkt_h': p_h - mkt_h if pd.notna(mkt_h) else np.nan,
-                'edge_dc_mkt_a': p_a - mkt_a if pd.notna(mkt_a) else np.nan,
-                'edge_dc_mkt_o25': p_o25 - mkt_o25 if pd.notna(mkt_o25) else np.nan,
+                'edge_dc_mkt_h': p_h - mkt_h if pd.notna(mkt_h) else np.nan, 'edge_dc_mkt_a': p_a - mkt_a if pd.notna(mkt_a) else np.nan, 'edge_dc_mkt_o25': p_o25 - mkt_o25 if pd.notna(mkt_o25) else np.nan,
             }])[feature_cols]
 
             market_preds = []
@@ -632,14 +647,24 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
 
             agreed = sorted([x for x in market_preds if x['consensus_agreed'] and x['confidence'] >= 70.0], key=lambda x: x['confidence'], reverse=True)
             best_pick = agreed[0] if agreed else sorted(market_preds, key=lambda x: x['confidence'], reverse=True)[0]
+            reeval_note = f"🔄 أُعيد التقييم بعد التشكيلة (اكتمال المضيف {xi_pct_h}% | الضيف {xi_pct_a}%)" if meta_info['lineup_confirmed'] else None
 
             predictions_out.append({
                 'match_id': mid, 'league_code': lc, 'league_name': lname, 'kickoff_utc': ev['commence_time'],
+                'espn_id': espn_eid, 'espn_slug': espn_slug,
                 'home_team': h_matched, 'away_team': a_matched,
-                'home_logo': pitch_cache['team_logos'].get(ch), 'away_logo': pitch_cache['team_logos'].get(ca),
+                'home_logo': find_team_logo(ch), 'away_logo': find_team_logo(ca),
                 'is_vip_consensus': len(agreed) > 0 and best_pick['confidence'] >= 78.0,
                 'lineup_confirmed': meta_info['lineup_confirmed'],
-                'lineup': {'formation_home': meta_info['form_h'], 'formation_away': meta_info['form_a'], 'injuries_home': meta_info['inj_h'], 'injuries_away': meta_info['inj_a']},
+                'reevaluated': meta_info['lineup_confirmed'],
+                'reeval_note': reeval_note,
+                'lineup': {
+                    'formation_home': meta_info['form_h'], 'formation_away': meta_info['form_a'],
+                    'coach_home': meta_info['coach_h'], 'coach_away': meta_info['coach_a'],
+                    'xi_pct_home': xi_pct_h, 'xi_pct_away': xi_pct_a,
+                    'starters_home': meta_info['xi_h_names'], 'starters_away': meta_info['xi_a_names'],
+                    'injuries_home': meta_info['inj_h'], 'injuries_away': meta_info['inj_a']
+                },
                 'best_pick': best_pick, 'high_confidence_picks': agreed, 'predicted_score': best_score,
                 'analytics': {
                     'elo_home': round(ht['elo']), 'elo_away': round(at['elo']),
@@ -680,4 +705,4 @@ with open('history.json', 'w', encoding='utf-8') as f: json.dump(history_list, f
 with open('odds_history.json', 'w', encoding='utf-8') as f: json.dump(odds_hist, f, ensure_ascii=False, indent=2)
 with open('odds_cache.json', 'w', encoding='utf-8') as f: json.dump(odds_cache, f, ensure_ascii=False)
 with open('pitch_stats_cache.json', 'w', encoding='utf-8') as f: json.dump(pitch_cache, f, ensure_ascii=False)
-print(f"✅ v3 جاهز! مباريات: {len(predictions_out)} | تشكيلات: {stats_out['lineups_confirmed_count']} | كاش PitchAPI: {len(pitch_cache['matches'])}")
+print(f"✅ v3.5 جاهز! مباريات: {len(predictions_out)} | تشكيلات مؤكدة: {stats_out['lineups_confirmed_count']}")

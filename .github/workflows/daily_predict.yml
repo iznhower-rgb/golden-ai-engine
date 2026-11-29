@@ -3,7 +3,7 @@ name: Daily AI Match Predictor
 on:
   schedule:
     - cron: '0 8 * * *'
-    - cron: '45 10-21 * * *'
+    - cron: '5,35 10-22 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,5 +26,5 @@ jobs:
           git config --global user.name "GoldenAI Bot"
           git config --global user.email "bot@users.noreply.github.com"
           git add predictions.json history.json odds_history.json odds_cache.json pitch_stats_cache.json
-          git commit -m "Update AI predictions v3" || exit 0
+          git commit -m "Update AI predictions v3.5" || exit 0
           git push
