@@ -282,8 +282,11 @@ if PITCH_API_KEY:
                 for t_key, cname in [(rec['h'], ch_c), (rec['a'], ca_c)]:
                     if cname:
                         c_st = pitch_cache['team_coaches'].get(t_key)
-                        if not c_st or c_st.get('coach') != cname: pitch_cache['team_coaches'][t_key] = {'coach': cname, 'games': 1}
-                        else: c_st['games'] = c_st.get('games', 1) + 1
+                        if not c_st: pitch_cache['team_coaches'][t_key] = {'coach': cname, 'games': 6, 'changed': False}
+                        elif c_st.get('coach') != cname: pitch_cache['team_coaches'][t_key] = {'coach': cname, 'games': 1, 'changed': True}
+                        else:
+                            c_st['games'] = c_st.get('games', 6) + 1
+                            if c_st['games'] > 4: c_st['changed'] = False
             except Exception: pass
 
 def dixon_coles_probs(exp_h, exp_a, rho=-0.08, max_g=7):
@@ -705,8 +708,9 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             weather_fac = 0.94 if (prec_mm >= 2.5 or wind_kmh >= 32.0) else 1.0
             weather_note = f"🌧️ {prec_mm}mm" if prec_mm >= 2.5 else (f"💨 {wind_kmh}km/h" if wind_kmh >= 32.0 else "☀️ صافٍ")
 
-            new_coach_h = (meta_info['coach_h'] and pitch_cache['team_coaches'].get(ch, {}).get('coach') not in (None, meta_info['coach_h'])) or (pitch_cache['team_coaches'].get(ch, {}).get('games', 10) <= 4)
-            new_coach_a = (meta_info['coach_a'] and pitch_cache['team_coaches'].get(ca, {}).get('coach') not in (None, meta_info['coach_a'])) or (pitch_cache['team_coaches'].get(ca, {}).get('games', 10) <= 4)
+            ch_rec, ca_rec = pitch_cache['team_coaches'].get(ch, {}), pitch_cache['team_coaches'].get(ca, {})
+            new_coach_h = bool((meta_info['coach_h'] and ch_rec.get('coach') and ch_rec.get('coach') != meta_info['coach_h']) or (ch_rec.get('changed') and ch_rec.get('games', 10) <= 4))
+            new_coach_a = bool((meta_info['coach_a'] and ca_rec.get('coach') and ca_rec.get('coach') != meta_info['coach_a']) or (ca_rec.get('changed') and ca_rec.get('games', 10) <= 4))
             coach_fac_h, coach_fac_a = (1.05 if new_coach_h else 1.0), (1.05 if new_coach_a else 1.0)
 
             xi_str_h, xi_pct_h, duo_h_note = compute_player_and_duo(ch, meta_info['xi_h_ids']) if meta_info['lineup_confirmed'] else (1.0, 100, None)
@@ -714,12 +718,14 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             eff_att_h, eff_def_h = ht['att_h'] * xi_str_h * coach_fac_h, ht['def_h'] / xi_str_h
             eff_att_a, eff_def_a = at['att_a'] * xi_str_a * coach_fac_a, at['def_a'] / xi_str_a
 
-            exp_h = eff_att_h * eff_def_a * lg_h * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
-            exp_a = eff_att_a * eff_def_h * lg_a * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
-            p_h, p_d, p_a, p_o25, p_u25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
-
             clash_set_h = ht['set_share_ema'] * (100.0 - at['aer_pct_ema']); clash_set_a = at['set_share_ema'] * (100.0 - ht['aer_pct_ema'])
             clash_press_h = max(0.0, 15.0 - ht['ppda_ema']) * at['own_pass_ema']; clash_press_a = max(0.0, 15.0 - at['ppda_ema']) * ht['own_pass_ema']
+            tac_h = float(np.clip(1.0 + 0.03 * (ht['xt_for_ema'] - 1.50) + 0.002 * (clash_set_h - 12.0) + 0.015 * (clash_press_h - 1.6), 0.93, 1.07))
+            tac_a = float(np.clip(1.0 + 0.03 * (at['xt_for_ema'] - 1.50) + 0.002 * (clash_set_a - 12.0) + 0.015 * (clash_press_a - 1.6), 0.93, 1.07))
+
+            exp_h = eff_att_h * eff_def_a * lg_h * tac_h * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
+            exp_a = eff_att_a * eff_def_h * lg_a * tac_a * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
+            p_h, p_d, p_a, p_o25, p_u25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
 
             row_x = pd.DataFrame([{
                 'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'] * xi_str_h, 'elo_a': at['elo'] * xi_str_a, 'elo_diff': (ht['elo'] * xi_str_h) - (at['elo'] * xi_str_a),
@@ -858,7 +864,8 @@ if NTFY_TOPIC:
         except Exception: pass
     with open('ntfy_sent.json', 'w', encoding='utf-8') as f: json.dump(list(ntfy_sent)[-400:], f)
 
-print(f"✅ v8.0 جاهز! مباريات: {len(predictions_out)} | تشكيلات: {stats_out['lineups_confirmed_count']} | ROI: {roi_pct}%")
+print(f"   -> NTFY active: {bool(NTFY_TOPIC)}")
+print(f"✅ v8.1 جاهز! مباريات: {len(predictions_out)} | تشكيلات: {stats_out['lineups_confirmed_count']} | ROI: {roi_pct}%")
 
 feature_cols = [
     'league_id', 'elo_h', 'elo_a', 'elo_diff', 'att_h', 'def_h', 'att_a', 'def_a', 'matchup_h', 'matchup_a',
@@ -1102,8 +1109,9 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             weather_fac = 0.94 if (prec_mm >= 2.5 or wind_kmh >= 32.0) else 1.0
             weather_note = f"🌧️ {prec_mm}mm" if prec_mm >= 2.5 else (f"💨 {wind_kmh}km/h" if wind_kmh >= 32.0 else "☀️ صافٍ")
 
-            new_coach_h = (meta_info['coach_h'] and pitch_cache['team_coaches'].get(ch, {}).get('coach') not in (None, meta_info['coach_h'])) or (pitch_cache['team_coaches'].get(ch, {}).get('games', 10) <= 4)
-            new_coach_a = (meta_info['coach_a'] and pitch_cache['team_coaches'].get(ca, {}).get('coach') not in (None, meta_info['coach_a'])) or (pitch_cache['team_coaches'].get(ca, {}).get('games', 10) <= 4)
+            ch_rec, ca_rec = pitch_cache['team_coaches'].get(ch, {}), pitch_cache['team_coaches'].get(ca, {})
+            new_coach_h = bool((meta_info['coach_h'] and ch_rec.get('coach') and ch_rec.get('coach') != meta_info['coach_h']) or (ch_rec.get('changed') and ch_rec.get('games', 10) <= 4))
+            new_coach_a = bool((meta_info['coach_a'] and ca_rec.get('coach') and ca_rec.get('coach') != meta_info['coach_a']) or (ca_rec.get('changed') and ca_rec.get('games', 10) <= 4))
             coach_fac_h, coach_fac_a = (1.05 if new_coach_h else 1.0), (1.05 if new_coach_a else 1.0)
 
             xi_str_h, xi_pct_h, duo_h_note = compute_player_and_duo(ch, meta_info['xi_h_ids']) if meta_info['lineup_confirmed'] else (1.0, 100, None)
@@ -1111,12 +1119,14 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             eff_att_h, eff_def_h = ht['att_h'] * xi_str_h * coach_fac_h, ht['def_h'] / xi_str_h
             eff_att_a, eff_def_a = at['att_a'] * xi_str_a * coach_fac_a, at['def_a'] / xi_str_a
 
-            exp_h = eff_att_h * eff_def_a * lg_h * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
-            exp_a = eff_att_a * eff_def_h * lg_a * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
-            p_h, p_d, p_a, p_o25, p_u25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
-
             clash_set_h = ht['set_share_ema'] * (100.0 - at['aer_pct_ema']); clash_set_a = at['set_share_ema'] * (100.0 - ht['aer_pct_ema'])
             clash_press_h = max(0.0, 15.0 - ht['ppda_ema']) * at['own_pass_ema']; clash_press_a = max(0.0, 15.0 - at['ppda_ema']) * ht['own_pass_ema']
+            tac_h = float(np.clip(1.0 + 0.03 * (ht['xt_for_ema'] - 1.50) + 0.002 * (clash_set_h - 12.0) + 0.015 * (clash_press_h - 1.6), 0.93, 1.07))
+            tac_a = float(np.clip(1.0 + 0.03 * (at['xt_for_ema'] - 1.50) + 0.002 * (clash_set_a - 12.0) + 0.015 * (clash_press_a - 1.6), 0.93, 1.07))
+
+            exp_h = eff_att_h * eff_def_a * lg_h * tac_h * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
+            exp_a = eff_att_a * eff_def_h * lg_a * tac_a * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
+            p_h, p_d, p_a, p_o25, p_u25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
 
             row_x = pd.DataFrame([{
                 'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'] * xi_str_h, 'elo_a': at['elo'] * xi_str_a, 'elo_diff': (ht['elo'] * xi_str_h) - (at['elo'] * xi_str_a),
@@ -1255,4 +1265,5 @@ if NTFY_TOPIC:
         except Exception: pass
     with open('ntfy_sent.json', 'w', encoding='utf-8') as f: json.dump(list(ntfy_sent)[-400:], f)
 
-print(f"✅ v8.0 جاهز! مباريات: {len(predictions_out)} | تشكيلات: {stats_out['lineups_confirmed_count']} | ROI: {roi_pct}%")
+print(f"   -> NTFY active: {bool(NTFY_TOPIC)}")
+print(f"✅ v8.1 جاهز! مباريات: {len(predictions_out)} | تشكيلات: {stats_out['lineups_confirmed_count']} | ROI: {roi_pct}%")
