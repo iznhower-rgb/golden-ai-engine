@@ -490,11 +490,12 @@ history_list = load_json('history.json', [])
 now_utc = datetime.now(timezone.utc)
 
 espn_finished, espn_upcoming = {}, {}
-d_start, d_end = (now_utc - timedelta(days=2)).strftime('%Y%m%d'), (now_utc + timedelta(days=7)).strftime('%Y%m%d')
-for lc, (_, _, espn_slug, _) in LEAGUES.items():
+def _fetch_espn_one(lc, slug, d_param):
+    params = {'dates': d_param} if d_param else {}
     try:
-        r = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/scoreboard", params={'dates': f"{d_start}-{d_end}"}, timeout=12)
-        if r.status_code != 200: continue
+        r = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard", params=params, headers={'User-Agent': 'Mozilla/5.0'}, timeout=10)
+        if r.status_code != 200: return []
+        out = []
         for ev in r.json().get('events', []):
             comps = (ev.get('competitions') or [{}])[0].get('competitors', [])
             if len(comps) != 2: continue
@@ -503,11 +504,25 @@ for lc, (_, _, espn_slug, _) in LEAGUES.items():
             hm, am = match_team_name(hc.get('team', {}).get('displayName', ''), lc), match_team_name(ac.get('team', {}).get('displayName', ''), lc)
             if not hm or not am: continue
             st = ev.get('status', {}).get('type', {}).get('state', '')
+            out.append((st, lc, hm, am, ev.get('id'), hc.get('score'), ac.get('score')))
+        return out
+    except Exception:
+        return []
+
+espn_tasks = []
+day_list = [None] + [(now_utc + timedelta(days=d)).strftime('%Y%m%d') for d in range(-1, 6)]
+with ThreadPoolExecutor(max_workers=12) as epool:
+    for lc, (_, _, espn_slug, _) in LEAGUES.items():
+        for dp in day_list:
+            espn_tasks.append(epool.submit(_fetch_espn_one, lc, espn_slug, dp))
+    for fut in as_completed(espn_tasks):
+        for st, lc, hm, am, eid, sc_h, sc_a in fut.result():
             if st == 'post':
-                try: espn_finished[(lc, hm, am)] = (int(hc['score']), int(ac['score']))
+                try: espn_finished[(lc, hm, am)] = (int(sc_h), int(sc_a))
                 except Exception: pass
-            elif st in ('pre', 'in'): espn_upcoming[(lc, hm, am)] = ev.get('id')
-    except Exception: pass
+            elif st in ('pre', 'in'):
+                espn_upcoming[(lc, hm, am)] = eid
+print(f"   -> ESPN matched: {len(espn_upcoming)} upcoming | {len(espn_finished)} finished")
 
 raw_lookup = {(r['LeagueCode'], r['HomeTeam'], r['AwayTeam'], r['Date'].strftime('%Y-%m-%d')): (int(r['FTHG']), int(r['FTAG'])) for _, r in raw_df.tail(550).iterrows()}
 pitch_fin = {(r['lc'], r['h'], r['a'], r['date']): (r['sh'], r['sa']) for r in pitch_cache['matches'].values() if r.get('sh') is not None}
