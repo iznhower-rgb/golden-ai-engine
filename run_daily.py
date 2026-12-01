@@ -88,7 +88,7 @@ TEAM_ALIAS = {
     'inter': 'inter milan', 'internazionale': 'inter milan', 'milan': 'ac milan',
     'paris sg': 'paris saint germain', 'psg': 'paris saint germain', 'st etienne': 'saint etienne',
     'az alkmaar': 'az', 'psv eindhoven': 'psv', 'fc porto': 'porto', 'sporting cp': 'sporting lisbon', 'sp lisbon': 'sporting lisbon',
-    'club brugge': 'brugge', 'standard': 'standard liege', 'olympiakos': 'olympiacos', 'paok': 'paok salonika', 'aek': 'aek athens', 'hearts': 'heart of midlothian'
+    'club brugge': 'brugge', 'standard': 'standard liege', 'olympiakos': 'olympiacos', 'paok': 'paok salonika', 'aek': 'aek athens', 'hearts': 'heart of midlothian', 'nijmegen': 'nec nijmegen', 'groningen': 'fc groningen', 'sparta rotterdam': 'sparta rotterdam', 'motherwell': 'motherwell', 'st mirren': 'st mirren', 'falkirk': 'falkirk', 'dundee': 'dundee fc'
 }
 
 def clean_str(s):
@@ -490,7 +490,7 @@ history_list = load_json('history.json', [])
 now_utc = datetime.now(timezone.utc)
 
 espn_finished, espn_upcoming = {}, {}
-d_start, d_end = (now_utc - timedelta(days=2)).strftime('%Y%m%d'), (now_utc + timedelta(days=4)).strftime('%Y%m%d')
+d_start, d_end = (now_utc - timedelta(days=2)).strftime('%Y%m%d'), (now_utc + timedelta(days=7)).strftime('%Y%m%d')
 for lc, (_, _, espn_slug, _) in LEAGUES.items():
     try:
         r = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/scoreboard", params={'dates': f"{d_start}-{d_end}"}, timeout=12)
@@ -692,28 +692,39 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             market_preds = []
             for m_code, (m_xgb, m_lgb, meta, dc_col) in models.items():
                 px, pl, pdc = float(m_xgb.predict_proba(row_x)[:, 1][0]), float(m_lgb.predict_proba(row_x)[:, 1][0]), dc_map[dc_col]
-                prob = float(np.clip(meta.predict_proba(np.array([[pdc, px, pl]]))[:, 1][0], 0.02, 0.98))
+                raw_prob = float(np.clip(meta.predict_proba(np.array([[pdc, px, pl]]))[:, 1][0], 0.02, 0.98))
+                mp = mkt_prob_map.get(m_code, np.nan)
+                # دمج بايزي متوازن مع السوق الحاد لمنع التوقعات الوهمية (+12%)
+                prob = (0.62 * raw_prob + 0.38 * float(mp)) if pd.notna(mp) else raw_prob
                 spread = float(np.std([pdc, px, pl]))
                 odd_v = odds_map.get(m_code, np.nan)
-                mp = mkt_prob_map.get(m_code, np.nan)
                 edge = round((prob - mp) * 100, 1) if pd.notna(mp) else 0.0
                 market_preds.append({
-                    'market': m_code, 'confidence': round(prob * 100, 1), 'consensus_agreed': spread <= 0.09,
+                    'market': m_code, 'confidence': round(prob * 100, 1), 'consensus_agreed': spread <= 0.08,
                     'spread': round(spread, 3), 'edge_pct': edge, 'odds': round(float(odd_v), 2) if pd.notna(odd_v) else None
                 })
 
-            # اختيار التوقع النزيه: تفوق حقيقي على السوق + أودس محترم (>= 1.45)، لا خيارات ملغّمة!
-            value_picks = [x for x in market_preds if x['consensus_agreed'] and x['edge_pct'] >= 2.0 and (x['odds'] is None or x['odds'] >= 1.45)]
-            value_picks.sort(key=lambda x: (x['edge_pct'], x['confidence']), reverse=True)
-            agreed = sorted([x for x in market_preds if x['consensus_agreed'] and x['confidence'] >= 55.0], key=lambda x: x['confidence'], reverse=True)
-            best_pick = value_picks[0] if value_picks else (agreed[0] if agreed else sorted(market_preds, key=lambda x: x['confidence'], reverse=True)[0])
+            # اختيار فقط التوقعات القوية فعلاً (>= 55% + اتفاق النماذج + عدم مخالفة السوق بحدة)
+            strong_picks = [x for x in market_preds if x['consensus_agreed'] and x['confidence'] >= 55.0 and x['edge_pct'] >= -1.5]
+            strong_picks.sort(key=lambda x: (x['confidence'] + max(0.0, x['edge_pct']) * 1.5), reverse=True)
+            agreed = sorted([x for x in market_preds if x['consensus_agreed'] and x['confidence'] >= 52.0], key=lambda x: x['confidence'], reverse=True)
+            if strong_picks:
+                best_pick = strong_picks[0]
+                no_bet = False
+            elif agreed:
+                best_pick = agreed[0]
+                no_bet = False
+            else:
+                best_pick = sorted(market_preds, key=lambda x: x['confidence'], reverse=True)[0]
+                no_bet = True
             reeval_note = f"🔄 أُعيد التقييم بوزن اللاعبين (المضيف {xi_pct_h}% | الضيف {xi_pct_a}%)" if meta_info['lineup_confirmed'] else None
 
             predictions_out.append({
                 'match_id': mid, 'league_code': lc, 'league_name': lname, 'kickoff_utc': ev['commence_time'],
                 'espn_id': espn_eid, 'espn_slug': espn_slug, 'home_team': h_matched, 'away_team': a_matched,
                 'home_logo': find_team_logo(ch), 'away_logo': find_team_logo(ca),
-                'is_vip_consensus': len(value_picks) > 0 and best_pick['edge_pct'] >= 4.0 and best_pick['confidence'] >= 55.0,
+                'no_clear_edge': no_bet,
+                'is_vip_consensus': (not no_bet) and best_pick['confidence'] >= 60.0 and best_pick['edge_pct'] >= 1.5,
                 'lineup_confirmed': meta_info['lineup_confirmed'], 'reevaluated': meta_info['lineup_confirmed'], 'reeval_note': reeval_note,
                 'lineup': {
                     'formation_home': meta_info['form_h'], 'formation_away': meta_info['form_a'],
@@ -722,7 +733,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                     'starters_home': meta_info['xi_h_names'], 'starters_away': meta_info['xi_a_names'],
                     'injuries_home': meta_info['inj_h'], 'injuries_away': meta_info['inj_a']
                 },
-                'best_pick': best_pick, 'high_confidence_picks': value_picks or agreed, 'predicted_score': best_score,
+                'best_pick': best_pick, 'high_confidence_picks': strong_picks or agreed, 'predicted_score': best_score,
                 'analytics': {
                     'elo_home': round(ht['elo']), 'elo_away': round(at['elo']),
                     'exp_goals_home': round(exp_h, 2), 'exp_goals_away': round(exp_a, 2),
@@ -739,7 +750,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                              'drop_home_pct': drop_h, 'drop_away_pct': drop_a}
                 }
             })
-            if best_pick['consensus_agreed'] and (best_pick['edge_pct'] >= 3.0 or best_pick['confidence'] >= 62.0) and mid not in existing_hist_ids:
+            if (not no_bet) and best_pick['confidence'] >= 58.0 and best_pick['edge_pct'] >= 0.5 and mid not in existing_hist_ids:
                 history_list.append({'match_id': mid, 'league_code': lc, 'league_name': lname, 'kickoff_utc': ev['commence_time'],
                                      'home_team': h_matched, 'away_team': a_matched, 'best_pick': best_pick, 'actual_score': None, 'status': 'PENDING'})
                 existing_hist_ids.add(mid)
@@ -776,11 +787,11 @@ if NTFY_TOPIC:
         try:
             if p_item['lineup_confirmed'] and f"L_{p_item['match_id']}" not in ntfy_sent:
                 msg = f"التشكيلة مؤكدة ({p_item['lineup']['formation_home'] or '-'} vs {p_item['lineup']['formation_away'] or '-'}) | {bp['market']} ({bp['confidence']}% | Edge +{bp['edge_pct']}%)"
-                requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=msg.encode('utf-8'), headers={"Title": f"Lineup Ready: {p_item['home_team']} vs {p_item['away_team']}", "Priority": "high"}, timeout=8)
+                requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=msg.encode('utf-8'), headers={"Title": f"Lineup Ready: {p_item['home_team']} vs {p_item['away_team']}".encode("ascii","ignore").decode(), "Priority": "high"}, timeout=8)
                 ntfy_sent.add(f"L_{p_item['match_id']}")
             elif p_item['is_vip_consensus'] and f"V_{p_item['match_id']}" not in ntfy_sent:
                 msg = f"{bp['market']} ({bp['confidence']}% | @{bp.get('odds') or '-'} | Edge +{bp['edge_pct']}%)"
-                requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=msg.encode('utf-8'), headers={"Title": f"VIP Value: {p_item['home_team']} vs {p_item['away_team']}"}, timeout=8)
+                requests.post(f"https://ntfy.sh/{NTFY_TOPIC}", data=msg.encode('utf-8'), headers={"Title": f"VIP Pick: {p_item['home_team']} vs {p_item['away_team']}".encode("ascii","ignore").decode()}, timeout=8)
                 ntfy_sent.add(f"V_{p_item['match_id']}")
         except Exception:
             pass
