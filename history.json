@@ -126,6 +126,24 @@
     "status": "PENDING"
   },
   {
+    "match_id": "ebe354c9e9e99226e30939d97baeca99",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2026-12-05T19:45:00Z",
+    "home_team": "Paris FC",
+    "away_team": "Le Mans",
+    "best_pick": {
+      "market": "1",
+      "confidence": 66.5,
+      "consensus_agreed": true,
+      "spread": 0.038,
+      "edge_pct": 0.8,
+      "odds": 1.47
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "ecfbbd9537f81d25746539e719d015a0",
     "league_code": "N1",
     "league_name": "Eredivisie",
@@ -211,6 +229,24 @@
       "spread": 0.041,
       "edge_pct": 12.3,
       "odds": 1.63
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "550c0c298df8a95f8c64eba817ec8f55",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-05T17:30:00Z",
+    "home_team": "Ein Frankfurt",
+    "away_team": "Werder Bremen",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 68.5,
+      "consensus_agreed": true,
+      "spread": 0.01,
+      "edge_pct": 0.8,
+      "odds": 1.4
     },
     "actual_score": null,
     "status": "PENDING"
@@ -576,6 +612,24 @@
     "status": "PENDING"
   },
   {
+    "match_id": "1cebdfac10276220d4f277893d8399dd",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-05T12:30:00Z",
+    "home_team": "Middlesbrough",
+    "away_team": "Derby",
+    "best_pick": {
+      "market": "1",
+      "confidence": 79.4,
+      "consensus_agreed": true,
+      "spread": 0.02,
+      "edge_pct": 2.7,
+      "odds": 1.23
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "56c8e2a62c106a6753d1216205dfe5c9",
     "league_code": "T1",
     "league_name": "Turkish Super Lig",
@@ -661,6 +715,24 @@
       "spread": 0.053,
       "edge_pct": 5.2,
       "odds": 1.5
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4535d59d6670cc8342d5e6b40ce76fb4",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-04T19:30:00Z",
+    "home_team": "Bayern Munich",
+    "away_team": "Paderborn",
+    "best_pick": {
+      "market": "1",
+      "confidence": 83.8,
+      "consensus_agreed": true,
+      "spread": 0.037,
+      "edge_pct": 4.2,
+      "odds": 1.21
     },
     "actual_score": null,
     "status": "PENDING"
