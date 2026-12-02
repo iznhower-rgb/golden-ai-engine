@@ -627,6 +627,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "0c1ccc010b185ada698661a21316696c",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-03T20:00:00Z",
+    "home_team": "Tottenham",
+    "away_team": "Fulham",
+    "best_pick": {
+      "market": "1",
+      "confidence": 58.6,
+      "consensus_agreed": true,
+      "spread": 0.064,
+      "edge_pct": 4.3,
+      "odds": 1.78,
+      "kelly_pct": 1.4
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "cbb3c0c95270a50d3d52f67257c45ca1",
     "league_code": "SC0",
     "league_name": "Scottish Premiership",
