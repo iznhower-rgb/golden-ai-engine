@@ -133,6 +133,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "59e9722830fbf906910c1526eddf110c",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-06T15:15:00Z",
+    "home_team": "Ath Bilbao",
+    "away_team": "Real Madrid",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 65.0,
+      "consensus_agreed": true,
+      "spread": 0.035,
+      "edge_pct": 0.5,
+      "odds": 1.46,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "cd4d6b19f7f06ffc538fbbb6984fb4c4",
     "league_code": "D1",
     "league_name": "Bundesliga",
@@ -260,6 +279,25 @@
       "spread": 0.071,
       "edge_pct": 1.9,
       "odds": 1.34,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "2d7cee4a6e6a6632dd46f252c9e379f2",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2026-12-05T19:45:00Z",
+    "home_team": "Monaco",
+    "away_team": "Angers",
+    "best_pick": {
+      "market": "1",
+      "confidence": 76.3,
+      "consensus_agreed": true,
+      "spread": 0.049,
+      "edge_pct": 0.5,
+      "odds": 1.27,
       "kelly_pct": 0.0
     },
     "actual_score": null,
