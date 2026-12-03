@@ -308,8 +308,28 @@ def dixon_coles_probs(exp_h, exp_a, rho=-0.08, max_g=7):
     p_h, p_d, p_a = float(np.sum(np.tril(m, -1))), float(np.sum(np.diag(m))), float(np.sum(np.triu(m, 1)))
     p_o25 = float(sum(m[i, j] for i in range(max_g) for j in range(max_g) if i + j >= 3))
     p_btts = float(sum(m[i, j] for i in range(1, max_g) for j in range(1, max_g)))
-    sc = np.unravel_index(np.argmax(m), m.shape)
-    return p_h, p_d, p_a, p_o25, 1.0 - p_o25, p_btts, f"{sc[0]} - {sc[1]}"
+    return p_h, p_d, p_a, p_o25, 1.0 - p_o25, p_btts, m
+
+def pick_consistent_score(m, market_code, no_bet):
+    if no_bet:
+        sc = np.unravel_index(np.argmax(m), m.shape)
+        return f"{sc[0]} - {sc[1]}"
+    best_ij, best_v = (1, 1), -1.0
+    for i in range(m.shape[0]):
+        for j in range(m.shape[1]):
+            ok = (
+                (market_code == '1' and i > j) or
+                (market_code == 'X' and i == j) or
+                (market_code == '2' and i < j) or
+                (market_code == 'Over 2.5' and i + j >= 3) or
+                (market_code == 'Under 2.5' and i + j <= 2) or
+                (market_code == 'BTTS' and i >= 1 and j >= 1)
+            )
+            if ok and m[i, j] > best_v:
+                best_v = m[i, j]; best_ij = (i, j)
+    if best_v < 0:
+        best_ij = np.unravel_index(np.argmax(m), m.shape)
+    return f"{best_ij[0]} - {best_ij[1]}" 
 
 def extract_sharp_probs(row):
     for cols in [('PSH', 'PSD', 'PSA'), ('AvgH', 'AvgD', 'AvgA'), ('B365H', 'B365D', 'B365A')]:
@@ -554,7 +574,7 @@ odds_cache = load_json('odds_cache.json', {'last_fetch_utc': None, 'events_by_le
 history_list = load_json('history.json', [])
 now_utc = datetime.now(timezone.utc)
 
-espn_finished, espn_upcoming, espn_ah, espn_live_odds = {}, {}, {}, {}
+espn_finished, espn_upcoming, espn_ah, espn_live_odds, espn_venues = {}, {}, {}, {}, {}
 def _fetch_espn_one(lc, slug, d_param):
     params = {'dates': d_param} if d_param else {}
     try:
@@ -579,7 +599,8 @@ def _fetch_espn_one(lc, slug, d_param):
             e_dc = am_to_dec(((ml.get('draw') or {}).get('close') or {}).get('odds')) or am_to_dec((odd0.get('drawOdds') or {}).get('moneyLine'))
             e_o25 = am_to_dec((((odd0.get('total') or {}).get('over') or {}).get('close') or {}).get('odds'))
             st = ev.get('status', {}).get('type', {}).get('state', '')
-            out.append((st, lc, hm, am, ev.get('id'), hc.get('score'), ac.get('score'), ah_det, (e_ho, e_hc, e_dc, e_ao, e_ac, e_o25)))
+            ven = (comp.get('venue') or {}).get('fullName')
+            out.append((st, lc, hm, am, ev.get('id'), hc.get('score'), ac.get('score'), ah_det, (e_ho, e_hc, e_dc, e_ao, e_ac, e_o25), ven))
         return out
     except Exception: return []
 
@@ -587,7 +608,7 @@ day_list = [None] + [(now_utc + timedelta(days=d)).strftime('%Y%m%d') for d in r
 with ThreadPoolExecutor(max_workers=12) as epool:
     futs = [epool.submit(_fetch_espn_one, lc, slug, dp) for lc, (_, _, slug, _) in LEAGUES.items() for dp in day_list]
     for fut in as_completed(futs):
-        for st, lc, hm, am, eid, sc_h, sc_a, ah_det, eo_tup in fut.result():
+        for st, lc, hm, am, eid, sc_h, sc_a, ah_det, eo_tup, ven in fut.result():
             if st == 'post':
                 try: espn_finished[(lc, hm, am)] = (int(sc_h), int(sc_a))
                 except Exception: pass
@@ -595,6 +616,7 @@ with ThreadPoolExecutor(max_workers=12) as epool:
                 espn_upcoming[(lc, hm, am)] = eid
                 if ah_det: espn_ah[(lc, hm, am)] = str(ah_det)
                 if eo_tup and eo_tup[1]: espn_live_odds[(lc, hm, am)] = eo_tup
+                if ven: espn_venues[(lc, hm, am)] = ven
 
 raw_lookup = {(r['LeagueCode'], r['HomeTeam'], r['AwayTeam'], r['Date'].strftime('%Y-%m-%d')): (int(r['FTHG']), int(r['FTAG'])) for _, r in raw_df.tail(550).iterrows()}
 pitch_fin = {(r['lc'], r['h'], r['a'], r['date']): (r['sh'], r['sa']) for r in pitch_cache['matches'].values() if r.get('sh') is not None}
@@ -661,6 +683,9 @@ def fetch_lineup_and_meta(espn_slug, espn_eid, pitch_ev):
     if espn_eid:
         try:
             data = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/summary", params={'event': espn_eid}, timeout=10).json()
+            gi = data.get('gameInfo') or {}
+            if not info['stadium'] and (gi.get('venue') or {}).get('fullName'): info['stadium'] = gi['venue']['fullName']
+            if not info['ref'] and (gi.get('officials') or []): info['ref'] = (gi['officials'][0] or {}).get('displayName')
             rosters = data.get('rosters') or []
             cnt_h = cnt_a = 0
             for idx_r, rost in enumerate(rosters[:2]):
@@ -772,7 +797,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             luck_fac_a = float(np.clip(1.0 - 0.04 * at['luck_ema'], 0.94, 1.06))
             exp_h = eff_att_h * eff_def_a * lg_h * tac_h * luck_fac_h * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
             exp_a = eff_att_a * eff_def_h * lg_a * tac_a * luck_fac_a * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
-            p_h, p_d, p_a, p_o25, p_u25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
+            p_h, p_d, p_a, p_o25, p_u25, p_btts, dc_matrix = dixon_coles_probs(exp_h, exp_a)
 
             row_x = pd.DataFrame([{
                 'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'] * xi_str_h, 'elo_a': at['elo'] * xi_str_a, 'elo_diff': (ht['elo'] * xi_str_h) - (at['elo'] * xi_str_a),
@@ -829,6 +854,12 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             else:
                 best_pick = sorted(market_preds, key=lambda x: x['confidence'], reverse=True)[0]; no_bet = True
 
+            best_score = pick_consistent_score(dc_matrix, best_pick['market'], no_bet)
+            p1_raw = next(x['confidence'] for x in market_preds if x['market'] == '1')
+            px_raw = next(x['confidence'] for x in market_preds if x['market'] == 'X')
+            p2_raw = next(x['confidence'] for x in market_preds if x['market'] == '2')
+            p_sum = max(1.0, p1_raw + px_raw + p2_raw)
+            probs_1x2 = {'1': round(p1_raw / p_sum * 100, 1), 'X': round(px_raw / p_sum * 100, 1), '2': round(p2_raw / p_sum * 100, 1)}
             reeval_note = f"🔄 أُعيد التقييم (المضيف {xi_pct_h}% | الضيف {xi_pct_a}%)" if meta_info['lineup_confirmed'] else None
             if duo_h_note or duo_a_note:
                 reeval_note = (reeval_note or "") + f" • {duo_h_note or ''} {duo_a_note or ''}".strip()
@@ -849,7 +880,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                     'starters_home': meta_info['xi_h_names'], 'starters_away': meta_info['xi_a_names'],
                     'injuries_home': meta_info['inj_h'], 'injuries_away': meta_info['inj_a']
                 },
-                'best_pick': best_pick, 'high_confidence_picks': strong_picks or agreed, 'predicted_score': best_score,
+                'best_pick': best_pick, 'probs_1x2': probs_1x2, 'high_confidence_picks': strong_picks or agreed, 'predicted_score': best_score,
                 'analytics': {
                     'elo_home': round(ht['elo']), 'elo_away': round(at['elo']),
                     'exp_goals_home': round(exp_h, 2), 'exp_goals_away': round(exp_a, 2),
@@ -860,7 +891,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                     'h_2h_ratio': round(ht['xg_2h_ema'] * 100), 'a_2h_ratio': round(at['xg_2h_ema'] * 100),
                     'travel_km': int(travel_km), 'uefa_fatigue_home': bool(u_h), 'uefa_fatigue_away': bool(u_a),
                     'weather': weather_note, 'asian_line': espn_ah.get((lc, h_matched, a_matched)),
-                    'referee': ref_name, 'referee_cards_avg': round(ref_cards, 1), 'stadium': meta_info['stadium'],
+                    'referee': ref_name, 'referee_cards_avg': round(ref_cards, 1), 'stadium': meta_info['stadium'] or espn_venues.get((lc, h_matched, a_matched)),
                     'rest_days_home': int(h_rest), 'rest_days_away': int(a_rest),
                     'odds': {'home': round(cur_h, 2) if pd.notna(cur_h) else None, 'draw': round(cur_d, 2) if pd.notna(cur_d) else None,
                              'away': round(cur_a, 2) if pd.notna(cur_a) else None, 'over25': round(cur_o25, 2) if pd.notna(cur_o25) else None,
@@ -978,7 +1009,7 @@ odds_cache = load_json('odds_cache.json', {'last_fetch_utc': None, 'events_by_le
 history_list = load_json('history.json', [])
 now_utc = datetime.now(timezone.utc)
 
-espn_finished, espn_upcoming, espn_ah, espn_live_odds = {}, {}, {}, {}
+espn_finished, espn_upcoming, espn_ah, espn_live_odds, espn_venues = {}, {}, {}, {}, {}
 def _fetch_espn_one(lc, slug, d_param):
     params = {'dates': d_param} if d_param else {}
     try:
@@ -1003,7 +1034,8 @@ def _fetch_espn_one(lc, slug, d_param):
             e_dc = am_to_dec(((ml.get('draw') or {}).get('close') or {}).get('odds')) or am_to_dec((odd0.get('drawOdds') or {}).get('moneyLine'))
             e_o25 = am_to_dec((((odd0.get('total') or {}).get('over') or {}).get('close') or {}).get('odds'))
             st = ev.get('status', {}).get('type', {}).get('state', '')
-            out.append((st, lc, hm, am, ev.get('id'), hc.get('score'), ac.get('score'), ah_det, (e_ho, e_hc, e_dc, e_ao, e_ac, e_o25)))
+            ven = (comp.get('venue') or {}).get('fullName')
+            out.append((st, lc, hm, am, ev.get('id'), hc.get('score'), ac.get('score'), ah_det, (e_ho, e_hc, e_dc, e_ao, e_ac, e_o25), ven))
         return out
     except Exception: return []
 
@@ -1011,7 +1043,7 @@ day_list = [None] + [(now_utc + timedelta(days=d)).strftime('%Y%m%d') for d in r
 with ThreadPoolExecutor(max_workers=12) as epool:
     futs = [epool.submit(_fetch_espn_one, lc, slug, dp) for lc, (_, _, slug, _) in LEAGUES.items() for dp in day_list]
     for fut in as_completed(futs):
-        for st, lc, hm, am, eid, sc_h, sc_a, ah_det, eo_tup in fut.result():
+        for st, lc, hm, am, eid, sc_h, sc_a, ah_det, eo_tup, ven in fut.result():
             if st == 'post':
                 try: espn_finished[(lc, hm, am)] = (int(sc_h), int(sc_a))
                 except Exception: pass
@@ -1019,6 +1051,7 @@ with ThreadPoolExecutor(max_workers=12) as epool:
                 espn_upcoming[(lc, hm, am)] = eid
                 if ah_det: espn_ah[(lc, hm, am)] = str(ah_det)
                 if eo_tup and eo_tup[1]: espn_live_odds[(lc, hm, am)] = eo_tup
+                if ven: espn_venues[(lc, hm, am)] = ven
 
 raw_lookup = {(r['LeagueCode'], r['HomeTeam'], r['AwayTeam'], r['Date'].strftime('%Y-%m-%d')): (int(r['FTHG']), int(r['FTAG'])) for _, r in raw_df.tail(550).iterrows()}
 pitch_fin = {(r['lc'], r['h'], r['a'], r['date']): (r['sh'], r['sa']) for r in pitch_cache['matches'].values() if r.get('sh') is not None}
@@ -1085,6 +1118,9 @@ def fetch_lineup_and_meta(espn_slug, espn_eid, pitch_ev):
     if espn_eid:
         try:
             data = requests.get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{espn_slug}/summary", params={'event': espn_eid}, timeout=10).json()
+            gi = data.get('gameInfo') or {}
+            if not info['stadium'] and (gi.get('venue') or {}).get('fullName'): info['stadium'] = gi['venue']['fullName']
+            if not info['ref'] and (gi.get('officials') or []): info['ref'] = (gi['officials'][0] or {}).get('displayName')
             rosters = data.get('rosters') or []
             cnt_h = cnt_a = 0
             for idx_r, rost in enumerate(rosters[:2]):
@@ -1196,7 +1232,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             luck_fac_a = float(np.clip(1.0 - 0.04 * at['luck_ema'], 0.94, 1.06))
             exp_h = eff_att_h * eff_def_a * lg_h * tac_h * luck_fac_h * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_h'] - 2), 0.90, 1.0) * (0.96 if u_h else 1.0)
             exp_a = eff_att_a * eff_def_h * lg_a * tac_a * luck_fac_a * weather_fac * np.clip(1.0 - 0.02 * max(0, meta_info['inj_a'] - 2), 0.90, 1.0) * (0.96 if u_a else 1.0)
-            p_h, p_d, p_a, p_o25, p_u25, p_btts, best_score = dixon_coles_probs(exp_h, exp_a)
+            p_h, p_d, p_a, p_o25, p_u25, p_btts, dc_matrix = dixon_coles_probs(exp_h, exp_a)
 
             row_x = pd.DataFrame([{
                 'league_id': LEAGUE_IDS[lc], 'elo_h': ht['elo'] * xi_str_h, 'elo_a': at['elo'] * xi_str_a, 'elo_diff': (ht['elo'] * xi_str_h) - (at['elo'] * xi_str_a),
@@ -1253,6 +1289,12 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
             else:
                 best_pick = sorted(market_preds, key=lambda x: x['confidence'], reverse=True)[0]; no_bet = True
 
+            best_score = pick_consistent_score(dc_matrix, best_pick['market'], no_bet)
+            p1_raw = next(x['confidence'] for x in market_preds if x['market'] == '1')
+            px_raw = next(x['confidence'] for x in market_preds if x['market'] == 'X')
+            p2_raw = next(x['confidence'] for x in market_preds if x['market'] == '2')
+            p_sum = max(1.0, p1_raw + px_raw + p2_raw)
+            probs_1x2 = {'1': round(p1_raw / p_sum * 100, 1), 'X': round(px_raw / p_sum * 100, 1), '2': round(p2_raw / p_sum * 100, 1)}
             reeval_note = f"🔄 أُعيد التقييم (المضيف {xi_pct_h}% | الضيف {xi_pct_a}%)" if meta_info['lineup_confirmed'] else None
             if duo_h_note or duo_a_note:
                 reeval_note = (reeval_note or "") + f" • {duo_h_note or ''} {duo_a_note or ''}".strip()
@@ -1273,7 +1315,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                     'starters_home': meta_info['xi_h_names'], 'starters_away': meta_info['xi_a_names'],
                     'injuries_home': meta_info['inj_h'], 'injuries_away': meta_info['inj_a']
                 },
-                'best_pick': best_pick, 'high_confidence_picks': strong_picks or agreed, 'predicted_score': best_score,
+                'best_pick': best_pick, 'probs_1x2': probs_1x2, 'high_confidence_picks': strong_picks or agreed, 'predicted_score': best_score,
                 'analytics': {
                     'elo_home': round(ht['elo']), 'elo_away': round(at['elo']),
                     'exp_goals_home': round(exp_h, 2), 'exp_goals_away': round(exp_a, 2),
@@ -1284,7 +1326,7 @@ for lc, (lname, _, espn_slug, _) in LEAGUES.items():
                     'h_2h_ratio': round(ht['xg_2h_ema'] * 100), 'a_2h_ratio': round(at['xg_2h_ema'] * 100),
                     'travel_km': int(travel_km), 'uefa_fatigue_home': bool(u_h), 'uefa_fatigue_away': bool(u_a),
                     'weather': weather_note, 'asian_line': espn_ah.get((lc, h_matched, a_matched)),
-                    'referee': ref_name, 'referee_cards_avg': round(ref_cards, 1), 'stadium': meta_info['stadium'],
+                    'referee': ref_name, 'referee_cards_avg': round(ref_cards, 1), 'stadium': meta_info['stadium'] or espn_venues.get((lc, h_matched, a_matched)),
                     'rest_days_home': int(h_rest), 'rest_days_away': int(a_rest),
                     'odds': {'home': round(cur_h, 2) if pd.notna(cur_h) else None, 'draw': round(cur_d, 2) if pd.notna(cur_d) else None,
                              'away': round(cur_a, 2) if pd.notna(cur_a) else None, 'over25': round(cur_o25, 2) if pd.notna(cur_o25) else None,
