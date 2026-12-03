@@ -646,6 +646,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "66e6aff88c4b9266f79311633a888b57",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-05T15:00:00Z",
+    "home_team": "Cardiff",
+    "away_team": "Lincoln",
+    "best_pick": {
+      "market": "1",
+      "confidence": 58.0,
+      "consensus_agreed": true,
+      "spread": 0.005,
+      "edge_pct": 2.2,
+      "odds": 1.71,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "5089643216359c9456d425930e6c57d9",
     "league_code": "D1",
     "league_name": "Bundesliga",
@@ -679,6 +698,25 @@
       "edge_pct": 4.0,
       "odds": 1.27,
       "kelly_pct": 0.8
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "a57d8cacc423d2a63545b240790dcdba",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-05T14:00:00Z",
+    "home_team": "Monza",
+    "away_team": "Como",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 64.9,
+      "consensus_agreed": true,
+      "spread": 0.052,
+      "edge_pct": 1.1,
+      "odds": 1.48,
+      "kelly_pct": 0.0
     },
     "actual_score": null,
     "status": "PENDING"
