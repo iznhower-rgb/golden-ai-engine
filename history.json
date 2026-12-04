@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "3bda297b51104eabf24efdd5e7760345",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-08T20:00:00Z",
+    "home_team": "Birmingham",
+    "away_team": "Watford",
+    "best_pick": {
+      "market": "1",
+      "confidence": 69.2,
+      "consensus_agreed": true,
+      "spread": 0.032,
+      "edge_pct": 7.0,
+      "odds": 1.44,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "9035077cf66552dd82691284970bad78",
     "league_code": "SC0",
     "league_name": "Scottish Premiership",
@@ -870,8 +889,8 @@
       "odds": 1.78,
       "kelly_pct": 1.4
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "cbb3c0c95270a50d3d52f67257c45ca1",
