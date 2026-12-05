@@ -19,6 +19,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "cfcc80c16b9b15c3e694cf8468b177b0",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-08T19:45:00Z",
+    "home_team": "West Brom",
+    "away_team": "Cardiff",
+    "best_pick": {
+      "market": "1",
+      "confidence": 58.5,
+      "consensus_agreed": true,
+      "spread": 0.067,
+      "edge_pct": 1.5,
+      "odds": 1.67,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "9035077cf66552dd82691284970bad78",
     "league_code": "SC0",
     "league_name": "Scottish Premiership",
@@ -699,8 +718,8 @@
       "odds": 1.41,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "a7ef7acc0225e0ff03816f515299f248",
@@ -718,8 +737,8 @@
       "odds": 1.27,
       "kelly_pct": 0.8
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 1",
+    "status": "WON"
   },
   {
     "match_id": "a57d8cacc423d2a63545b240790dcdba",
@@ -737,8 +756,8 @@
       "odds": 1.48,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "9db945fb9b6d02d00118e0556979887d",
@@ -775,8 +794,8 @@
       "odds": 1.48,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "1cebdfac10276220d4f277893d8399dd",
