@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "2135c982bba3ab1c80689ae647fdd117",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-09T20:00:00Z",
+    "home_team": "Southampton",
+    "away_team": "Burnley",
+    "best_pick": {
+      "market": "1",
+      "confidence": 59.8,
+      "consensus_agreed": true,
+      "spread": 0.073,
+      "edge_pct": 2.1,
+      "odds": 1.65,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "3bda297b51104eabf24efdd5e7760345",
     "league_code": "E1",
     "league_name": "Championship",
@@ -109,6 +128,25 @@
       "edge_pct": 4.1,
       "odds": 1.51,
       "kelly_pct": 0.3
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c392b1fa1b32963c5daf3a415a0dfc2a",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-06T19:45:00Z",
+    "home_team": "Milan",
+    "away_team": "Parma",
+    "best_pick": {
+      "market": "1",
+      "confidence": 75.6,
+      "consensus_agreed": true,
+      "spread": 0.064,
+      "edge_pct": 0.7,
+      "odds": 1.29,
+      "kelly_pct": 0.0
     },
     "actual_score": null,
     "status": "PENDING"
@@ -262,8 +300,8 @@
       "odds": 1.64,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 1",
+    "status": "WON"
   },
   {
     "match_id": "e6ead961d2200d2a81bb31c2e3e4b09b",
@@ -281,8 +319,8 @@
       "odds": 1.79,
       "kelly_pct": 2.2
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "7b643abf36a551631acaae1f1a8e01f6",
@@ -300,8 +338,8 @@
       "odds": 1.47,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 2",
+    "status": "WON"
   },
   {
     "match_id": "e16ca74d26d0cc7836959df77eb59649",
@@ -319,8 +357,8 @@
       "odds": 1.52,
       "kelly_pct": 1.2
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 2",
+    "status": "LOST"
   },
   {
     "match_id": "53c7c293706d99a7332c13f186ace321",
@@ -338,8 +376,8 @@
       "odds": 1.44,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "7c0f33a075ab9653f2e16b8d5fb42c8a",
@@ -357,8 +395,8 @@
       "odds": 1.23,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "6 - 2",
+    "status": "WON"
   },
   {
     "match_id": "0914c4bf6d6a0d17ddd946b34b4e8912",
