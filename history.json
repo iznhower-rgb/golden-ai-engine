@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "1b63a3566be0565c98f62582f98a34e3",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-11T19:45:00Z",
+    "home_team": "Udinese",
+    "away_team": "Frosinone",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 68.8,
+      "consensus_agreed": true,
+      "spread": 0.015,
+      "edge_pct": 4.9,
+      "odds": 1.48,
+      "kelly_pct": 1.1
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "2135c982bba3ab1c80689ae647fdd117",
     "league_code": "E1",
     "league_name": "Championship",
@@ -110,8 +129,8 @@
       "odds": 1.49,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "5 - 6",
+    "status": "WON"
   },
   {
     "match_id": "2c07c0c3ca22cd045e140f4054b91323",
@@ -129,8 +148,8 @@
       "odds": 1.51,
       "kelly_pct": 0.3
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "c392b1fa1b32963c5daf3a415a0dfc2a",
@@ -148,8 +167,8 @@
       "odds": 1.29,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 0",
+    "status": "WON"
   },
   {
     "match_id": "d373d60fe72e51ecaa6790c5a0581a61",
@@ -186,8 +205,8 @@
       "odds": 1.45,
       "kelly_pct": 2.7
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "4 - 0",
+    "status": "WON"
   },
   {
     "match_id": "a1b1684ab8d51cc6692d6337106459ce",
