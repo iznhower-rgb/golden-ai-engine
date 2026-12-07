@@ -338,8 +338,8 @@
       "odds": 1.68,
       "kelly_pct": 1.4
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 2",
+    "status": "WON"
   },
   {
     "match_id": "e14f8c52d44db0f33abb0c108145fb09",
@@ -357,8 +357,8 @@
       "odds": 1.65,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 1",
+    "status": "WON"
   },
   {
     "match_id": "24d5861f7f820bd4e070deaaa063fac9",
@@ -433,8 +433,8 @@
       "odds": 1.17,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 0",
+    "status": "WON"
   },
   {
     "match_id": "7c5bfc26c8bcf7406d9ef8aa7dda19f1",
@@ -509,8 +509,8 @@
       "odds": 1.4,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "ae2dcbe3b0582f82de7c8df6244ab9f1",
@@ -927,8 +927,8 @@
       "odds": 1.37,
       "kelly_pct": 0.4
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 2",
+    "status": "LOST"
   },
   {
     "match_id": "fead8c029f933d58e55e0bd36236e87e",
@@ -946,8 +946,8 @@
       "odds": 1.44,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 1",
+    "status": "WON"
   },
   {
     "match_id": "90b74c6fad8fa1ff1db65faf1a82a7e4",
@@ -1003,8 +1003,8 @@
       "odds": 1.71,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 2",
+    "status": "WON"
   },
   {
     "match_id": "5089643216359c9456d425930e6c57d9",
@@ -1079,8 +1079,8 @@
       "odds": 1.54,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "04d179c8e39e54b01cb2a4477a92b5f5",
@@ -1117,8 +1117,8 @@
       "odds": 1.25,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "7a3763ed676aa657abff78f841bb851c",
