@@ -1,5 +1,252 @@
 [
   {
+    "match_id": "477b0a9ba4b6f391f91e097122a1a0bf",
+    "league_code": "P1",
+    "league_name": "Liga Portugal",
+    "kickoff_utc": "2026-12-12T20:30:00Z",
+    "home_team": "Gil Vicente",
+    "away_team": "Sp Lisbon",
+    "best_pick": {
+      "market": "2",
+      "confidence": 61.8,
+      "consensus_agreed": true,
+      "spread": 0.047,
+      "edge_pct": 5.9,
+      "odds": 1.68,
+      "kelly_pct": 1.4
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "2b8890e5bd604e0c0a81a306d2e26db5",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-12T19:45:00Z",
+    "home_team": "Como",
+    "away_team": "Bologna",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 59.0,
+      "consensus_agreed": true,
+      "spread": 0.017,
+      "edge_pct": 4.5,
+      "odds": 1.73,
+      "kelly_pct": 0.7
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "937d5d2a271843f9e36240ad5adde19d",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2026-12-12T19:45:00Z",
+    "home_team": "Angers",
+    "away_team": "Strasbourg",
+    "best_pick": {
+      "market": "2",
+      "confidence": 60.3,
+      "consensus_agreed": true,
+      "spread": 0.033,
+      "edge_pct": 7.8,
+      "odds": 1.82,
+      "kelly_pct": 3.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "bec1ad503aced23244a12656112a1292",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2026-12-12T19:45:00Z",
+    "home_team": "Nice",
+    "away_team": "Lens",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 64.5,
+      "consensus_agreed": true,
+      "spread": 0.035,
+      "edge_pct": 6.6,
+      "odds": 1.62,
+      "kelly_pct": 1.9
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "6f104e29ae14ebba34d3b1059afbb51b",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-12T17:30:00Z",
+    "home_team": "Man City",
+    "away_team": "Chelsea",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 67.2,
+      "consensus_agreed": true,
+      "spread": 0.038,
+      "edge_pct": 0.5,
+      "odds": 1.43,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "a0779dbc294bff027431b9ab20c1ef45",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-12T17:30:00Z",
+    "home_team": "Malaga",
+    "away_team": "Barcelona",
+    "best_pick": {
+      "market": "2",
+      "confidence": 83.4,
+      "consensus_agreed": true,
+      "spread": 0.032,
+      "edge_pct": 1.4,
+      "odds": 1.17,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "0ee7d2de961840b4b4d87dbb1ba3655f",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-12T17:30:00Z",
+    "home_team": "M'gladbach",
+    "away_team": "Ein Frankfurt",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 69.9,
+      "consensus_agreed": true,
+      "spread": 0.022,
+      "edge_pct": 1.8,
+      "odds": 1.4,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "8355d2b362515c39c6512b7ae68a9ee1",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2026-12-12T16:15:00Z",
+    "home_team": "Paris SG",
+    "away_team": "Paris FC",
+    "best_pick": {
+      "market": "1",
+      "confidence": 68.8,
+      "consensus_agreed": true,
+      "spread": 0.064,
+      "edge_pct": 2.3,
+      "odds": 1.44,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "b98705db1a69c7166527803c3fb333fb",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-12T15:15:00Z",
+    "home_team": "Villarreal",
+    "away_team": "Vallecano",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 61.8,
+      "consensus_agreed": true,
+      "spread": 0.033,
+      "edge_pct": 0.9,
+      "odds": 1.54,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "6531f078db2bf0b53d3ea3c067f0ea9d",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-12T15:00:00Z",
+    "home_team": "Liverpool",
+    "away_team": "West Ham",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 58.7,
+      "consensus_agreed": true,
+      "spread": 0.044,
+      "edge_pct": 3.1,
+      "odds": 1.7,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "3baadc83020fffc88db62884a1069b73",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-12T14:30:00Z",
+    "home_team": "FC Koln",
+    "away_team": "RB Leipzig",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 70.6,
+      "consensus_agreed": true,
+      "spread": 0.02,
+      "edge_pct": 1.4,
+      "odds": 1.37,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "86f732609723b7b8d7aceda97a57073f",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-12T14:30:00Z",
+    "home_team": "Stuttgart",
+    "away_team": "Union Berlin",
+    "best_pick": {
+      "market": "1",
+      "confidence": 72.4,
+      "consensus_agreed": true,
+      "spread": 0.033,
+      "edge_pct": 3.2,
+      "odds": 1.36,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4a78f8f8558fc3875cacace824040b2d",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-12T12:30:00Z",
+    "home_team": "Preston",
+    "away_team": "Middlesbrough",
+    "best_pick": {
+      "market": "2",
+      "confidence": 64.7,
+      "consensus_agreed": true,
+      "spread": 0.036,
+      "edge_pct": 2.4,
+      "odds": 1.44,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "1b63a3566be0565c98f62582f98a34e3",
     "league_code": "I1",
     "league_name": "Serie A",
