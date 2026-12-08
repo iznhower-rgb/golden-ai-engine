@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "42c4e357e6ddcbfa0323f47bdd473cc4",
+    "league_code": "P1",
+    "league_name": "Liga Portugal",
+    "kickoff_utc": "2026-12-13T20:30:00Z",
+    "home_team": "Porto",
+    "away_team": "Estrela",
+    "best_pick": {
+      "market": "1",
+      "confidence": 81.8,
+      "consensus_agreed": true,
+      "spread": 0.033,
+      "edge_pct": 2.0,
+      "odds": 1.18,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "db66ca98c55cc867b1bec7b9522dd070",
     "league_code": "F1",
     "league_name": "Ligue 1",
