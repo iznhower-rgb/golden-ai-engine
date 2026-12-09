@@ -209,6 +209,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "dba24353ff38d17b5b91f4394c6fbec9",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-13T14:30:00Z",
+    "home_team": "Mainz",
+    "away_team": "Freiburg",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 58.0,
+      "consensus_agreed": true,
+      "spread": 0.035,
+      "edge_pct": 2.0,
+      "odds": 1.69,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "2c8e89da011b4cea07b855999e1af51d",
     "league_code": "E0",
     "league_name": "Premier League",
