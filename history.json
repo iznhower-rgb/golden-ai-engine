@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "69e8360e54f526b39c6a48eb5082592d",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-14T19:45:00Z",
+    "home_team": "Juventus",
+    "away_team": "Monza",
+    "best_pick": {
+      "market": "1",
+      "confidence": 75.1,
+      "consensus_agreed": true,
+      "spread": 0.044,
+      "edge_pct": 7.6,
+      "odds": 1.39,
+      "kelly_pct": 2.8
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "782e788027c3b83404872cc28710d661",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-14T17:30:00Z",
+    "home_team": "Atalanta",
+    "away_team": "Genoa",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 59.3,
+      "consensus_agreed": true,
+      "spread": 0.077,
+      "edge_pct": 3.4,
+      "odds": 1.69,
+      "kelly_pct": 0.1
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "42c4e357e6ddcbfa0323f47bdd473cc4",
     "league_code": "P1",
     "league_name": "Liga Portugal",
@@ -323,6 +361,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "54b31bc083b69dd4ee852c07153fc05c",
+    "league_code": "T1",
+    "league_name": "Turkish Super Lig",
+    "kickoff_utc": "2026-12-13T10:30:00Z",
+    "home_team": "Kocaelispor",
+    "away_team": "Genclerbirligi",
+    "best_pick": {
+      "market": "1",
+      "confidence": 58.0,
+      "consensus_agreed": true,
+      "spread": 0.052,
+      "edge_pct": 4.2,
+      "odds": 1.77,
+      "kelly_pct": 0.9
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "477b0a9ba4b6f391f91e097122a1a0bf",
     "league_code": "P1",
     "league_name": "Liga Portugal",
@@ -513,6 +570,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "84c43a2160635de73e52a0f3e7c9a456",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-12T15:00:00Z",
+    "home_team": "West Ham",
+    "away_team": "Bristol City",
+    "best_pick": {
+      "market": "1",
+      "confidence": 68.3,
+      "consensus_agreed": true,
+      "spread": 0.062,
+      "edge_pct": 0.7,
+      "odds": 1.41,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "3baadc83020fffc88db62884a1069b73",
     "league_code": "D1",
     "league_name": "Bundesliga",
@@ -604,8 +680,8 @@
       "odds": 1.65,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "3bda297b51104eabf24efdd5e7760345",
@@ -623,8 +699,8 @@
       "odds": 1.44,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 3",
+    "status": "LOST"
   },
   {
     "match_id": "cfcc80c16b9b15c3e694cf8468b177b0",
@@ -642,8 +718,8 @@
       "odds": 1.67,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "9035077cf66552dd82691284970bad78",
