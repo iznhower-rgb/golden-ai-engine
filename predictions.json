@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-11T00:48:47.090247+00:00",
+    "updated_at_utc": "2026-12-11T03:10:47.590013+00:00",
     "total_upcoming": 104,
     "vip_high_confidence_count": 13,
     "sniper_count": 5,
@@ -1496,9 +1496,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 61.3,
+        "1": 61.1,
         "X": 20.1,
-        "2": 18.7
+        "2": 18.8
       },
       "high_confidence_picks": [
         {
@@ -1512,16 +1512,16 @@
         },
         {
           "market": "1",
-          "confidence": 61.4,
+          "confidence": 61.3,
           "consensus_agreed": true,
           "spread": 0.036,
-          "edge_pct": 1.1,
-          "odds": 1.59,
+          "edge_pct": 1.2,
+          "odds": 1.6,
           "kelly_pct": 0.0
         },
         {
           "market": "BTTS",
-          "confidence": 60.4,
+          "confidence": 60.5,
           "consensus_agreed": true,
           "spread": 0.013,
           "edge_pct": 0.0,
@@ -1549,18 +1549,18 @@
         "uefa_fatigue_home": true,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "MNC -175",
+        "asian_line": "MNC -170",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Etihad Stadium",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 1.59,
-          "draw": 4.69,
+          "home": 1.6,
+          "draw": 4.64,
           "away": 5.01,
           "over25": 1.43,
-          "drop_home_pct": 1.9,
+          "drop_home_pct": 2.6,
           "drop_away_pct": -7.6
         }
       }
@@ -2688,7 +2688,7 @@
       },
       "best_pick": {
         "market": "BTTS",
-        "confidence": 62.1,
+        "confidence": 62.0,
         "consensus_agreed": true,
         "spread": 0.043,
         "edge_pct": 0.0,
@@ -2698,12 +2698,12 @@
       "probs_1x2": {
         "1": 10.6,
         "X": 11.9,
-        "2": 77.4
+        "2": 77.5
       },
       "high_confidence_picks": [
         {
           "market": "BTTS",
-          "confidence": 62.1,
+          "confidence": 62.0,
           "consensus_agreed": true,
           "spread": 0.043,
           "edge_pct": 0.0,
@@ -2738,11 +2738,11 @@
         "rest_days_home": 5,
         "rest_days_away": 7,
         "odds": {
-          "home": 16.87,
+          "home": 17.37,
           "draw": 11.53,
           "away": 1.12,
           "over25": 1.19,
-          "drop_home_pct": 34.3,
+          "drop_home_pct": 38.3,
           "drop_away_pct": -4.3
         }
       }
