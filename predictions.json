@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-12T00:55:42.184549+00:00",
+    "updated_at_utc": "2026-12-12T03:09:30.683991+00:00",
     "total_upcoming": 97,
     "vip_high_confidence_count": 9,
     "sniper_count": 4,
@@ -5327,100 +5327,6 @@
       }
     },
     {
-      "match_id": "719efb642d4e7a8c77f8eb9bd37e0039",
-      "league_code": "E0",
-      "league_name": "Premier League",
-      "kickoff_utc": "2026-12-12T15:00:00Z",
-      "espn_id": "401878744",
-      "espn_slug": "eng.1",
-      "home_team": "Ipswich",
-      "away_team": "Newcastle",
-      "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
-      "no_clear_edge": false,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": false,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": false,
-        "new_coach_away": false,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "Over 2.5",
-        "confidence": 56.1,
-        "consensus_agreed": true,
-        "spread": 0.013,
-        "edge_pct": -0.0,
-        "odds": 1.69,
-        "kelly_pct": 0.0
-      },
-      "probs_1x2": {
-        "1": 28.2,
-        "X": 25.7,
-        "2": 46.1
-      },
-      "high_confidence_picks": [
-        {
-          "market": "Over 2.5",
-          "confidence": 56.1,
-          "consensus_agreed": true,
-          "spread": 0.013,
-          "edge_pct": -0.0,
-          "odds": 1.69,
-          "kelly_pct": 0.0
-        }
-      ],
-      "predicted_score": "1 - 2",
-      "analytics": {
-        "elo_home": 1488,
-        "elo_away": 1518,
-        "exp_goals_home": 1.45,
-        "exp_goals_away": 1.46,
-        "xg_form_home": 1.04,
-        "xg_form_away": 1.42,
-        "xgot_home": 1.08,
-        "xgot_away": 1.34,
-        "xt_home": 1.49,
-        "xt_away": 2.71,
-        "ppda_home": 12.4,
-        "ppda_away": 11.0,
-        "h_2h_ratio": 54,
-        "a_2h_ratio": 61,
-        "travel_km": 276,
-        "uefa_fatigue_home": false,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": "NEW +105",
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": "Portman Road",
-        "rest_days_home": 7,
-        "rest_days_away": 6,
-        "odds": {
-          "home": 3.67,
-          "draw": 3.59,
-          "away": 2.05,
-          "over25": 1.69,
-          "drop_home_pct": 1.9,
-          "drop_away_pct": -6.8
-        }
-      }
-    },
-    {
       "match_id": "56d607f7a2c1f59158ac8ebddcad0d49",
       "league_code": "I1",
       "league_name": "Serie A",
@@ -5896,6 +5802,100 @@
           "over25": 1.83,
           "drop_home_pct": -3.3,
           "drop_away_pct": 1.5
+        }
+      }
+    },
+    {
+      "match_id": "719efb642d4e7a8c77f8eb9bd37e0039",
+      "league_code": "E0",
+      "league_name": "Premier League",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "espn_id": "401878744",
+      "espn_slug": "eng.1",
+      "home_team": "Ipswich",
+      "away_team": "Newcastle",
+      "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+      "away_logo": "https://cdn.pitchapi.dev/images/teams/82b69b660b3a0448aa8ba25919df9f33e19c4116716f2f707b02fb9f6c333dc1.webp",
+      "no_clear_edge": false,
+      "anomaly_warning": false,
+      "anomaly_note": null,
+      "is_sniper": false,
+      "is_vip_consensus": false,
+      "lineup_confirmed": false,
+      "reevaluated": false,
+      "reeval_note": null,
+      "lineup": {
+        "formation_home": null,
+        "formation_away": null,
+        "coach_home": null,
+        "coach_away": null,
+        "new_coach_home": false,
+        "new_coach_away": false,
+        "xi_pct_home": 100,
+        "xi_pct_away": 100,
+        "starters_home": [],
+        "starters_away": [],
+        "injuries_home": 0,
+        "injuries_away": 0
+      },
+      "best_pick": {
+        "market": "Over 2.5",
+        "confidence": 55.6,
+        "consensus_agreed": true,
+        "spread": 0.01,
+        "edge_pct": -0.5,
+        "odds": 1.69,
+        "kelly_pct": 0.0
+      },
+      "probs_1x2": {
+        "1": 28.1,
+        "X": 25.8,
+        "2": 46.1
+      },
+      "high_confidence_picks": [
+        {
+          "market": "Over 2.5",
+          "confidence": 55.6,
+          "consensus_agreed": true,
+          "spread": 0.01,
+          "edge_pct": -0.5,
+          "odds": 1.69,
+          "kelly_pct": 0.0
+        }
+      ],
+      "predicted_score": "1 - 2",
+      "analytics": {
+        "elo_home": 1488,
+        "elo_away": 1518,
+        "exp_goals_home": 1.45,
+        "exp_goals_away": 1.46,
+        "xg_form_home": 1.04,
+        "xg_form_away": 1.42,
+        "xgot_home": 1.08,
+        "xgot_away": 1.34,
+        "xt_home": 1.49,
+        "xt_away": 2.71,
+        "ppda_home": 12.4,
+        "ppda_away": 11.0,
+        "h_2h_ratio": 54,
+        "a_2h_ratio": 61,
+        "travel_km": 276,
+        "uefa_fatigue_home": false,
+        "uefa_fatigue_away": false,
+        "weather": "☀️ صافٍ",
+        "asian_line": "NEW +105",
+        "referee": null,
+        "referee_cards_avg": 3.8,
+        "stadium": "Portman Road",
+        "rest_days_home": 7,
+        "rest_days_away": 6,
+        "odds": {
+          "home": 3.71,
+          "draw": 3.56,
+          "away": 2.05,
+          "over25": 1.69,
+          "drop_home_pct": 3.1,
+          "drop_away_pct": -6.8
         }
       }
     },
@@ -7602,7 +7602,7 @@
       "away_logo": "https://cdn.pitchapi.dev/images/teams/1e2afd379a7d354c930f790c1f9ab0c2b50654cf4d47f20ffb269b8cfe309bca.webp",
       "no_clear_edge": true,
       "anomaly_warning": true,
-      "anomaly_note": "⚠️ هبوط سوق شاذ (-26.5%) — يُنصح بالحذر",
+      "anomaly_note": "⚠️ هبوط سوق شاذ (-27.3%) — يُنصح بالحذر",
       "is_sniper": false,
       "is_vip_consensus": false,
       "lineup_confirmed": false,
@@ -7632,9 +7632,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 21.2,
+        "1": 21.3,
         "X": 23.9,
-        "2": 54.9
+        "2": 54.8
       },
       "high_confidence_picks": [
         {
@@ -7657,11 +7657,11 @@
         },
         {
           "market": "2",
-          "confidence": 55.2,
+          "confidence": 55.1,
           "consensus_agreed": true,
           "spread": 0.038,
-          "edge_pct": 1.7,
-          "odds": 1.77,
+          "edge_pct": 1.9,
+          "odds": 1.78,
           "kelly_pct": 0.0
         }
       ],
@@ -7685,19 +7685,19 @@
         "uefa_fatigue_home": true,
         "uefa_fatigue_away": true,
         "weather": "☀️ صافٍ",
-        "asian_line": "MUN -135",
+        "asian_line": "MUN -130",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "PreZero Arena",
         "rest_days_home": 8,
         "rest_days_away": 9,
         "odds": {
-          "home": 3.83,
+          "home": 3.79,
           "draw": 4.33,
-          "away": 1.77,
+          "away": 1.78,
           "over25": 1.33,
-          "drop_home_pct": -26.5,
-          "drop_away_pct": 15.7
+          "drop_home_pct": -27.3,
+          "drop_away_pct": 16.3
         }
       }
     },
