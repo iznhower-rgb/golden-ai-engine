@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-15T04:10:22.289005+00:00",
+    "updated_at_utc": "2026-12-15T07:29:35.625719+00:00",
     "total_upcoming": 54,
     "vip_high_confidence_count": 7,
     "sniper_count": 3,
@@ -1817,22 +1817,22 @@
         "market": "BTTS",
         "confidence": 59.2,
         "consensus_agreed": true,
-        "spread": 0.066,
+        "spread": 0.067,
         "edge_pct": 0.0,
         "odds": null,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 74.4,
-        "X": 14.5,
-        "2": 11.1
+        "1": 74.8,
+        "X": 14.3,
+        "2": 10.9
       },
       "high_confidence_picks": [
         {
           "market": "BTTS",
           "confidence": 59.2,
           "consensus_agreed": true,
-          "spread": 0.066,
+          "spread": 0.067,
           "edge_pct": 0.0,
           "odds": null,
           "kelly_pct": 0.0
@@ -1858,19 +1858,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "GAL -450",
+        "asian_line": "GAL -525",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "RAMS Park",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 1.22,
-          "draw": 6.78,
-          "away": 10.05,
+          "home": 1.21,
+          "draw": 7.03,
+          "away": 10.55,
           "over25": 1.87,
-          "drop_home_pct": 0.0,
-          "drop_away_pct": -5.3
+          "drop_home_pct": -1.7,
+          "drop_away_pct": -0.6
         }
       }
     },
@@ -4039,9 +4039,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 15.9,
-        "X": 21.4,
-        "2": 62.7
+        "1": 16.1,
+        "X": 20.4,
+        "2": 63.5
       },
       "high_confidence_picks": [
         {
@@ -4074,19 +4074,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "AEK -200",
+        "asian_line": "AEK -215",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Peristeri Stadium",
         "rest_days_home": 3,
         "rest_days_away": 3,
         "odds": {
-          "home": 6.12,
-          "draw": 4.38,
-          "away": 1.48,
-          "over25": 1.74,
-          "drop_home_pct": -10.6,
-          "drop_away_pct": -0.8
+          "home": 6.24,
+          "draw": 4.43,
+          "away": 1.47,
+          "over25": 1.65,
+          "drop_home_pct": -8.9,
+          "drop_away_pct": -3.2
         }
       }
     },
