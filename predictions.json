@@ -1,7 +1,7 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-16T18:30:45.089696+00:00",
-    "total_upcoming": 92,
+    "updated_at_utc": "2026-12-16T19:51:34.622734+00:00",
+    "total_upcoming": 93,
     "vip_high_confidence_count": 18,
     "sniper_count": 7,
     "lineups_confirmed_count": 0,
@@ -213,7 +213,7 @@
       "league_code": "G1",
       "league_name": "Greece Super League",
       "kickoff_utc": "2026-12-20T15:30:00Z",
-      "espn_id": null,
+      "espn_id": "401896801",
       "espn_slug": "gre.1",
       "home_team": "Panathinaikos",
       "away_team": "Iraklis",
@@ -243,25 +243,25 @@
       },
       "best_pick": {
         "market": "1",
-        "confidence": 80.9,
+        "confidence": 80.7,
         "consensus_agreed": true,
         "spread": 0.029,
-        "edge_pct": -0.9,
+        "edge_pct": -0.5,
         "odds": 1.15,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 78.9,
-        "X": 12.4,
-        "2": 8.7
+        "1": 78.7,
+        "X": 12.5,
+        "2": 8.8
       },
       "high_confidence_picks": [
         {
           "market": "1",
-          "confidence": 80.9,
+          "confidence": 80.7,
           "consensus_agreed": true,
           "spread": 0.029,
-          "edge_pct": -0.9,
+          "edge_pct": -0.5,
           "odds": 1.15,
           "kelly_pct": 0.0
         }
@@ -286,19 +286,113 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": null,
+        "asian_line": "PAO -650",
         "referee": null,
         "referee_cards_avg": 3.8,
-        "stadium": null,
+        "stadium": "Athens Olympic Stadium",
         "rest_days_home": 7,
         "rest_days_away": 8,
         "odds": {
           "home": 1.15,
-          "draw": 7.91,
-          "away": 14.86,
-          "over25": null,
+          "draw": 7.71,
+          "away": 13.93,
+          "over25": 2.1,
           "drop_home_pct": 0.0,
-          "drop_away_pct": 0.0
+          "drop_away_pct": -6.3
+        }
+      }
+    },
+    {
+      "match_id": "70331a1e2004af674f62c3517c3839c5",
+      "league_code": "P1",
+      "league_name": "Liga Portugal",
+      "kickoff_utc": "2026-12-21T18:45:00Z",
+      "espn_id": "401885360",
+      "espn_slug": "por.1",
+      "home_team": "Rio Ave",
+      "away_team": "Benfica",
+      "home_logo": "https://cdn.pitchapi.dev/images/teams/450f3e8aee59d66af4a25e1fa236c21aa7dab9fd9c979ec6faf215407e1c8aaa.webp",
+      "away_logo": "https://cdn.pitchapi.dev/images/teams/f400d9a5aa24f6f0c3094f0d1598c0f56ce2b003b8282a45481dd551d75a7a20.webp",
+      "no_clear_edge": false,
+      "anomaly_warning": false,
+      "anomaly_note": null,
+      "is_sniper": false,
+      "is_vip_consensus": false,
+      "lineup_confirmed": false,
+      "reevaluated": false,
+      "reeval_note": null,
+      "lineup": {
+        "formation_home": null,
+        "formation_away": null,
+        "coach_home": null,
+        "coach_away": null,
+        "new_coach_home": true,
+        "new_coach_away": false,
+        "xi_pct_home": 100,
+        "xi_pct_away": 100,
+        "starters_home": [],
+        "starters_away": [],
+        "injuries_home": 0,
+        "injuries_away": 0
+      },
+      "best_pick": {
+        "market": "2",
+        "confidence": 79.7,
+        "consensus_agreed": true,
+        "spread": 0.041,
+        "edge_pct": -3.3,
+        "odds": 1.13,
+        "kelly_pct": 0.0
+      },
+      "probs_1x2": {
+        "1": 11.3,
+        "X": 13.1,
+        "2": 75.6
+      },
+      "high_confidence_picks": [
+        {
+          "market": "2",
+          "confidence": 79.7,
+          "consensus_agreed": true,
+          "spread": 0.041,
+          "edge_pct": -3.3,
+          "odds": 1.13,
+          "kelly_pct": 0.0
+        }
+      ],
+      "predicted_score": "1 - 3",
+      "analytics": {
+        "elo_home": 1434,
+        "elo_away": 1702,
+        "exp_goals_home": 1.0,
+        "exp_goals_away": 3.2,
+        "xg_form_home": 0.98,
+        "xg_form_away": 2.71,
+        "xgot_home": 1.19,
+        "xgot_away": 2.69,
+        "xt_home": 1.78,
+        "xt_away": 3.55,
+        "ppda_home": 10.7,
+        "ppda_away": 10.4,
+        "h_2h_ratio": 58,
+        "a_2h_ratio": 63,
+        "travel_km": 121,
+        "uefa_fatigue_home": false,
+        "uefa_fatigue_away": false,
+        "weather": "☀️ صافٍ",
+        "asian_line": "SLB -800",
+        "referee": null,
+        "referee_cards_avg": 3.8,
+        "stadium": "Estádio do Rio Ave",
+        "rest_days_home": 9,
+        "rest_days_away": 7,
+        "odds": {
+          "home": 14.22,
+          "draw": 8.98,
+          "away": 1.13,
+          "over25": 1.69,
+          "drop_home_pct": -7.9,
+          "drop_away_pct": -0.9
         }
       }
     },
@@ -2179,7 +2273,7 @@
       "league_code": "G1",
       "league_name": "Greece Super League",
       "kickoff_utc": "2026-12-20T15:00:00Z",
-      "espn_id": null,
+      "espn_id": "401896704",
       "espn_slug": "gre.1",
       "home_team": "Olympiakos",
       "away_team": "Panetolikos",
@@ -2213,13 +2307,13 @@
         "consensus_agreed": true,
         "spread": 0.051,
         "edge_pct": 0.0,
-        "odds": null,
+        "odds": 1.95,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 81.7,
-        "X": 10.5,
-        "2": 7.7
+        "1": 81.4,
+        "X": 10.7,
+        "2": 7.8
       },
       "high_confidence_picks": [
         {
@@ -2228,7 +2322,7 @@
           "consensus_agreed": true,
           "spread": 0.051,
           "edge_pct": 0.0,
-          "odds": null,
+          "odds": 1.95,
           "kelly_pct": 0.0
         }
       ],
@@ -2252,19 +2346,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": null,
+        "asian_line": "OLY -1100",
         "referee": null,
         "referee_cards_avg": 3.8,
-        "stadium": null,
+        "stadium": "Georgios Karaiskakis Stadium",
         "rest_days_home": 7,
         "rest_days_away": 8,
         "odds": {
           "home": 1.09,
-          "draw": 10.89,
-          "away": 21.36,
-          "over25": null,
+          "draw": 10.2,
+          "away": 19.68,
+          "over25": 1.95,
           "drop_home_pct": 0.0,
-          "drop_away_pct": 0.0
+          "drop_away_pct": -7.9
         }
       }
     },
@@ -3879,7 +3973,7 @@
       },
       "best_pick": {
         "market": "Over 2.5",
-        "confidence": 59.0,
+        "confidence": 59.1,
         "consensus_agreed": true,
         "spread": 0.055,
         "edge_pct": 3.9,
@@ -3887,14 +3981,14 @@
         "kelly_pct": 0.4
       },
       "probs_1x2": {
-        "1": 52.1,
-        "X": 27.7,
-        "2": 20.2
+        "1": 51.6,
+        "X": 27.5,
+        "2": 20.9
       },
       "high_confidence_picks": [
         {
           "market": "Over 2.5",
-          "confidence": 59.0,
+          "confidence": 59.1,
           "consensus_agreed": true,
           "spread": 0.055,
           "edge_pct": 3.9,
@@ -3931,19 +4025,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "ROMA -120",
+        "asian_line": "ROMA -115",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Olimpico",
         "rest_days_home": 6,
         "rest_days_away": 5,
         "odds": {
-          "home": 1.87,
-          "draw": 3.51,
-          "away": 4.08,
+          "home": 1.89,
+          "draw": 3.54,
+          "away": 4.1,
           "over25": 1.71,
-          "drop_home_pct": -5.1,
-          "drop_away_pct": 0.0
+          "drop_home_pct": -4.1,
+          "drop_away_pct": 0.5
         }
       }
     },
@@ -5564,100 +5658,6 @@
       }
     },
     {
-      "match_id": "2d570c6c039c264ed8f61c929c0d1788",
-      "league_code": "G1",
-      "league_name": "Greece Super League",
-      "kickoff_utc": "2026-12-20T16:30:00Z",
-      "espn_id": null,
-      "espn_slug": "gre.1",
-      "home_team": "OFI Crete",
-      "away_team": "Kalamata",
-      "home_logo": "https://cdn.pitchapi.dev/images/teams/aa9039a0708e4abc0ffb051bd797d785c097ca5cb2fab9218058f9eb34def5bf.webp",
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/752f25aba2b40d379130d240343e505851ad36eecb6a4dbc24af0efd3f421726.webp",
-      "no_clear_edge": false,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": false,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": false,
-        "new_coach_away": false,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "Under 2.5",
-        "confidence": 55.5,
-        "consensus_agreed": true,
-        "spread": 0.069,
-        "edge_pct": 0.0,
-        "odds": null,
-        "kelly_pct": 0.0
-      },
-      "probs_1x2": {
-        "1": 53.6,
-        "X": 22.7,
-        "2": 23.7
-      },
-      "high_confidence_picks": [
-        {
-          "market": "Under 2.5",
-          "confidence": 55.5,
-          "consensus_agreed": true,
-          "spread": 0.069,
-          "edge_pct": 0.0,
-          "odds": null,
-          "kelly_pct": 0.0
-        }
-      ],
-      "predicted_score": "1 - 1",
-      "analytics": {
-        "elo_home": 1493,
-        "elo_away": 1492,
-        "exp_goals_home": 1.63,
-        "exp_goals_away": 1.21,
-        "xg_form_home": 1.45,
-        "xg_form_away": 1.54,
-        "xgot_home": 1.54,
-        "xgot_away": 1.39,
-        "xt_home": 2.38,
-        "xt_away": 2.09,
-        "ppda_home": 14.5,
-        "ppda_away": 12.0,
-        "h_2h_ratio": 48,
-        "a_2h_ratio": 46,
-        "travel_km": 220,
-        "uefa_fatigue_home": false,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": null,
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": null,
-        "rest_days_home": 6,
-        "rest_days_away": 8,
-        "odds": {
-          "home": 1.77,
-          "draw": 3.7,
-          "away": 4.53,
-          "over25": null,
-          "drop_home_pct": 0.0,
-          "drop_away_pct": 0.0
-        }
-      }
-    },
-    {
       "match_id": "66284619d2539becc21eabc92bcfdc67",
       "league_code": "E0",
       "league_name": "Premier League",
@@ -5846,11 +5846,105 @@
       }
     },
     {
+      "match_id": "2d570c6c039c264ed8f61c929c0d1788",
+      "league_code": "G1",
+      "league_name": "Greece Super League",
+      "kickoff_utc": "2026-12-20T16:30:00Z",
+      "espn_id": "401896802",
+      "espn_slug": "gre.1",
+      "home_team": "OFI Crete",
+      "away_team": "Kalamata",
+      "home_logo": "https://cdn.pitchapi.dev/images/teams/aa9039a0708e4abc0ffb051bd797d785c097ca5cb2fab9218058f9eb34def5bf.webp",
+      "away_logo": "https://cdn.pitchapi.dev/images/teams/752f25aba2b40d379130d240343e505851ad36eecb6a4dbc24af0efd3f421726.webp",
+      "no_clear_edge": false,
+      "anomaly_warning": false,
+      "anomaly_note": null,
+      "is_sniper": false,
+      "is_vip_consensus": false,
+      "lineup_confirmed": false,
+      "reevaluated": false,
+      "reeval_note": null,
+      "lineup": {
+        "formation_home": null,
+        "formation_away": null,
+        "coach_home": null,
+        "coach_away": null,
+        "new_coach_home": false,
+        "new_coach_away": false,
+        "xi_pct_home": 100,
+        "xi_pct_away": 100,
+        "starters_home": [],
+        "starters_away": [],
+        "injuries_home": 0,
+        "injuries_away": 0
+      },
+      "best_pick": {
+        "market": "Under 2.5",
+        "confidence": 55.4,
+        "consensus_agreed": true,
+        "spread": 0.068,
+        "edge_pct": 0.0,
+        "odds": null,
+        "kelly_pct": 0.0
+      },
+      "probs_1x2": {
+        "1": 53.6,
+        "X": 22.7,
+        "2": 23.7
+      },
+      "high_confidence_picks": [
+        {
+          "market": "Under 2.5",
+          "confidence": 55.4,
+          "consensus_agreed": true,
+          "spread": 0.068,
+          "edge_pct": 0.0,
+          "odds": null,
+          "kelly_pct": 0.0
+        }
+      ],
+      "predicted_score": "1 - 1",
+      "analytics": {
+        "elo_home": 1493,
+        "elo_away": 1492,
+        "exp_goals_home": 1.63,
+        "exp_goals_away": 1.21,
+        "xg_form_home": 1.45,
+        "xg_form_away": 1.54,
+        "xgot_home": 1.54,
+        "xgot_away": 1.39,
+        "xt_home": 2.38,
+        "xt_away": 2.09,
+        "ppda_home": 14.5,
+        "ppda_away": 12.0,
+        "h_2h_ratio": 48,
+        "a_2h_ratio": 46,
+        "travel_km": 220,
+        "uefa_fatigue_home": false,
+        "uefa_fatigue_away": false,
+        "weather": "☀️ صافٍ",
+        "asian_line": "OFI -140",
+        "referee": null,
+        "referee_cards_avg": 3.8,
+        "stadium": "Pankritio Stadium",
+        "rest_days_home": 6,
+        "rest_days_away": 8,
+        "odds": {
+          "home": 1.74,
+          "draw": 3.65,
+          "away": 4.46,
+          "over25": 1.74,
+          "drop_home_pct": -1.7,
+          "drop_away_pct": -1.5
+        }
+      }
+    },
+    {
       "match_id": "c2d02cf9298ecd38b3a1cb65e0363ec8",
       "league_code": "G1",
       "league_name": "Greece Super League",
       "kickoff_utc": "2026-12-19T15:00:00Z",
-      "espn_id": null,
+      "espn_id": "401896706",
       "espn_slug": "gre.1",
       "home_team": "Volos NFC",
       "away_team": "Levadeiakos",
@@ -5888,9 +5982,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 32.0,
-        "X": 27.1,
-        "2": 41.0
+        "1": 31.8,
+        "X": 27.0,
+        "2": 41.2
       },
       "high_confidence_picks": [
         {
@@ -5923,19 +6017,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": null,
+        "asian_line": "LEV +140",
         "referee": null,
         "referee_cards_avg": 3.8,
-        "stadium": null,
+        "stadium": "Panthessaliko Stadium",
         "rest_days_home": 6,
         "rest_days_away": 7,
         "odds": {
-          "home": 2.94,
-          "draw": 3.2,
-          "away": 2.51,
-          "over25": null,
-          "drop_home_pct": 0.0,
-          "drop_away_pct": 0.0
+          "home": 2.92,
+          "draw": 3.17,
+          "away": 2.46,
+          "over25": 2.15,
+          "drop_home_pct": -0.7,
+          "drop_away_pct": -2.0
         }
       }
     },
@@ -5944,7 +6038,7 @@
       "league_code": "G1",
       "league_name": "Greece Super League",
       "kickoff_utc": "2026-12-19T18:00:00Z",
-      "espn_id": null,
+      "espn_id": "401896705",
       "espn_slug": "gre.1",
       "home_team": "Kifisia",
       "away_team": "Atromitos",
@@ -5982,9 +6076,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 44.4,
-        "X": 25.4,
-        "2": 30.2
+        "1": 44.3,
+        "X": 25.6,
+        "2": 30.1
       },
       "high_confidence_picks": [
         {
@@ -6017,19 +6111,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": null,
+        "asian_line": "KIF +120",
         "referee": null,
         "referee_cards_avg": 3.8,
-        "stadium": null,
+        "stadium": "Apostolos Nikolaidis",
         "rest_days_home": 5,
         "rest_days_away": 6,
         "odds": {
-          "home": 2.06,
-          "draw": 3.07,
-          "away": 3.0,
-          "over25": null,
-          "drop_home_pct": 0.0,
-          "drop_away_pct": 0.0
+          "home": 2.13,
+          "draw": 3.13,
+          "away": 3.13,
+          "over25": 2.0,
+          "drop_home_pct": 3.6,
+          "drop_away_pct": -5.8
         }
       }
     },
@@ -7510,9 +7604,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 40.8,
-        "X": 25.0,
-        "2": 34.2
+        "1": 39.9,
+        "X": 24.8,
+        "2": 35.3
       },
       "high_confidence_picks": [],
       "predicted_score": "2 - 1",
@@ -7535,18 +7629,18 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "CHA +125",
+        "asian_line": "CHA +130",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Stade du Pays de Charleroi",
         "rest_days_home": 6,
         "rest_days_away": 8,
         "odds": {
-          "home": 2.3,
-          "draw": 3.54,
+          "home": 2.33,
+          "draw": 3.56,
           "away": 2.86,
-          "over25": 1.65,
-          "drop_home_pct": -2.5,
+          "over25": 1.67,
+          "drop_home_pct": -1.3,
           "drop_away_pct": -0.3
         }
       }
@@ -7556,7 +7650,7 @@
       "league_code": "G1",
       "league_name": "Greece Super League",
       "kickoff_utc": "2026-12-19T17:30:00Z",
-      "espn_id": null,
+      "espn_id": "401896708",
       "espn_slug": "gre.1",
       "home_team": "Asteras Tripolis",
       "away_team": "PAOK",
@@ -7586,17 +7680,17 @@
       },
       "best_pick": {
         "market": "2",
-        "confidence": 58.9,
+        "confidence": 58.7,
         "consensus_agreed": false,
         "spread": 0.091,
-        "edge_pct": -1.1,
+        "edge_pct": -0.9,
         "odds": 1.57,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 18.9,
+        "1": 19.0,
         "X": 22.5,
-        "2": 58.6
+        "2": 58.5
       },
       "high_confidence_picks": [],
       "predicted_score": "1 - 1",
@@ -7619,18 +7713,18 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": null,
+        "asian_line": "PAOK -175",
         "referee": null,
         "referee_cards_avg": 3.8,
-        "stadium": null,
+        "stadium": "Theodoros Kolokotronis Stadium",
         "rest_days_home": 7,
         "rest_days_away": 6,
         "odds": {
-          "home": 5.6,
-          "draw": 4.07,
+          "home": 5.42,
+          "draw": 4.04,
           "away": 1.57,
-          "over25": null,
-          "drop_home_pct": 0.0,
+          "over25": 1.8,
+          "drop_home_pct": -3.2,
           "drop_away_pct": 0.0
         }
       }
@@ -8098,9 +8192,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 41.2,
+        "1": 41.4,
         "X": 26.5,
-        "2": 32.3
+        "2": 32.1
       },
       "high_confidence_picks": [],
       "predicted_score": "1 - 1",
@@ -8131,11 +8225,11 @@
         "rest_days_away": 7,
         "odds": {
           "home": 2.38,
-          "draw": 3.38,
-          "away": 2.87,
-          "over25": 1.74,
+          "draw": 3.41,
+          "away": 2.9,
+          "over25": 1.77,
           "drop_home_pct": -1.7,
-          "drop_away_pct": -2.4
+          "drop_away_pct": -1.4
         }
       }
     },
@@ -8510,17 +8604,17 @@
       },
       "best_pick": {
         "market": "Over 2.5",
-        "confidence": 52.9,
+        "confidence": 53.5,
         "consensus_agreed": false,
-        "spread": 0.094,
+        "spread": 0.091,
         "edge_pct": 0.0,
         "odds": 1.87,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 45.7,
-        "X": 26.0,
-        "2": 28.2
+        "1": 45.9,
+        "X": 25.9,
+        "2": 28.1
       },
       "high_confidence_picks": [],
       "predicted_score": "1 - 1",
@@ -8543,19 +8637,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "EST -105",
+        "asian_line": "EST -110",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Estádio José Gomes",
         "rest_days_home": 7,
         "rest_days_away": 8,
         "odds": {
-          "home": 1.97,
-          "draw": 3.45,
-          "away": 3.73,
+          "home": 1.95,
+          "draw": 3.48,
+          "away": 3.78,
           "over25": 1.87,
-          "drop_home_pct": -1.0,
-          "drop_away_pct": -3.1
+          "drop_home_pct": -2.2,
+          "drop_away_pct": -1.8
         }
       }
     },
