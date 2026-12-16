@@ -1,5 +1,214 @@
 [
   {
+    "match_id": "f39ad3b2d7ee539f8c661ce41b931a29",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-20T20:00:00Z",
+    "home_team": "La Coruna",
+    "away_team": "Real Madrid",
+    "best_pick": {
+      "market": "2",
+      "confidence": 76.1,
+      "consensus_agreed": true,
+      "spread": 0.018,
+      "edge_pct": 1.6,
+      "odds": 1.29,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "552b63b2a82982737926242c050629ef",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2026-12-20T19:45:00Z",
+    "home_team": "Atalanta",
+    "away_team": "Napoli",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 66.4,
+      "consensus_agreed": true,
+      "spread": 0.013,
+      "edge_pct": 1.5,
+      "odds": 1.46,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "005d267794d4bac59dfb8b4e7231c828",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-20T18:30:00Z",
+    "home_team": "Schalke 04",
+    "away_team": "M'gladbach",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 60.8,
+      "consensus_agreed": true,
+      "spread": 0.056,
+      "edge_pct": 1.7,
+      "odds": 1.6,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "62a071dd8ec7c330800083b0cec9f74c",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-20T16:30:00Z",
+    "home_team": "Arsenal",
+    "away_team": "Man United",
+    "best_pick": {
+      "market": "1",
+      "confidence": 74.4,
+      "consensus_agreed": true,
+      "spread": 0.02,
+      "edge_pct": 4.3,
+      "odds": 1.36,
+      "kelly_pct": 0.8
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "2e239394231e332cde58e71075761dab",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-20T16:30:00Z",
+    "home_team": "Union Berlin",
+    "away_team": "Hoffenheim",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 68.3,
+      "consensus_agreed": true,
+      "spread": 0.016,
+      "edge_pct": 3.5,
+      "odds": 1.46,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "132facbf6ef2a7f8791d6a0b23353b2e",
+    "league_code": "T1",
+    "league_name": "Turkish Super Lig",
+    "kickoff_utc": "2026-12-20T16:00:00Z",
+    "home_team": "Besiktas",
+    "away_team": "Rizespor",
+    "best_pick": {
+      "market": "1",
+      "confidence": 69.9,
+      "consensus_agreed": true,
+      "spread": 0.034,
+      "edge_pct": 1.2,
+      "odds": 1.38,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "ee0009f28c6f14f1b2a19ced97417757",
+    "league_code": "D1",
+    "league_name": "Bundesliga",
+    "kickoff_utc": "2026-12-20T14:30:00Z",
+    "home_team": "Freiburg",
+    "away_team": "Stuttgart",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 68.8,
+      "consensus_agreed": true,
+      "spread": 0.063,
+      "edge_pct": 4.9,
+      "odds": 1.48,
+      "kelly_pct": 1.1
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "e659a79df5633ddadf312a6330fbc67b",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-20T14:00:00Z",
+    "home_team": "Brighton",
+    "away_team": "Ipswich",
+    "best_pick": {
+      "market": "1",
+      "confidence": 74.5,
+      "consensus_agreed": true,
+      "spread": 0.024,
+      "edge_pct": 2.4,
+      "odds": 1.33,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "28bfbdee12aebdbb2d7447d3b355f1ef",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-20T13:00:00Z",
+    "home_team": "Vallecano",
+    "away_team": "Malaga",
+    "best_pick": {
+      "market": "1",
+      "confidence": 61.7,
+      "consensus_agreed": true,
+      "spread": 0.028,
+      "edge_pct": 1.5,
+      "odds": 1.59,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "16216bdac1a1c190a7df9ec14209abf1",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-20T12:00:00Z",
+    "home_team": "Aberdeen",
+    "away_team": "Celtic",
+    "best_pick": {
+      "market": "2",
+      "confidence": 67.3,
+      "consensus_agreed": true,
+      "spread": 0.043,
+      "edge_pct": 3.3,
+      "odds": 1.46,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "cfd920b2d2ab74a4aca0d260556fd330",
+    "league_code": "N1",
+    "league_name": "Eredivisie",
+    "kickoff_utc": "2026-12-20T11:15:00Z",
+    "home_team": "Nijmegen",
+    "away_team": "Den Haag",
+    "best_pick": {
+      "market": "1",
+      "confidence": 67.2,
+      "consensus_agreed": true,
+      "spread": 0.021,
+      "edge_pct": 2.3,
+      "odds": 1.44,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "609b2e14389497dc5d19d823b8afba64",
     "league_code": "I1",
     "league_name": "Serie A",
