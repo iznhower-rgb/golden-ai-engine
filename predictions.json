@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-16T03:18:09.731355+00:00",
+    "updated_at_utc": "2026-12-16T04:43:45.093757+00:00",
     "total_upcoming": 92,
     "vip_high_confidence_count": 18,
     "sniper_count": 7,
@@ -46,33 +46,33 @@
       },
       "best_pick": {
         "market": "1",
-        "confidence": 84.3,
+        "confidence": 84.2,
         "consensus_agreed": true,
-        "spread": 0.052,
-        "edge_pct": -0.9,
+        "spread": 0.045,
+        "edge_pct": -1.0,
         "odds": 1.12,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 80.2,
-        "X": 10.9,
+        "1": 80.3,
+        "X": 11.0,
         "2": 8.8
       },
       "high_confidence_picks": [
         {
           "market": "1",
-          "confidence": 84.3,
+          "confidence": 84.2,
           "consensus_agreed": true,
-          "spread": 0.052,
-          "edge_pct": -0.9,
+          "spread": 0.045,
+          "edge_pct": -1.0,
           "odds": 1.12,
           "kelly_pct": 0.0
         },
         {
           "market": "BTTS",
-          "confidence": 62.6,
+          "confidence": 63.3,
           "consensus_agreed": true,
-          "spread": 0.054,
+          "spread": 0.064,
           "edge_pct": 0.0,
           "odds": null,
           "kelly_pct": 0.0
@@ -82,8 +82,8 @@
       "analytics": {
         "elo_home": 1731,
         "elo_away": 1496,
-        "exp_goals_home": 3.63,
-        "exp_goals_away": 1.36,
+        "exp_goals_home": 3.86,
+        "exp_goals_away": 1.44,
         "xg_form_home": 3.36,
         "xg_form_away": 1.63,
         "xgot_home": 3.08,
@@ -97,7 +97,7 @@
         "travel_km": 398,
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
-        "weather": "🌧️ 2.8mm",
+        "weather": "☀️ صافٍ",
         "asian_line": "BAR -800",
         "referee": null,
         "referee_cards_avg": 3.8,
