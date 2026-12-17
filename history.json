@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "99bda48fd8bed04e7157ac15a1b50a9a",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-21T20:00:00Z",
+    "home_team": "Chelsea",
+    "away_team": "Aston Villa",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 65.4,
+      "consensus_agreed": true,
+      "spread": 0.041,
+      "edge_pct": 4.3,
+      "odds": 1.56,
+      "kelly_pct": 0.8
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "757d17128db67ba3b3eb351149229ff8",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2026-12-21T20:00:00Z",
+    "home_team": "Ath Bilbao",
+    "away_team": "Betis",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 61.5,
+      "consensus_agreed": true,
+      "spread": 0.046,
+      "edge_pct": 5.6,
+      "odds": 1.69,
+      "kelly_pct": 1.4
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "f39ad3b2d7ee539f8c661ce41b931a29",
     "league_code": "SP1",
     "league_name": "La Liga",
@@ -223,6 +261,25 @@
       "edge_pct": 4.0,
       "odds": 1.71,
       "kelly_pct": 0.4
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4803af2228ffc2b4511612e2caea5f11",
+    "league_code": "N1",
+    "league_name": "Eredivisie",
+    "kickoff_utc": "2026-12-19T15:30:00Z",
+    "home_team": "Excelsior",
+    "away_team": "AZ Alkmaar",
+    "best_pick": {
+      "market": "2",
+      "confidence": 59.2,
+      "consensus_agreed": true,
+      "spread": 0.046,
+      "edge_pct": 5.7,
+      "odds": 1.76,
+      "kelly_pct": 1.4
     },
     "actual_score": null,
     "status": "PENDING"
