@@ -1,14 +1,14 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-20T19:55:51.415955+00:00",
-    "total_upcoming": 11,
+    "updated_at_utc": "2026-12-20T23:14:16.183267+00:00",
+    "total_upcoming": 8,
     "vip_high_confidence_count": 2,
-    "sniper_count": 1,
+    "sniper_count": 2,
     "lineups_confirmed_count": 0,
-    "verified_picks_total": 102,
-    "verified_picks_won": 74,
-    "live_win_rate_pct": 72.5,
-    "live_roi_pct": 7.0
+    "verified_picks_total": 104,
+    "verified_picks_won": 76,
+    "live_win_rate_pct": 73.1,
+    "live_roi_pct": 7.9
   },
   "matches": [
     {
@@ -46,35 +46,26 @@
       },
       "best_pick": {
         "market": "2",
-        "confidence": 80.7,
+        "confidence": 80.3,
         "consensus_agreed": true,
-        "spread": 0.028,
-        "edge_pct": -4.0,
+        "spread": 0.043,
+        "edge_pct": -4.5,
         "odds": 1.12,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 9.4,
-        "X": 12.1,
-        "2": 78.4
+        "1": 10.5,
+        "X": 12.6,
+        "2": 77.0
       },
       "high_confidence_picks": [
         {
           "market": "2",
-          "confidence": 80.7,
+          "confidence": 80.3,
           "consensus_agreed": true,
-          "spread": 0.028,
-          "edge_pct": -4.0,
+          "spread": 0.043,
+          "edge_pct": -4.5,
           "odds": 1.12,
-          "kelly_pct": 0.0
-        },
-        {
-          "market": "BTTS",
-          "confidence": 52.8,
-          "consensus_agreed": true,
-          "spread": 0.062,
-          "edge_pct": 0.0,
-          "odds": null,
           "kelly_pct": 0.0
         }
       ],
@@ -98,7 +89,7 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "SLB -800",
+        "asian_line": "SLB -900",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Estádio do Rio Ave",
@@ -106,11 +97,11 @@
         "rest_days_away": 7,
         "odds": {
           "home": 16.49,
-          "draw": 9.82,
+          "draw": 10.07,
           "away": 1.12,
-          "over25": 1.69,
+          "over25": 1.74,
           "drop_home_pct": 6.8,
-          "drop_away_pct": -1.8
+          "drop_away_pct": -2.0
         }
       }
     },
@@ -149,25 +140,25 @@
       },
       "best_pick": {
         "market": "1",
-        "confidence": 80.6,
+        "confidence": 79.2,
         "consensus_agreed": true,
-        "spread": 0.057,
-        "edge_pct": 0.8,
+        "spread": 0.048,
+        "edge_pct": -0.5,
         "odds": 1.18,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 78.3,
-        "X": 12.1,
-        "2": 9.6
+        "1": 77.5,
+        "X": 12.6,
+        "2": 9.9
       },
       "high_confidence_picks": [
         {
           "market": "1",
-          "confidence": 80.6,
+          "confidence": 79.2,
           "consensus_agreed": true,
-          "spread": 0.057,
-          "edge_pct": 0.8,
+          "spread": 0.048,
+          "edge_pct": -0.5,
           "odds": 1.18,
           "kelly_pct": 0.0
         }
@@ -177,7 +168,7 @@
         "elo_home": 1667,
         "elo_away": 1444,
         "exp_goals_home": 2.85,
-        "exp_goals_away": 1.17,
+        "exp_goals_away": 1.16,
         "xg_form_home": 1.96,
         "xg_form_away": 1.32,
         "xgot_home": 2.06,
@@ -205,203 +196,6 @@
           "over25": 1.87,
           "drop_home_pct": 0.0,
           "drop_away_pct": -4.7
-        }
-      }
-    },
-    {
-      "match_id": "f39ad3b2d7ee539f8c661ce41b931a29",
-      "league_code": "SP1",
-      "league_name": "La Liga",
-      "kickoff_utc": "2026-12-20T20:00:00Z",
-      "espn_id": null,
-      "espn_slug": "esp.1",
-      "home_team": "La Coruna",
-      "away_team": "Real Madrid",
-      "home_logo": null,
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/9e7141c583abe50554615387c99815ee3663d1a4f888549679523d2acd7f716c.webp",
-      "no_clear_edge": false,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": false,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": false,
-        "new_coach_away": false,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "2",
-        "confidence": 79.3,
-        "consensus_agreed": true,
-        "spread": 0.029,
-        "edge_pct": -1.3,
-        "odds": 1.2,
-        "kelly_pct": 0.0
-      },
-      "probs_1x2": {
-        "1": 9.7,
-        "X": 14.4,
-        "2": 76.0
-      },
-      "high_confidence_picks": [
-        {
-          "market": "2",
-          "confidence": 79.3,
-          "consensus_agreed": true,
-          "spread": 0.029,
-          "edge_pct": -1.3,
-          "odds": 1.2,
-          "kelly_pct": 0.0
-        }
-      ],
-      "predicted_score": "1 - 2",
-      "analytics": {
-        "elo_home": 1488,
-        "elo_away": 1684,
-        "exp_goals_home": 1.04,
-        "exp_goals_away": 2.63,
-        "xg_form_home": 1.52,
-        "xg_form_away": 2.55,
-        "xgot_home": 1.37,
-        "xgot_away": 2.68,
-        "xt_home": 1.33,
-        "xt_away": 3.8,
-        "ppda_home": 11.7,
-        "ppda_away": 12.4,
-        "h_2h_ratio": 54,
-        "a_2h_ratio": 65,
-        "travel_km": 15,
-        "uefa_fatigue_home": false,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": null,
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": null,
-        "rest_days_home": 7,
-        "rest_days_away": 7,
-        "odds": {
-          "home": 13.66,
-          "draw": 7.85,
-          "away": 1.2,
-          "over25": 1.33,
-          "drop_home_pct": 44.1,
-          "drop_away_pct": -7.0
-        }
-      }
-    },
-    {
-      "match_id": "552b63b2a82982737926242c050629ef",
-      "league_code": "I1",
-      "league_name": "Serie A",
-      "kickoff_utc": "2026-12-20T19:45:00Z",
-      "espn_id": null,
-      "espn_slug": "ita.1",
-      "home_team": "Atalanta",
-      "away_team": "Napoli",
-      "home_logo": "https://cdn.pitchapi.dev/images/teams/108eb0aab69689251ffd6d722eff62fd754c93e39c20909a373b26464bbb38be.webp",
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/0755206cdb935eb37cd5bd42b54afc629d486c010c12029c096def4f5227db6f.webp",
-      "no_clear_edge": false,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": false,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": false,
-        "new_coach_away": false,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "Over 2.5",
-        "confidence": 67.4,
-        "consensus_agreed": true,
-        "spread": 0.015,
-        "edge_pct": 0.4,
-        "odds": 1.42,
-        "kelly_pct": 0.0
-      },
-      "probs_1x2": {
-        "1": 41.9,
-        "X": 22.3,
-        "2": 35.8
-      },
-      "high_confidence_picks": [
-        {
-          "market": "Over 2.5",
-          "confidence": 67.4,
-          "consensus_agreed": true,
-          "spread": 0.015,
-          "edge_pct": 0.4,
-          "odds": 1.42,
-          "kelly_pct": 0.0
-        },
-        {
-          "market": "BTTS",
-          "confidence": 66.3,
-          "consensus_agreed": true,
-          "spread": 0.003,
-          "edge_pct": 0.0,
-          "odds": null,
-          "kelly_pct": 0.0
-        }
-      ],
-      "predicted_score": "1 - 2",
-      "analytics": {
-        "elo_home": 1538,
-        "elo_away": 1577,
-        "exp_goals_home": 1.74,
-        "exp_goals_away": 1.78,
-        "xg_form_home": 2.22,
-        "xg_form_away": 2.15,
-        "xgot_home": 2.37,
-        "xgot_away": 1.9,
-        "xt_home": 3.25,
-        "xt_away": 3.5,
-        "ppda_home": 13.3,
-        "ppda_away": 13.8,
-        "h_2h_ratio": 55,
-        "a_2h_ratio": 50,
-        "travel_km": 654,
-        "uefa_fatigue_home": true,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": null,
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": null,
-        "rest_days_home": 6,
-        "rest_days_away": 7,
-        "odds": {
-          "home": 2.5,
-          "draw": 3.9,
-          "away": 2.71,
-          "over25": 1.42,
-          "drop_home_pct": -9.4,
-          "drop_away_pct": 13.4
         }
       }
     },
@@ -442,31 +236,31 @@
         "market": "Over 2.5",
         "confidence": 67.3,
         "consensus_agreed": true,
-        "spread": 0.009,
+        "spread": 0.025,
         "edge_pct": 4.1,
         "odds": 1.5,
-        "kelly_pct": 0.7
+        "kelly_pct": 0.6
       },
       "probs_1x2": {
-        "1": 50.0,
-        "X": 23.3,
-        "2": 26.7
+        "1": 47.7,
+        "X": 23.6,
+        "2": 28.7
       },
       "high_confidence_picks": [
         {
           "market": "Over 2.5",
           "confidence": 67.3,
           "consensus_agreed": true,
-          "spread": 0.009,
+          "spread": 0.025,
           "edge_pct": 4.1,
           "odds": 1.5,
-          "kelly_pct": 0.7
+          "kelly_pct": 0.6
         },
         {
           "market": "BTTS",
-          "confidence": 62.0,
+          "confidence": 66.4,
           "consensus_agreed": true,
-          "spread": 0.067,
+          "spread": 0.032,
           "edge_pct": 0.0,
           "odds": null,
           "kelly_pct": 0.0
@@ -474,10 +268,10 @@
       ],
       "predicted_score": "2 - 1",
       "analytics": {
-        "elo_home": 1542,
-        "elo_away": 1550,
-        "exp_goals_home": 2.11,
-        "exp_goals_away": 1.74,
+        "elo_home": 1543,
+        "elo_away": 1554,
+        "exp_goals_home": 2.06,
+        "exp_goals_away": 1.8,
         "xg_form_home": 1.79,
         "xg_form_away": 2.01,
         "xgot_home": 1.99,
@@ -543,25 +337,25 @@
       },
       "best_pick": {
         "market": "1",
-        "confidence": 67.3,
+        "confidence": 65.6,
         "consensus_agreed": true,
-        "spread": 0.066,
-        "edge_pct": 0.3,
+        "spread": 0.061,
+        "edge_pct": -1.5,
         "odds": 1.4,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 67.2,
-        "X": 17.8,
-        "2": 15.0
+        "1": 66.3,
+        "X": 18.9,
+        "2": 14.8
       },
       "high_confidence_picks": [
         {
           "market": "1",
-          "confidence": 67.3,
+          "confidence": 65.6,
           "consensus_agreed": true,
-          "spread": 0.066,
-          "edge_pct": 0.3,
+          "spread": 0.061,
+          "edge_pct": -1.5,
           "odds": 1.4,
           "kelly_pct": 0.0
         }
@@ -571,7 +365,7 @@
         "elo_home": 1572,
         "elo_away": 1495,
         "exp_goals_home": 2.08,
-        "exp_goals_away": 1.28,
+        "exp_goals_away": 1.27,
         "xg_form_home": 2.04,
         "xg_form_away": 1.7,
         "xgot_home": 1.84,
@@ -599,6 +393,109 @@
           "over25": 1.69,
           "drop_home_pct": 2.9,
           "drop_away_pct": -14.6
+        }
+      }
+    },
+    {
+      "match_id": "757d17128db67ba3b3eb351149229ff8",
+      "league_code": "SP1",
+      "league_name": "La Liga",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "espn_id": "401882765",
+      "espn_slug": "esp.1",
+      "home_team": "Ath Bilbao",
+      "away_team": "Betis",
+      "home_logo": "https://cdn.pitchapi.dev/images/teams/3df8987ea318edccd9c2d8887b27324fa47c275eea7604e9e9c8539f5a69cda3.webp",
+      "away_logo": "https://cdn.pitchapi.dev/images/teams/3032d6554f9f217984830cb35b054bd116c0546d5f31686fe446efafe48e79e1.webp",
+      "no_clear_edge": false,
+      "anomaly_warning": false,
+      "anomaly_note": null,
+      "is_sniper": true,
+      "is_vip_consensus": true,
+      "lineup_confirmed": false,
+      "reevaluated": false,
+      "reeval_note": null,
+      "lineup": {
+        "formation_home": null,
+        "formation_away": null,
+        "coach_home": null,
+        "coach_away": null,
+        "new_coach_home": true,
+        "new_coach_away": false,
+        "xi_pct_home": 100,
+        "xi_pct_away": 100,
+        "starters_home": [],
+        "starters_away": [],
+        "injuries_home": 0,
+        "injuries_away": 0
+      },
+      "best_pick": {
+        "market": "Over 2.5",
+        "confidence": 64.2,
+        "consensus_agreed": true,
+        "spread": 0.042,
+        "edge_pct": 8.0,
+        "odds": 1.67,
+        "kelly_pct": 2.8
+      },
+      "probs_1x2": {
+        "1": 51.3,
+        "X": 25.1,
+        "2": 23.6
+      },
+      "high_confidence_picks": [
+        {
+          "market": "Over 2.5",
+          "confidence": 64.2,
+          "consensus_agreed": true,
+          "spread": 0.042,
+          "edge_pct": 8.0,
+          "odds": 1.67,
+          "kelly_pct": 2.8
+        },
+        {
+          "market": "BTTS",
+          "confidence": 68.8,
+          "consensus_agreed": true,
+          "spread": 0.017,
+          "edge_pct": 0.0,
+          "odds": null,
+          "kelly_pct": 0.0
+        }
+      ],
+      "predicted_score": "2 - 1",
+      "analytics": {
+        "elo_home": 1550,
+        "elo_away": 1562,
+        "exp_goals_home": 2.33,
+        "exp_goals_away": 1.65,
+        "xg_form_home": 2.25,
+        "xg_form_away": 2.04,
+        "xgot_home": 2.19,
+        "xgot_away": 2.19,
+        "xt_home": 2.9,
+        "xt_away": 2.46,
+        "ppda_home": 11.2,
+        "ppda_away": 12.7,
+        "h_2h_ratio": 49,
+        "a_2h_ratio": 51,
+        "travel_km": 704,
+        "uefa_fatigue_home": false,
+        "uefa_fatigue_away": false,
+        "weather": "☀️ صافٍ",
+        "asian_line": "ATH -110",
+        "referee": null,
+        "referee_cards_avg": 3.8,
+        "stadium": "San Mamés",
+        "rest_days_home": 8,
+        "rest_days_away": 9,
+        "odds": {
+          "home": 1.91,
+          "draw": 3.91,
+          "away": 3.81,
+          "over25": 1.67,
+          "drop_home_pct": -6.9,
+          "drop_away_pct": 5.8
         }
       }
     },
@@ -636,36 +533,36 @@
         "injuries_away": 0
       },
       "best_pick": {
-        "market": "1",
-        "confidence": 63.4,
+        "market": "Over 2.5",
+        "confidence": 58.6,
         "consensus_agreed": true,
-        "spread": 0.08,
-        "edge_pct": -0.4,
-        "odds": 1.48,
+        "spread": 0.071,
+        "edge_pct": 0.0,
+        "odds": 1.67,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 63.3,
-        "X": 18.9,
-        "2": 17.9
+        "1": 62.8,
+        "X": 19.7,
+        "2": 17.5
       },
       "high_confidence_picks": [
         {
-          "market": "1",
-          "confidence": 63.4,
+          "market": "Over 2.5",
+          "confidence": 58.6,
           "consensus_agreed": true,
-          "spread": 0.08,
-          "edge_pct": -0.4,
-          "odds": 1.48,
+          "spread": 0.071,
+          "edge_pct": 0.0,
+          "odds": 1.67,
           "kelly_pct": 0.0
         },
         {
-          "market": "Over 2.5",
-          "confidence": 60.3,
+          "market": "BTTS",
+          "confidence": 57.0,
           "consensus_agreed": true,
-          "spread": 0.052,
+          "spread": 0.056,
           "edge_pct": 0.0,
-          "odds": 1.62,
+          "odds": null,
           "kelly_pct": 0.0
         }
       ],
@@ -699,112 +596,9 @@
           "home": 1.48,
           "draw": 4.58,
           "away": 6.04,
-          "over25": 1.62,
+          "over25": 1.67,
           "drop_home_pct": 0.0,
           "drop_away_pct": -1.0
-        }
-      }
-    },
-    {
-      "match_id": "757d17128db67ba3b3eb351149229ff8",
-      "league_code": "SP1",
-      "league_name": "La Liga",
-      "kickoff_utc": "2026-12-21T20:00:00Z",
-      "espn_id": "401882765",
-      "espn_slug": "esp.1",
-      "home_team": "Ath Bilbao",
-      "away_team": "Betis",
-      "home_logo": "https://cdn.pitchapi.dev/images/teams/3df8987ea318edccd9c2d8887b27324fa47c275eea7604e9e9c8539f5a69cda3.webp",
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/3032d6554f9f217984830cb35b054bd116c0546d5f31686fe446efafe48e79e1.webp",
-      "no_clear_edge": false,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": true,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": true,
-        "new_coach_away": false,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "Over 2.5",
-        "confidence": 62.3,
-        "consensus_agreed": true,
-        "spread": 0.059,
-        "edge_pct": 6.0,
-        "odds": 1.67,
-        "kelly_pct": 1.6
-      },
-      "probs_1x2": {
-        "1": 51.4,
-        "X": 26.3,
-        "2": 22.3
-      },
-      "high_confidence_picks": [
-        {
-          "market": "Over 2.5",
-          "confidence": 62.3,
-          "consensus_agreed": true,
-          "spread": 0.059,
-          "edge_pct": 6.0,
-          "odds": 1.67,
-          "kelly_pct": 1.6
-        },
-        {
-          "market": "BTTS",
-          "confidence": 67.7,
-          "consensus_agreed": true,
-          "spread": 0.016,
-          "edge_pct": 0.0,
-          "odds": null,
-          "kelly_pct": 0.0
-        }
-      ],
-      "predicted_score": "2 - 1",
-      "analytics": {
-        "elo_home": 1550,
-        "elo_away": 1562,
-        "exp_goals_home": 2.32,
-        "exp_goals_away": 1.64,
-        "xg_form_home": 2.25,
-        "xg_form_away": 2.04,
-        "xgot_home": 2.19,
-        "xgot_away": 2.19,
-        "xt_home": 2.9,
-        "xt_away": 2.46,
-        "ppda_home": 11.2,
-        "ppda_away": 12.7,
-        "h_2h_ratio": 49,
-        "a_2h_ratio": 51,
-        "travel_km": 704,
-        "uefa_fatigue_home": false,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": "ATH -110",
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": "San Mamés",
-        "rest_days_home": 8,
-        "rest_days_away": 9,
-        "odds": {
-          "home": 1.91,
-          "draw": 3.91,
-          "away": 3.81,
-          "over25": 1.67,
-          "drop_home_pct": -6.9,
-          "drop_away_pct": 5.8
         }
       }
     },
@@ -813,7 +607,7 @@
       "league_code": "G1",
       "league_name": "Greece Super League",
       "kickoff_utc": "2026-12-23T18:00:00Z",
-      "espn_id": null,
+      "espn_id": "401896717",
       "espn_slug": "gre.1",
       "home_team": "Olympiakos",
       "away_team": "AEK",
@@ -843,24 +637,24 @@
       },
       "best_pick": {
         "market": "BTTS",
-        "confidence": 54.8,
+        "confidence": 53.7,
         "consensus_agreed": true,
-        "spread": 0.012,
+        "spread": 0.019,
         "edge_pct": 0.0,
         "odds": null,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 47.5,
-        "X": 27.3,
-        "2": 25.2
+        "1": 48.4,
+        "X": 25.7,
+        "2": 25.9
       },
       "high_confidence_picks": [
         {
           "market": "BTTS",
-          "confidence": 54.8,
+          "confidence": 53.7,
           "consensus_agreed": true,
-          "spread": 0.012,
+          "spread": 0.019,
           "edge_pct": 0.0,
           "odds": null,
           "kelly_pct": 0.0
@@ -886,113 +680,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": null,
+        "asian_line": "OLY -110",
         "referee": null,
         "referee_cards_avg": 3.8,
-        "stadium": null,
+        "stadium": "Georgios Karaiskakis Stadium",
         "rest_days_home": 10,
         "rest_days_away": 7,
         "odds": {
-          "home": 2.06,
-          "draw": 3.21,
-          "away": 3.21,
-          "over25": null,
-          "drop_home_pct": 0.3,
-          "drop_away_pct": -0.1
-        }
-      }
-    },
-    {
-      "match_id": "dd2aa42799b26ee608f10caf910b2c74",
-      "league_code": "P1",
-      "league_name": "Liga Portugal",
-      "kickoff_utc": "2026-12-20T20:30:00Z",
-      "espn_id": null,
-      "espn_slug": "por.1",
-      "home_team": "Santa Clara",
-      "away_team": "Estoril",
-      "home_logo": "https://cdn.pitchapi.dev/images/teams/fa8fe8daca85df8a4ece1f701195026dc3195701ad44cd2c0b235d5346ed911a.webp",
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/3f07a465a910b410c97b60cc1cc7ffc4356b6d019450612788f4de9d1fd0104e.webp",
-      "no_clear_edge": false,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": false,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": false,
-        "new_coach_away": true,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "BTTS",
-        "confidence": 54.7,
-        "consensus_agreed": true,
-        "spread": 0.029,
-        "edge_pct": 0.0,
-        "odds": null,
-        "kelly_pct": 0.0
-      },
-      "probs_1x2": {
-        "1": 38.6,
-        "X": 28.6,
-        "2": 32.8
-      },
-      "high_confidence_picks": [
-        {
-          "market": "BTTS",
-          "confidence": 54.7,
-          "consensus_agreed": true,
-          "spread": 0.029,
-          "edge_pct": 0.0,
-          "odds": null,
-          "kelly_pct": 0.0
-        }
-      ],
-      "predicted_score": "1 - 1",
-      "analytics": {
-        "elo_home": 1522,
-        "elo_away": 1444,
-        "exp_goals_home": 1.79,
-        "exp_goals_away": 1.17,
-        "xg_form_home": 0.93,
-        "xg_form_away": 1.32,
-        "xgot_home": 0.84,
-        "xgot_away": 1.46,
-        "xt_home": 2.37,
-        "xt_away": 2.12,
-        "ppda_home": 9.4,
-        "ppda_away": 12.3,
-        "h_2h_ratio": 63,
-        "a_2h_ratio": 53,
-        "travel_km": 220,
-        "uefa_fatigue_home": false,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": null,
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": null,
-        "rest_days_home": 8,
-        "rest_days_away": 8,
-        "odds": {
-          "home": 2.71,
-          "draw": 3.1,
-          "away": 2.95,
-          "over25": null,
-          "drop_home_pct": 12.9,
-          "drop_away_pct": -3.0
+          "home": 1.99,
+          "draw": 3.4,
+          "away": 3.4,
+          "over25": 1.77,
+          "drop_home_pct": -3.2,
+          "drop_away_pct": 0.0
         }
       }
     },
@@ -1031,17 +731,17 @@
       },
       "best_pick": {
         "market": "2",
-        "confidence": 67.9,
+        "confidence": 67.3,
         "consensus_agreed": false,
         "spread": 0.104,
-        "edge_pct": 1.2,
+        "edge_pct": 0.4,
         "odds": 1.42,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 14.6,
-        "X": 18.8,
-        "2": 66.6
+        "1": 15.0,
+        "X": 19.4,
+        "2": 65.6
       },
       "high_confidence_picks": [],
       "predicted_score": "1 - 1",
@@ -1064,7 +764,7 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "FCP -250",
+        "asian_line": "FCP -245",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Estádio Municipal 22 de Junho",
@@ -1072,11 +772,11 @@
         "rest_days_away": 8,
         "odds": {
           "home": 7.36,
-          "draw": 4.62,
+          "draw": 4.68,
           "away": 1.42,
           "over25": 1.8,
           "drop_home_pct": 4.5,
-          "drop_away_pct": -5.2
+          "drop_away_pct": -4.6
         }
       }
     }

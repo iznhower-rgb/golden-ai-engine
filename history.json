@@ -91,8 +91,8 @@
       "odds": 1.46,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 2",
+    "status": "WON"
   },
   {
     "match_id": "005d267794d4bac59dfb8b4e7231c828",
@@ -110,8 +110,8 @@
       "odds": 1.6,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "WON"
   },
   {
     "match_id": "62a071dd8ec7c330800083b0cec9f74c",
