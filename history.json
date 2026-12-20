@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "4f1841a9aef77583f8479fb1c91b014b",
+    "league_code": "P1",
+    "league_name": "Liga Portugal",
+    "kickoff_utc": "2026-12-22T20:45:00Z",
+    "home_team": "Sp Lisbon",
+    "away_team": "Estoril",
+    "best_pick": {
+      "market": "1",
+      "confidence": 80.6,
+      "consensus_agreed": true,
+      "spread": 0.057,
+      "edge_pct": 0.8,
+      "odds": 1.18,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "99bda48fd8bed04e7157ac15a1b50a9a",
     "league_code": "E0",
     "league_name": "Premier League",
@@ -110,8 +129,8 @@
       "odds": 1.36,
       "kelly_pct": 0.8
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 2",
+    "status": "WON"
   },
   {
     "match_id": "2e239394231e332cde58e71075761dab",
@@ -129,8 +148,8 @@
       "odds": 1.46,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 5",
+    "status": "WON"
   },
   {
     "match_id": "132facbf6ef2a7f8791d6a0b23353b2e",
@@ -148,8 +167,8 @@
       "odds": 1.38,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "ee0009f28c6f14f1b2a19ced97417757",
@@ -167,8 +186,8 @@
       "odds": 1.48,
       "kelly_pct": 1.1
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "WON"
   },
   {
     "match_id": "e659a79df5633ddadf312a6330fbc67b",
@@ -186,8 +205,8 @@
       "odds": 1.33,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "4 - 0",
+    "status": "WON"
   },
   {
     "match_id": "28bfbdee12aebdbb2d7447d3b355f1ef",
