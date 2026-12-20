@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-19T22:30:27.633117+00:00",
+    "updated_at_utc": "2026-12-20T01:21:17.163133+00:00",
     "total_upcoming": 46,
     "vip_high_confidence_count": 9,
     "sniper_count": 7,
@@ -851,9 +851,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 47.2,
-        "X": 27.2,
-        "2": 25.6
+        "1": 48.0,
+        "X": 26.8,
+        "2": 25.2
       },
       "high_confidence_picks": [
         {
@@ -886,19 +886,19 @@
         "uefa_fatigue_home": true,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "SCF +100",
+        "asian_line": "SCF -105",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Europa-Park Stadion",
         "rest_days_home": 7,
         "rest_days_away": 8,
         "odds": {
-          "home": 2.02,
+          "home": 2.0,
           "draw": 3.61,
-          "away": 3.51,
+          "away": 3.56,
           "over25": 1.58,
-          "drop_home_pct": -2.4,
-          "drop_away_pct": -7.1
+          "drop_home_pct": -4.8,
+          "drop_away_pct": -5.8
         }
       }
     },
@@ -1290,7 +1290,7 @@
           "home": 1.4,
           "draw": 5.3,
           "away": 6.62,
-          "over25": 2.05,
+          "over25": 2.0,
           "drop_home_pct": 0.7,
           "drop_away_pct": -2.4
         }
@@ -1922,24 +1922,24 @@
       },
       "best_pick": {
         "market": "BTTS",
-        "confidence": 63.3,
+        "confidence": 63.1,
         "consensus_agreed": true,
-        "spread": 0.068,
+        "spread": 0.069,
         "edge_pct": 0.0,
         "odds": null,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 32.9,
-        "X": 23.1,
-        "2": 44.0
+        "1": 31.8,
+        "X": 23.3,
+        "2": 44.8
       },
       "high_confidence_picks": [
         {
           "market": "BTTS",
-          "confidence": 63.3,
+          "confidence": 63.1,
           "consensus_agreed": true,
-          "spread": 0.068,
+          "spread": 0.069,
           "edge_pct": 0.0,
           "odds": null,
           "kelly_pct": 0.0
@@ -1965,19 +1965,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "GRO +145",
+        "asian_line": "GRO +140",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Kooi Stadium",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 2.6,
-          "draw": 3.85,
-          "away": 2.48,
+          "home": 2.65,
+          "draw": 3.83,
+          "away": 2.45,
           "over25": 2.0,
-          "drop_home_pct": -5.1,
-          "drop_away_pct": 0.0
+          "drop_home_pct": -3.3,
+          "drop_away_pct": -2.0
         }
       }
     },
@@ -3479,9 +3479,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 44.2,
-        "X": 29.3,
-        "2": 26.5
+        "1": 43.9,
+        "X": 29.4,
+        "2": 26.6
       },
       "high_confidence_picks": [
         {
@@ -3523,18 +3523,18 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "NFO +115",
+        "asian_line": "NFO +120",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "The City Ground",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 2.17,
-          "draw": 3.38,
+          "home": 2.19,
+          "draw": 3.33,
           "away": 3.58,
           "over25": 2.05,
-          "drop_home_pct": 1.4,
+          "drop_home_pct": 2.3,
           "drop_away_pct": -5.4
         }
       }
@@ -3855,7 +3855,7 @@
       },
       "best_pick": {
         "market": "BTTS",
-        "confidence": 58.6,
+        "confidence": 58.5,
         "consensus_agreed": false,
         "spread": 0.119,
         "edge_pct": 0.0,
@@ -3863,9 +3863,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 28.8,
+        "1": 28.5,
         "X": 23.8,
-        "2": 47.4
+        "2": 47.8
       },
       "high_confidence_picks": [],
       "predicted_score": "2 - 2",
@@ -3888,19 +3888,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": true,
         "weather": "☀️ صافٍ",
-        "asian_line": "GENT +130",
+        "asian_line": "GENT +125",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Het Kuipje",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 2.92,
+          "home": 2.97,
           "draw": 3.55,
-          "away": 2.33,
+          "away": 2.3,
           "over25": 1.67,
-          "drop_home_pct": -4.9,
-          "drop_away_pct": -4.2
+          "drop_home_pct": -3.3,
+          "drop_away_pct": -6.2
         }
       }
     },
