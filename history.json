@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "569dbddc1d73b986d8446260d3da387e",
+    "league_code": "B1",
+    "league_name": "Belgian Pro League",
+    "kickoff_utc": "2026-12-26T19:45:00Z",
+    "home_team": "Standard",
+    "away_team": "St. Gilloise",
+    "best_pick": {
+      "market": "2",
+      "confidence": 66.9,
+      "consensus_agreed": true,
+      "spread": 0.068,
+      "edge_pct": 5.8,
+      "odds": 1.53,
+      "kelly_pct": 1.1
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "4f1841a9aef77583f8479fb1c91b014b",
     "league_code": "P1",
     "league_name": "Liga Portugal",
