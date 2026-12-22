@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "66cb0f1b125af7ca4659af3183762b24",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-27T19:00:00Z",
+    "home_team": "Crystal Palace",
+    "away_team": "Arsenal",
+    "best_pick": {
+      "market": "2",
+      "confidence": 69.7,
+      "consensus_agreed": true,
+      "spread": 0.068,
+      "edge_pct": 3.8,
+      "odds": 1.45,
+      "kelly_pct": 0.6
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
     "league_code": "B1",
     "league_name": "Belgian Pro League",
