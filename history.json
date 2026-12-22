@@ -19,6 +19,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "349745043b05effe34569290eedc0ba8",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-26T15:00:00Z",
+    "home_team": "Celtic",
+    "away_team": "Motherwell",
+    "best_pick": {
+      "market": "1",
+      "confidence": 76.8,
+      "consensus_agreed": true,
+      "spread": 0.045,
+      "edge_pct": 0.8,
+      "odds": 1.23,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "4f1841a9aef77583f8479fb1c91b014b",
     "league_code": "P1",
     "league_name": "Liga Portugal",
@@ -53,8 +72,8 @@
       "odds": 1.56,
       "kelly_pct": 0.8
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 2",
+    "status": "LOST"
   },
   {
     "match_id": "757d17128db67ba3b3eb351149229ff8",
@@ -72,8 +91,8 @@
       "odds": 1.69,
       "kelly_pct": 1.4
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "WON"
   },
   {
     "match_id": "f39ad3b2d7ee539f8c661ce41b931a29",
@@ -91,8 +110,8 @@
       "odds": 1.29,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 3",
+    "status": "WON"
   },
   {
     "match_id": "552b63b2a82982737926242c050629ef",
@@ -281,8 +300,8 @@
       "odds": 1.44,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "609b2e14389497dc5d19d823b8afba64",
@@ -338,8 +357,8 @@
       "odds": 1.38,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "071f9e0e91b0a046d4ea64ceb0634310",
@@ -357,8 +376,8 @@
       "odds": 1.24,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "WON"
   },
   {
     "match_id": "02ace7616ffddd2ba9e6334067f28600",
@@ -376,8 +395,8 @@
       "odds": 1.6,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 2",
+    "status": "WON"
   },
   {
     "match_id": "db105e76eb13ff904ca46ec5c40a3edf",
@@ -452,8 +471,8 @@
       "odds": 1.52,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "8ac5b003b54f97671b2b630b57721a36",
@@ -471,8 +490,8 @@
       "odds": 1.57,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "fc73f0c76cc7c7d2a4c371486578dddd",
@@ -547,8 +566,8 @@
       "odds": 1.46,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "69e8360e54f526b39c6a48eb5082592d",
