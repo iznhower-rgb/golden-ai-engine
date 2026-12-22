@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+    "league_code": "B1",
+    "league_name": "Belgian Pro League",
+    "kickoff_utc": "2026-12-27T15:00:00Z",
+    "home_team": "Genk",
+    "away_team": "Lommel SK",
+    "best_pick": {
+      "market": "1",
+      "confidence": 71.1,
+      "consensus_agreed": true,
+      "spread": 0.037,
+      "edge_pct": 1.9,
+      "odds": 1.35,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "ad4f1f78f5241039e680fcc2104ac48d",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-27T12:00:00Z",
+    "home_team": "Hearts",
+    "away_team": "Hibernian",
+    "best_pick": {
+      "market": "1",
+      "confidence": 60.5,
+      "consensus_agreed": true,
+      "spread": 0.011,
+      "edge_pct": 1.2,
+      "odds": 1.58,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "569dbddc1d73b986d8446260d3da387e",
     "league_code": "B1",
     "league_name": "Belgian Pro League",
@@ -14,6 +52,25 @@
       "edge_pct": 5.8,
       "odds": 1.53,
       "kelly_pct": 1.1
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "f5d0874606c7b1c0bcdac98381ad518c",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-26T17:45:00Z",
+    "home_team": "Kilmarnock",
+    "away_team": "Rangers",
+    "best_pick": {
+      "market": "2",
+      "confidence": 68.1,
+      "consensus_agreed": true,
+      "spread": 0.045,
+      "edge_pct": 0.9,
+      "odds": 1.39,
+      "kelly_pct": 0.0
     },
     "actual_score": null,
     "status": "PENDING"
