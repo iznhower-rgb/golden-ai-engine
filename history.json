@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "85f79b3f855635cf843b25a46139b0d8",
+    "league_code": "P1",
+    "league_name": "Liga Portugal",
+    "kickoff_utc": "2026-12-28T18:00:00Z",
+    "home_team": "Maritimo",
+    "away_team": "Sp Braga",
+    "best_pick": {
+      "market": "2",
+      "confidence": 62.1,
+      "consensus_agreed": true,
+      "spread": 0.071,
+      "edge_pct": 4.9,
+      "odds": 1.64,
+      "kelly_pct": 0.7
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "66cb0f1b125af7ca4659af3183762b24",
     "league_code": "E0",
     "league_name": "Premier League",
