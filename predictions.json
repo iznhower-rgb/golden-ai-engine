@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-23T15:19:13.899289+00:00",
+    "updated_at_utc": "2026-12-23T17:08:33.817353+00:00",
     "total_upcoming": 38,
     "vip_high_confidence_count": 4,
     "sniper_count": 2,
@@ -46,25 +46,25 @@
       },
       "best_pick": {
         "market": "2",
-        "confidence": 75.8,
+        "confidence": 75.9,
         "consensus_agreed": true,
         "spread": 0.028,
-        "edge_pct": 3.7,
+        "edge_pct": 3.5,
         "odds": 1.29,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 12.1,
+        "1": 12.0,
         "X": 15.2,
-        "2": 72.7
+        "2": 72.8
       },
       "high_confidence_picks": [
         {
           "market": "2",
-          "confidence": 75.8,
+          "confidence": 75.9,
           "consensus_agreed": true,
           "spread": 0.028,
-          "edge_pct": 3.7,
+          "edge_pct": 3.5,
           "odds": 1.29,
           "kelly_pct": 0.0
         }
@@ -89,18 +89,18 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "RAN -340",
+        "asian_line": "RAN -350",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "The BBSP Stadium",
         "rest_days_home": 7,
         "rest_days_away": 6,
         "odds": {
-          "home": 8.0,
+          "home": 8.25,
           "draw": 5.7,
           "away": 1.29,
           "over25": 2.0,
-          "drop_home_pct": 12.0,
+          "drop_home_pct": 15.5,
           "drop_away_pct": -5.8
         }
       }
