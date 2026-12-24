@@ -1,5 +1,62 @@
 [
   {
+    "match_id": "bcbe960e6a5b39536305f784e72be6c9",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-29T20:15:00Z",
+    "home_team": "Everton",
+    "away_team": "Man City",
+    "best_pick": {
+      "market": "2",
+      "confidence": 61.8,
+      "consensus_agreed": true,
+      "spread": 0.075,
+      "edge_pct": 5.4,
+      "odds": 1.68,
+      "kelly_pct": 1.4
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "329f6584171248cf65e86ad42b7934fb",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-29T19:45:00Z",
+    "home_team": "Norwich",
+    "away_team": "Charlton",
+    "best_pick": {
+      "market": "1",
+      "confidence": 65.7,
+      "consensus_agreed": true,
+      "spread": 0.052,
+      "edge_pct": 1.9,
+      "odds": 1.42,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "9ff1eae910f9d622906b6d019f1a6569",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2026-12-29T19:45:00Z",
+    "home_team": "West Brom",
+    "away_team": "Preston",
+    "best_pick": {
+      "market": "1",
+      "confidence": 67.0,
+      "consensus_agreed": true,
+      "spread": 0.043,
+      "edge_pct": 2.4,
+      "odds": 1.41,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "85f79b3f855635cf843b25a46139b0d8",
     "league_code": "P1",
     "league_name": "Liga Portugal",
