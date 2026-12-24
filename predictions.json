@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-23T22:06:30.906188+00:00",
+    "updated_at_utc": "2026-12-24T02:27:28.634737+00:00",
     "total_upcoming": 40,
     "vip_high_confidence_count": 5,
     "sniper_count": 2,
@@ -328,27 +328,27 @@
       },
       "best_pick": {
         "market": "2",
-        "confidence": 69.7,
+        "confidence": 69.8,
         "consensus_agreed": true,
         "spread": 0.068,
-        "edge_pct": 3.8,
-        "odds": 1.45,
-        "kelly_pct": 0.6
+        "edge_pct": 3.7,
+        "odds": 1.44,
+        "kelly_pct": 0.3
       },
       "probs_1x2": {
-        "1": 14.8,
-        "X": 17.0,
-        "2": 68.2
+        "1": 14.7,
+        "X": 16.9,
+        "2": 68.4
       },
       "high_confidence_picks": [
         {
           "market": "2",
-          "confidence": 69.7,
+          "confidence": 69.8,
           "consensus_agreed": true,
           "spread": 0.068,
-          "edge_pct": 3.8,
-          "odds": 1.45,
-          "kelly_pct": 0.6
+          "edge_pct": 3.7,
+          "odds": 1.44,
+          "kelly_pct": 0.3
         }
       ],
       "predicted_score": "1 - 2",
@@ -371,7 +371,7 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "ARS -225",
+        "asian_line": "ARS -235",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Selhurst Park",
@@ -379,11 +379,11 @@
         "rest_days_away": 7,
         "odds": {
           "home": 6.73,
-          "draw": 4.79,
-          "away": 1.45,
+          "draw": 4.83,
+          "away": 1.44,
           "over25": 1.57,
           "drop_home_pct": -4.0,
-          "drop_away_pct": 0.0
+          "drop_away_pct": -0.7
         }
       }
     },
@@ -1773,9 +1773,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 22.7,
-        "X": 20.8,
-        "2": 56.5
+        "1": 23.1,
+        "X": 20.7,
+        "2": 56.2
       },
       "high_confidence_picks": [
         {
@@ -1808,19 +1808,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "MNC -120",
+        "asian_line": "MNC -115",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "St. James' Park",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 3.83,
+          "home": 3.78,
           "draw": 4.13,
-          "away": 1.86,
+          "away": 1.87,
           "over25": 2.25,
-          "drop_home_pct": -2.0,
-          "drop_away_pct": 0.0
+          "drop_home_pct": -3.3,
+          "drop_away_pct": 0.5
         }
       }
     },
@@ -1912,7 +1912,7 @@
           "home": 5.88,
           "draw": 4.59,
           "away": 1.53,
-          "over25": 1.59,
+          "over25": 1.57,
           "drop_home_pct": -3.8,
           "drop_away_pct": 0.7
         }
@@ -2253,8 +2253,8 @@
       },
       "probs_1x2": {
         "1": 53.0,
-        "X": 24.9,
-        "2": 22.1
+        "X": 25.0,
+        "2": 22.0
       },
       "high_confidence_picks": [
         {
@@ -2304,11 +2304,11 @@
         "rest_days_away": 6,
         "odds": {
           "home": 1.88,
-          "draw": 3.49,
-          "away": 4.5,
+          "draw": 3.46,
+          "away": 4.55,
           "over25": 2.15,
           "drop_home_pct": -4.2,
-          "drop_away_pct": -2.0
+          "drop_away_pct": -0.9
         }
       }
     },
@@ -2829,12 +2829,12 @@
         "confidence": 64.1,
         "consensus_agreed": false,
         "spread": 0.153,
-        "edge_pct": 5.8,
+        "edge_pct": 5.7,
         "odds": 1.64,
         "kelly_pct": 2.0
       },
       "probs_1x2": {
-        "1": 18.5,
+        "1": 18.6,
         "X": 18.9,
         "2": 62.5
       },
@@ -2867,9 +2867,9 @@
         "rest_days_away": 6,
         "odds": {
           "home": 4.77,
-          "draw": 4.42,
+          "draw": 4.47,
           "away": 1.64,
-          "over25": 2.25,
+          "over25": 2.3,
           "drop_home_pct": -1.2,
           "drop_away_pct": -8.2
         }
@@ -2910,17 +2910,17 @@
       },
       "best_pick": {
         "market": "Over 2.5",
-        "confidence": 64.0,
+        "confidence": 63.5,
         "consensus_agreed": false,
-        "spread": 0.155,
+        "spread": 0.159,
         "edge_pct": 0.0,
-        "odds": 1.65,
+        "odds": 1.62,
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 49.5,
-        "X": 20.6,
-        "2": 29.9
+        "1": 49.0,
+        "X": 21.3,
+        "2": 29.7
       },
       "high_confidence_picks": [],
       "predicted_score": "2 - 2",
@@ -2951,11 +2951,11 @@
         "rest_days_away": 7,
         "odds": {
           "home": 2.05,
-          "draw": 3.84,
-          "away": 3.34,
-          "over25": 1.65,
+          "draw": 3.79,
+          "away": 3.39,
+          "over25": 1.62,
           "drop_home_pct": -4.2,
-          "drop_away_pct": 2.5
+          "drop_away_pct": 4.0
         }
       }
     },
