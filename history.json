@@ -1,5 +1,100 @@
 [
   {
+    "match_id": "17aa0a8fc30c9f26db7f7b3036ad89e1",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-30T19:45:00Z",
+    "home_team": "Dundee United",
+    "away_team": "Celtic",
+    "best_pick": {
+      "market": "2",
+      "confidence": 68.3,
+      "consensus_agreed": true,
+      "spread": 0.043,
+      "edge_pct": 7.4,
+      "odds": 1.46,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "1ab7c73655a4bd8084c599fdfed40988",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-30T19:45:00Z",
+    "home_team": "Rangers",
+    "away_team": "Dundee",
+    "best_pick": {
+      "market": "1",
+      "confidence": 83.0,
+      "consensus_agreed": true,
+      "spread": 0.039,
+      "edge_pct": 1.5,
+      "odds": 1.12,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "790a640b1f3643b34515321d27c49149",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2026-12-30T19:45:00Z",
+    "home_team": "St Johnstone",
+    "away_team": "Hearts",
+    "best_pick": {
+      "market": "2",
+      "confidence": 65.1,
+      "consensus_agreed": true,
+      "spread": 0.016,
+      "edge_pct": 6.8,
+      "odds": 1.5,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "dd26c58d8d16d61459d2f466db206ed5",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-30T19:30:00Z",
+    "home_team": "Fulham",
+    "away_team": "Arsenal",
+    "best_pick": {
+      "market": "2",
+      "confidence": 62.6,
+      "consensus_agreed": true,
+      "spread": 0.073,
+      "edge_pct": 2.3,
+      "odds": 1.57,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "f75d58e41afc77de7f5e1fbf892a579d",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-30T19:30:00Z",
+    "home_team": "Man United",
+    "away_team": "Sunderland",
+    "best_pick": {
+      "market": "1",
+      "confidence": 60.4,
+      "consensus_agreed": true,
+      "spread": 0.043,
+      "edge_pct": 2.0,
+      "odds": 1.62,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "bcbe960e6a5b39536305f784e72be6c9",
     "league_code": "E0",
     "league_name": "Premier League",
