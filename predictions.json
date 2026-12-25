@@ -1,6 +1,6 @@
 {
   "stats": {
-    "updated_at_utc": "2026-12-25T15:19:19.599375+00:00",
+    "updated_at_utc": "2026-12-25T17:10:24.032805+00:00",
     "total_upcoming": 56,
     "vip_high_confidence_count": 7,
     "sniper_count": 4,
@@ -2664,9 +2664,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 52.3,
-        "X": 25.4,
-        "2": 22.3
+        "1": 50.1,
+        "X": 26.2,
+        "2": 23.7
       },
       "high_confidence_picks": [
         {
@@ -2699,19 +2699,19 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "EVE -115",
+        "asian_line": "EVE -110",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "Hill Dickinson Stadium",
         "rest_days_home": 6,
         "rest_days_away": 6,
         "odds": {
-          "home": 1.88,
-          "draw": 3.48,
-          "away": 4.53,
+          "home": 1.9,
+          "draw": 3.45,
+          "away": 4.43,
           "over25": 2.15,
-          "drop_home_pct": -4.2,
-          "drop_away_pct": -1.3
+          "drop_home_pct": -2.2,
+          "drop_away_pct": -3.5
         }
       }
     },
@@ -2852,9 +2852,9 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 16.2,
+        "1": 16.1,
         "X": 17.9,
-        "2": 65.8
+        "2": 65.9
       },
       "high_confidence_picks": [
         {
@@ -2887,18 +2887,18 @@
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
         "weather": "☀️ صافٍ",
-        "asian_line": "LIV -190",
+        "asian_line": "LIV -195",
         "referee": null,
         "referee_cards_avg": 3.8,
         "stadium": "The MKM Stadium",
         "rest_days_home": 7,
         "rest_days_away": 7,
         "odds": {
-          "home": 5.93,
-          "draw": 4.6,
+          "home": 6.05,
+          "draw": 4.64,
           "away": 1.52,
-          "over25": 1.57,
-          "drop_home_pct": -2.9,
+          "over25": 2.35,
+          "drop_home_pct": -1.0,
           "drop_away_pct": 0.0
         }
       }
@@ -3083,7 +3083,7 @@
         "travel_km": 220,
         "uefa_fatigue_home": false,
         "uefa_fatigue_away": false,
-        "weather": "💨 36.0km/h",
+        "weather": "💨 33.5km/h",
         "asian_line": "MID +120",
         "referee": null,
         "referee_cards_avg": 3.8,
@@ -4085,6 +4085,90 @@
       }
     },
     {
+      "match_id": "a9308d139486c3c9767c76add61aada4",
+      "league_code": "E0",
+      "league_name": "Premier League",
+      "kickoff_utc": "2026-12-26T15:00:00Z",
+      "espn_id": "401879196",
+      "espn_slug": "eng.1",
+      "home_team": "Ipswich",
+      "away_team": "Brentford",
+      "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
+      "away_logo": "https://cdn.pitchapi.dev/images/teams/b914ebfd30484229c1ef50cb5af2d029a2d17cab7a76b3761c02125657b2a40a.webp",
+      "no_clear_edge": true,
+      "anomaly_warning": false,
+      "anomaly_note": null,
+      "is_sniper": false,
+      "is_vip_consensus": false,
+      "lineup_confirmed": false,
+      "reevaluated": false,
+      "reeval_note": null,
+      "lineup": {
+        "formation_home": null,
+        "formation_away": null,
+        "coach_home": null,
+        "coach_away": null,
+        "new_coach_home": false,
+        "new_coach_away": false,
+        "xi_pct_home": 100,
+        "xi_pct_away": 100,
+        "starters_home": [],
+        "starters_away": [],
+        "injuries_home": 0,
+        "injuries_away": 0
+      },
+      "best_pick": {
+        "market": "2",
+        "confidence": 60.4,
+        "consensus_agreed": false,
+        "spread": 0.131,
+        "edge_pct": 3.1,
+        "odds": 1.68,
+        "kelly_pct": 0.5
+      },
+      "probs_1x2": {
+        "1": 19.7,
+        "X": 19.5,
+        "2": 60.9
+      },
+      "high_confidence_picks": [],
+      "predicted_score": "1 - 1",
+      "analytics": {
+        "elo_home": 1473,
+        "elo_away": 1536,
+        "exp_goals_home": 1.52,
+        "exp_goals_away": 1.63,
+        "xg_form_home": 1.03,
+        "xg_form_away": 1.69,
+        "xgot_home": 0.98,
+        "xgot_away": 1.3,
+        "xt_home": 1.67,
+        "xt_away": 2.94,
+        "ppda_home": 14.8,
+        "ppda_away": 13.4,
+        "h_2h_ratio": 65,
+        "a_2h_ratio": 53,
+        "travel_km": 140,
+        "uefa_fatigue_home": false,
+        "uefa_fatigue_away": false,
+        "weather": "☀️ صافٍ",
+        "asian_line": "BRE -150",
+        "referee": null,
+        "referee_cards_avg": 3.8,
+        "stadium": "Portman Road",
+        "rest_days_home": 6,
+        "rest_days_away": 7,
+        "odds": {
+          "home": 4.7,
+          "draw": 4.32,
+          "away": 1.68,
+          "over25": 1.59,
+          "drop_home_pct": 5.4,
+          "drop_away_pct": -7.4
+        }
+      }
+    },
+    {
       "match_id": "56324234c01b12331f7df6a9a8afcca7",
       "league_code": "P1",
       "league_name": "Liga Portugal",
@@ -4165,90 +4249,6 @@
           "over25": 1.95,
           "drop_home_pct": -0.7,
           "drop_away_pct": -8.2
-        }
-      }
-    },
-    {
-      "match_id": "a9308d139486c3c9767c76add61aada4",
-      "league_code": "E0",
-      "league_name": "Premier League",
-      "kickoff_utc": "2026-12-26T15:00:00Z",
-      "espn_id": "401879196",
-      "espn_slug": "eng.1",
-      "home_team": "Ipswich",
-      "away_team": "Brentford",
-      "home_logo": "https://cdn.pitchapi.dev/images/teams/e07902d88b9a52a19170e00b0fadc79829ee9e3bff2d3dc3f71f63f997816209.webp",
-      "away_logo": "https://cdn.pitchapi.dev/images/teams/b914ebfd30484229c1ef50cb5af2d029a2d17cab7a76b3761c02125657b2a40a.webp",
-      "no_clear_edge": true,
-      "anomaly_warning": false,
-      "anomaly_note": null,
-      "is_sniper": false,
-      "is_vip_consensus": false,
-      "lineup_confirmed": false,
-      "reevaluated": false,
-      "reeval_note": null,
-      "lineup": {
-        "formation_home": null,
-        "formation_away": null,
-        "coach_home": null,
-        "coach_away": null,
-        "new_coach_home": false,
-        "new_coach_away": false,
-        "xi_pct_home": 100,
-        "xi_pct_away": 100,
-        "starters_home": [],
-        "starters_away": [],
-        "injuries_home": 0,
-        "injuries_away": 0
-      },
-      "best_pick": {
-        "market": "2",
-        "confidence": 59.6,
-        "consensus_agreed": false,
-        "spread": 0.125,
-        "edge_pct": 2.7,
-        "odds": 1.69,
-        "kelly_pct": 0.3
-      },
-      "probs_1x2": {
-        "1": 20.0,
-        "X": 19.7,
-        "2": 60.3
-      },
-      "high_confidence_picks": [],
-      "predicted_score": "1 - 1",
-      "analytics": {
-        "elo_home": 1473,
-        "elo_away": 1536,
-        "exp_goals_home": 1.52,
-        "exp_goals_away": 1.63,
-        "xg_form_home": 1.03,
-        "xg_form_away": 1.69,
-        "xgot_home": 0.98,
-        "xgot_away": 1.3,
-        "xt_home": 1.67,
-        "xt_away": 2.94,
-        "ppda_home": 14.8,
-        "ppda_away": 13.4,
-        "h_2h_ratio": 65,
-        "a_2h_ratio": 53,
-        "travel_km": 140,
-        "uefa_fatigue_home": false,
-        "uefa_fatigue_away": false,
-        "weather": "☀️ صافٍ",
-        "asian_line": "BRE -145",
-        "referee": null,
-        "referee_cards_avg": 3.8,
-        "stadium": "Portman Road",
-        "rest_days_home": 6,
-        "rest_days_away": 7,
-        "odds": {
-          "home": 4.65,
-          "draw": 4.27,
-          "away": 1.69,
-          "over25": 1.59,
-          "drop_home_pct": 4.3,
-          "drop_away_pct": -6.1
         }
       }
     },
@@ -4379,8 +4379,8 @@
         "kelly_pct": 0.0
       },
       "probs_1x2": {
-        "1": 27.5,
-        "X": 23.4,
+        "1": 27.4,
+        "X": 23.5,
         "2": 49.1
       },
       "high_confidence_picks": [],
@@ -4411,11 +4411,11 @@
         "rest_days_home": 8,
         "rest_days_away": 8,
         "odds": {
-          "home": 3.0,
+          "home": 3.03,
           "draw": 3.42,
           "away": 2.3,
           "over25": 1.74,
-          "drop_home_pct": 2.4,
+          "drop_home_pct": 3.4,
           "drop_away_pct": -3.8
         }
       }
