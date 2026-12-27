@@ -1,5 +1,62 @@
 [
   {
+    "match_id": "8cc0bbc69d1a1b718352a3202ab8fee9",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2027-01-01T15:00:00Z",
+    "home_team": "Bristol City",
+    "away_team": "West Ham",
+    "best_pick": {
+      "market": "2",
+      "confidence": 63.6,
+      "consensus_agreed": true,
+      "spread": 0.043,
+      "edge_pct": 8.2,
+      "odds": 1.59,
+      "kelly_pct": 0.6
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "5fb2429c81f14e98a729e6f7f5019f53",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2027-01-01T15:00:00Z",
+    "home_team": "Swansea",
+    "away_team": "Charlton",
+    "best_pick": {
+      "market": "1",
+      "confidence": 62.2,
+      "consensus_agreed": true,
+      "spread": 0.058,
+      "edge_pct": 6.2,
+      "odds": 1.56,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "f94ca803c14a81b25a10017e849d67d4",
+    "league_code": "E1",
+    "league_name": "Championship",
+    "kickoff_utc": "2027-01-01T15:00:00Z",
+    "home_team": "Middlesbrough",
+    "away_team": "Preston",
+    "best_pick": {
+      "market": "1",
+      "confidence": 77.9,
+      "consensus_agreed": true,
+      "spread": 0.026,
+      "edge_pct": 2.4,
+      "odds": 1.19,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "17aa0a8fc30c9f26db7f7b3036ad89e1",
     "league_code": "SC0",
     "league_name": "Scottish Premiership",
