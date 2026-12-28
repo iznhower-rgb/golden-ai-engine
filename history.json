@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "4702c08839779282168d2aa43c5574e3",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2027-01-02T20:00:00Z",
+    "home_team": "Espanol",
+    "away_team": "Barcelona",
+    "best_pick": {
+      "market": "2",
+      "confidence": 80.8,
+      "consensus_agreed": true,
+      "spread": 0.034,
+      "edge_pct": 0.8,
+      "odds": 1.19,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "548e3a827dcbe0ca258fc8b87c6cf651",
     "league_code": "I1",
     "league_name": "Serie A",
