@@ -1,5 +1,100 @@
 [
   {
+    "match_id": "548e3a827dcbe0ca258fc8b87c6cf651",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-02T17:00:00Z",
+    "home_team": "Roma",
+    "away_team": "Frosinone",
+    "best_pick": {
+      "market": "1",
+      "confidence": 70.7,
+      "consensus_agreed": true,
+      "spread": 0.016,
+      "edge_pct": 5.2,
+      "odds": 1.44,
+      "kelly_pct": 1.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "b8a1f873d3951ef7d81eac51e422e5e3",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-02T15:00:00Z",
+    "home_team": "Arsenal",
+    "away_team": "Ipswich",
+    "best_pick": {
+      "market": "1",
+      "confidence": 81.1,
+      "consensus_agreed": true,
+      "spread": 0.04,
+      "edge_pct": 2.1,
+      "odds": 1.19,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "04357cc76f851e944bfa1720de056416",
+    "league_code": "SC0",
+    "league_name": "Scottish Premiership",
+    "kickoff_utc": "2027-01-02T15:00:00Z",
+    "home_team": "Hearts",
+    "away_team": "Kilmarnock",
+    "best_pick": {
+      "market": "1",
+      "confidence": 70.8,
+      "consensus_agreed": true,
+      "spread": 0.028,
+      "edge_pct": 4.1,
+      "odds": 1.33,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "ff08e916069f446df13d7d0f27d89022",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2027-01-02T13:00:00Z",
+    "home_team": "Vallecano",
+    "away_team": "Ath Madrid",
+    "best_pick": {
+      "market": "2",
+      "confidence": 60.3,
+      "consensus_agreed": true,
+      "spread": 0.028,
+      "edge_pct": 5.0,
+      "odds": 1.73,
+      "kelly_pct": 1.5
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "463e4b62d1ce56e5db8c960ad4543782",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-02T12:30:00Z",
+    "home_team": "Brighton",
+    "away_team": "Man United",
+    "best_pick": {
+      "market": "1",
+      "confidence": 59.9,
+      "consensus_agreed": true,
+      "spread": 0.055,
+      "edge_pct": 3.7,
+      "odds": 1.69,
+      "kelly_pct": 0.4
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "8cc0bbc69d1a1b718352a3202ab8fee9",
     "league_code": "E1",
     "league_name": "Championship",
