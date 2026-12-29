@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "e38c9cf0c412a729c225fa2b844f4ee4",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-03T14:00:00Z",
+    "home_team": "Como",
+    "away_team": "Lecce",
+    "best_pick": {
+      "market": "1",
+      "confidence": 77.6,
+      "consensus_agreed": true,
+      "spread": 0.023,
+      "edge_pct": 2.8,
+      "odds": 1.25,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4a44ba4af189b53114dec27d2732e98e",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-03T11:30:00Z",
+    "home_team": "Inter",
+    "away_team": "Sassuolo",
+    "best_pick": {
+      "market": "1",
+      "confidence": 79.3,
+      "consensus_agreed": true,
+      "spread": 0.023,
+      "edge_pct": 2.8,
+      "odds": 1.23,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "4702c08839779282168d2aa43c5574e3",
     "league_code": "SP1",
     "league_name": "La Liga",
@@ -318,6 +356,25 @@
       "edge_pct": 2.4,
       "odds": 1.41,
       "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "11f8dde7b5944d106be79aee8c88f4db",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2026-12-29T19:30:00Z",
+    "home_team": "Hull",
+    "away_team": "West Ham",
+    "best_pick": {
+      "market": "2",
+      "confidence": 59.0,
+      "consensus_agreed": true,
+      "spread": 0.052,
+      "edge_pct": 6.3,
+      "odds": 1.83,
+      "kelly_pct": 2.4
     },
     "actual_score": null,
     "status": "PENDING"
