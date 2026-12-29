@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "a4b6f876d00cf267fe28f4bca33b3f4e",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-03T17:00:00Z",
+    "home_team": "Parma",
+    "away_team": "Napoli",
+    "best_pick": {
+      "market": "2",
+      "confidence": 71.2,
+      "consensus_agreed": true,
+      "spread": 0.06,
+      "edge_pct": 3.7,
+      "odds": 1.4,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "71ae98755d91051c7f0644ef3f811520",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-03T16:30:00Z",
+    "home_team": "Man City",
+    "away_team": "Tottenham",
+    "best_pick": {
+      "market": "1",
+      "confidence": 59.2,
+      "consensus_agreed": true,
+      "spread": 0.04,
+      "edge_pct": 0.6,
+      "odds": 1.61,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "e38c9cf0c412a729c225fa2b844f4ee4",
     "league_code": "I1",
     "league_name": "Serie A",
