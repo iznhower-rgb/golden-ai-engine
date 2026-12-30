@@ -262,8 +262,8 @@
       "odds": 1.46,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 2",
+    "status": "WON"
   },
   {
     "match_id": "1ab7c73655a4bd8084c599fdfed40988",
@@ -281,8 +281,8 @@
       "odds": 1.12,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "3 - 0",
+    "status": "WON"
   },
   {
     "match_id": "790a640b1f3643b34515321d27c49149",
@@ -300,8 +300,8 @@
       "odds": 1.5,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "0 - 0",
+    "status": "LOST"
   },
   {
     "match_id": "dd26c58d8d16d61459d2f466db206ed5",
@@ -319,8 +319,8 @@
       "odds": 1.57,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 2",
+    "status": "WON"
   },
   {
     "match_id": "f75d58e41afc77de7f5e1fbf892a579d",
@@ -338,8 +338,8 @@
       "odds": 1.62,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 0",
+    "status": "WON"
   },
   {
     "match_id": "bcbe960e6a5b39536305f784e72be6c9",
