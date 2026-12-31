@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "33c6284a1177c7cbc60698777868259e",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-05T20:15:00Z",
+    "home_team": "Sunderland",
+    "away_team": "Liverpool",
+    "best_pick": {
+      "market": "2",
+      "confidence": 59.9,
+      "consensus_agreed": true,
+      "spread": 0.028,
+      "edge_pct": 3.2,
+      "odds": 1.67,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c2b760b9a197194db1ae104034a63e8f",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-05T19:30:00Z",
+    "home_team": "Arsenal",
+    "away_team": "Brentford",
+    "best_pick": {
+      "market": "1",
+      "confidence": 62.1,
+      "consensus_agreed": true,
+      "spread": 0.005,
+      "edge_pct": 0.5,
+      "odds": 1.54,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "50a4b42d2076075a7c8685b5faa5409d",
     "league_code": "I1",
     "league_name": "Serie A",
