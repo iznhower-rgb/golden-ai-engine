@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "30d689f0caf857d602baf1e665ce1163",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-06T19:30:00Z",
+    "home_team": "Crystal Palace",
+    "away_team": "Chelsea",
+    "best_pick": {
+      "market": "2",
+      "confidence": 62.5,
+      "consensus_agreed": true,
+      "spread": 0.019,
+      "edge_pct": 9.2,
+      "odds": 1.78,
+      "kelly_pct": 3.6
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "c00bd8b761b9d8a27296d16bf9e20571",
     "league_code": "I1",
     "league_name": "Serie A",
