@@ -1,5 +1,43 @@
 [
   {
+    "match_id": "08cff1d61a4e243b19aa2953d8cae7d2",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-06T14:00:00Z",
+    "home_team": "Frosinone",
+    "away_team": "Bologna",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 68.5,
+      "consensus_agreed": true,
+      "spread": 0.045,
+      "edge_pct": 5.8,
+      "odds": 1.51,
+      "kelly_pct": 1.7
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4884d49402c0dbdbce082a080b94d2eb",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-06T11:30:00Z",
+    "home_team": "Juventus",
+    "away_team": "Torino",
+    "best_pick": {
+      "market": "1",
+      "confidence": 68.9,
+      "consensus_agreed": true,
+      "spread": 0.012,
+      "edge_pct": 5.4,
+      "odds": 1.47,
+      "kelly_pct": 0.7
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "33c6284a1177c7cbc60698777868259e",
     "league_code": "E0",
     "league_name": "Premier League",
@@ -14,6 +52,25 @@
       "edge_pct": 3.2,
       "odds": 1.67,
       "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "2b207bc77eba283e25b2bb032cefe72c",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-05T19:45:00Z",
+    "home_team": "Milan",
+    "away_team": "Fiorentina",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 59.4,
+      "consensus_agreed": true,
+      "spread": 0.061,
+      "edge_pct": 4.9,
+      "odds": 1.73,
+      "kelly_pct": 0.9
     },
     "actual_score": null,
     "status": "PENDING"
@@ -57,6 +114,44 @@
     "status": "PENDING"
   },
   {
+    "match_id": "efabfbb5bd7d70d3ca419c19f0080f97",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2027-01-04T20:00:00Z",
+    "home_team": "Betis",
+    "away_team": "Alaves",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 62.6,
+      "consensus_agreed": true,
+      "spread": 0.01,
+      "edge_pct": 4.5,
+      "odds": 1.62,
+      "kelly_pct": 0.6
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "38cfbed2cdabbe641819359c89c516a3",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2027-01-03T19:45:00Z",
+    "home_team": "Lens",
+    "away_team": "Paris SG",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 70.6,
+      "consensus_agreed": true,
+      "spread": 0.007,
+      "edge_pct": 4.5,
+      "odds": 1.44,
+      "kelly_pct": 0.8
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "a4b6f876d00cf267fe28f4bca33b3f4e",
     "league_code": "I1",
     "league_name": "Serie A",
@@ -95,6 +190,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "21a1e2ea6ee3772f08e760905c541ce9",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2027-01-03T16:15:00Z",
+    "home_team": "Paris FC",
+    "away_team": "Le Havre",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 64.0,
+      "consensus_agreed": true,
+      "spread": 0.02,
+      "edge_pct": 1.6,
+      "odds": 1.52,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "e38c9cf0c412a729c225fa2b844f4ee4",
     "league_code": "I1",
     "league_name": "Serie A",
@@ -108,6 +222,44 @@
       "spread": 0.023,
       "edge_pct": 2.8,
       "odds": 1.25,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "59cacc326bd8d731bcd2319bd9a58cd2",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-03T14:00:00Z",
+    "home_team": "Udinese",
+    "away_team": "Atalanta",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 63.8,
+      "consensus_agreed": true,
+      "spread": 0.054,
+      "edge_pct": 5.6,
+      "odds": 1.61,
+      "kelly_pct": 1.2
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "53155e04237a95a51fdf43b877839d10",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2027-01-03T13:00:00Z",
+    "home_team": "Villarreal",
+    "away_team": "Sevilla",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 63.2,
+      "consensus_agreed": true,
+      "spread": 0.023,
+      "edge_pct": 3.4,
+      "odds": 1.58,
       "kelly_pct": 0.0
     },
     "actual_score": null,
@@ -133,6 +285,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "d66b00c3bac71ea081458cfe0c9213c8",
+    "league_code": "P1",
+    "league_name": "Liga Portugal",
+    "kickoff_utc": "2027-01-02T20:30:00Z",
+    "home_team": "Sp Lisbon",
+    "away_team": "Santa Clara",
+    "best_pick": {
+      "market": "1",
+      "confidence": 71.3,
+      "consensus_agreed": true,
+      "spread": 0.074,
+      "edge_pct": 0.8,
+      "odds": 1.33,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "4702c08839779282168d2aa43c5574e3",
     "league_code": "SP1",
     "league_name": "La Liga",
@@ -146,6 +317,44 @@
       "spread": 0.034,
       "edge_pct": 0.8,
       "odds": 1.19,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "4090dc4cb10ca182aaeceebaf1ec4eea",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2027-01-02T20:00:00Z",
+    "home_team": "Toulouse",
+    "away_team": "Angers",
+    "best_pick": {
+      "market": "1",
+      "confidence": 64.9,
+      "consensus_agreed": true,
+      "spread": 0.02,
+      "edge_pct": 1.1,
+      "odds": 1.5,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "34def6f4750119856258d02831d6c9ea",
+    "league_code": "SP1",
+    "league_name": "La Liga",
+    "kickoff_utc": "2027-01-02T17:30:00Z",
+    "home_team": "Sociedad",
+    "away_team": "Osasuna",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 60.4,
+      "consensus_agreed": true,
+      "spread": 0.041,
+      "edge_pct": 1.3,
+      "odds": 1.6,
       "kelly_pct": 0.0
     },
     "actual_score": null,
@@ -166,6 +375,25 @@
       "edge_pct": 5.2,
       "odds": 1.44,
       "kelly_pct": 1.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "c44277ff0597923c6275930c59af3302",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2027-01-02T16:00:00Z",
+    "home_team": "Brest",
+    "away_team": "Marseille",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 60.2,
+      "consensus_agreed": true,
+      "spread": 0.003,
+      "edge_pct": 4.1,
+      "odds": 1.68,
+      "kelly_pct": 0.4
     },
     "actual_score": null,
     "status": "PENDING"
@@ -204,6 +432,25 @@
       "edge_pct": 4.1,
       "odds": 1.33,
       "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-02T14:00:00Z",
+    "home_team": "Fiorentina",
+    "away_team": "Lazio",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 64.8,
+      "consensus_agreed": true,
+      "spread": 0.061,
+      "edge_pct": 5.4,
+      "odds": 1.59,
+      "kelly_pct": 1.2
     },
     "actual_score": null,
     "status": "PENDING"
