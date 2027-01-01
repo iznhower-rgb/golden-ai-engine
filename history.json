@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "c00bd8b761b9d8a27296d16bf9e20571",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-06T17:00:00Z",
+    "home_team": "Atalanta",
+    "away_team": "Como",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 67.7,
+      "consensus_agreed": true,
+      "spread": 0.032,
+      "edge_pct": 2.9,
+      "odds": 1.46,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "08cff1d61a4e243b19aa2953d8cae7d2",
     "league_code": "I1",
     "league_name": "Serie A",
@@ -494,6 +513,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "af77ba575e7ab544baf7f063b89d1d3c",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-02T11:30:00Z",
+    "home_team": "Cagliari",
+    "away_team": "Genoa",
+    "best_pick": {
+      "market": "Under 2.5",
+      "confidence": 62.4,
+      "consensus_agreed": true,
+      "spread": 0.03,
+      "edge_pct": 1.2,
+      "odds": 1.54,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "8cc0bbc69d1a1b718352a3202ab8fee9",
     "league_code": "E1",
     "league_name": "Championship",
@@ -509,8 +547,8 @@
       "odds": 1.59,
       "kelly_pct": 0.6
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "1 - 2",
+    "status": "WON"
   },
   {
     "match_id": "5fb2429c81f14e98a729e6f7f5019f53",
