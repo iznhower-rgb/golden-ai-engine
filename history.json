@@ -1,5 +1,24 @@
 [
   {
+    "match_id": "7310b32b178552e3140f1a223f4cc683",
+    "league_code": "I1",
+    "league_name": "Serie A",
+    "kickoff_utc": "2027-01-06T19:45:00Z",
+    "home_team": "Lazio",
+    "away_team": "Inter",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 65.2,
+      "consensus_agreed": true,
+      "spread": 0.08,
+      "edge_pct": 5.3,
+      "odds": 1.56,
+      "kelly_pct": 0.8
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "30d689f0caf857d602baf1e665ce1163",
     "league_code": "E0",
     "league_name": "Premier League",
@@ -128,6 +147,25 @@
       "edge_pct": 0.5,
       "odds": 1.54,
       "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "5c4b83fbb411571b645096c98ebeffb2",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-05T19:30:00Z",
+    "home_team": "Brighton",
+    "away_team": "Bournemouth",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 62.5,
+      "consensus_agreed": true,
+      "spread": 0.025,
+      "edge_pct": 4.4,
+      "odds": 1.62,
+      "kelly_pct": 0.5
     },
     "actual_score": null,
     "status": "PENDING"
@@ -285,6 +323,25 @@
     "status": "PENDING"
   },
   {
+    "match_id": "6776264263d5e568f589adf3611aea7b",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-03T14:00:00Z",
+    "home_team": "Chelsea",
+    "away_team": "Newcastle",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 62.5,
+      "consensus_agreed": true,
+      "spread": 0.009,
+      "edge_pct": 1.7,
+      "odds": 1.54,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "53155e04237a95a51fdf43b877839d10",
     "league_code": "SP1",
     "league_name": "La Liga",
@@ -374,6 +431,25 @@
       "spread": 0.02,
       "edge_pct": 1.1,
       "odds": 1.5,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "906346f7b6b9a79b8e1995cdcbfc8120",
+    "league_code": "F1",
+    "league_name": "Ligue 1",
+    "kickoff_utc": "2027-01-02T20:00:00Z",
+    "home_team": "Troyes",
+    "away_team": "Rennes",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 63.5,
+      "consensus_agreed": true,
+      "spread": 0.079,
+      "edge_pct": 1.5,
+      "odds": 1.51,
       "kelly_pct": 0.0
     },
     "actual_score": null,
@@ -475,6 +551,44 @@
     "status": "PENDING"
   },
   {
+    "match_id": "65fb374c9824e5fc73c075002d5bf2d9",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-02T15:00:00Z",
+    "home_team": "Brentford",
+    "away_team": "Crystal Palace",
+    "best_pick": {
+      "market": "Over 2.5",
+      "confidence": 59.4,
+      "consensus_agreed": true,
+      "spread": 0.048,
+      "edge_pct": 0.9,
+      "odds": 1.6,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
+    "match_id": "cada5c8a52a62c6c13d3afe23ca1b4c5",
+    "league_code": "E0",
+    "league_name": "Premier League",
+    "kickoff_utc": "2027-01-02T15:00:00Z",
+    "home_team": "Nott'm Forest",
+    "away_team": "Fulham",
+    "best_pick": {
+      "market": "Under 2.5",
+      "confidence": 58.3,
+      "consensus_agreed": true,
+      "spread": 0.049,
+      "edge_pct": 0.9,
+      "odds": 1.64,
+      "kelly_pct": 0.0
+    },
+    "actual_score": null,
+    "status": "PENDING"
+  },
+  {
     "match_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
     "league_code": "I1",
     "league_name": "Serie A",
@@ -528,8 +642,8 @@
       "odds": 1.69,
       "kelly_pct": 0.4
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "4 - 2",
+    "status": "WON"
   },
   {
     "match_id": "af77ba575e7ab544baf7f063b89d1d3c",
@@ -547,8 +661,8 @@
       "odds": 1.54,
       "kelly_pct": 0.0
     },
-    "actual_score": null,
-    "status": "PENDING"
+    "actual_score": "2 - 1",
+    "status": "LOST"
   },
   {
     "match_id": "8cc0bbc69d1a1b718352a3202ab8fee9",
